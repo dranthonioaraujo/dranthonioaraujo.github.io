@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ABLAW Tax, IRPFm Lei 15.270</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#10243e; --ink2:#3d4f66; --muted:#6b7a8d;
+  --line:#dde2dc; --navy:#0f2340; --navy2:#162f52; --gold:#b9975b; --gold2:#8f743e; --green:#1a7a4c; --green-bg:#e6f4ec;
+  --red:#b42318; --red-bg:#fdecea; --amber:#9a6b12; --amber-bg:#fdf3d7; --radius:18px;
+  --shadow:0 10px 30px rgba(15,35,64,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1524; --surface:#101f36; --surface2:#162a47; --ink:#eef2f7; --ink2:#c2cedd; --muted:#8ea0b5; --line:#243650; --navy:#0f2340; --green-bg:#123527; --red-bg:#3a1a17; --amber-bg:#3a2f10; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+a{color:var(--gold2)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:800;font-size:19px;color:#fff;letter-spacing:.5px}
+.brand strong{font-size:15px;letter-spacing:.14em}
+.brand span{display:block;font-size:11px;letter-spacing:.08em;color:#c9d3e2;font-weight:500;margin-top:2px}
+.topbar nav{display:flex;gap:8px;flex-wrap:wrap}
+.topbar nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.hero{background:var(--navy);color:#fff;padding:28px 20px 34px;background-image:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.hero-inner,.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,54px);line-height:1.02;margin:10px 0 12px;max-width:860px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d3dce9;font-size:16px;line-height:1.6;max-width:760px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(185,151,91,.16);border:1px solid rgba(185,151,91,.5);color:#ecd9ac;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:900px}
+.hstat{border-top:2px solid var(--gold);padding-top:10px}
+.hstat b{font-size:20px;display:block}
+.hstat span{font-size:12.5px;color:#b9c6d8;line-height:1.4;display:block;margin-top:3px}
+.wrap{padding:22px 16px 40px}
+.modebar{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;width:fit-content;box-shadow:var(--shadow);margin-bottom:18px;flex-wrap:wrap}
+.modebar button{border:0;background:transparent;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
+.modebar button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.formcard{padding:20px;position:sticky;top:16px}
+.formcard h2,.card h2{font-family:"Playfair Display",serif;font-size:22px;margin:0 0 6px}
+.formcard p.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:6px;color:var(--ink2)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;background:var(--surface);color:var(--ink);font-weight:600}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field input.mono{font-family:"IBM Plex Mono",monospace;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);line-height:1.35}
+.seg button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:16px}
+.kpi span{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+.kpi b{font-size:clamp(19px,2.4vw,26px);display:block;margin-top:6px;line-height:1.1}
+.kpi p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.kpi.highlight{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpi.highlight span,.kpi.highlight p{color:#c9d3e2}
+.rec{padding:18px 20px;margin-bottom:14px;border:1px solid #d8c491;background:#fffaf0;color:#3d2f0a}
+@media (prefers-color-scheme: dark){.rec{background:#2a2412;color:#f0e3b8;border-color:#5a4a1f}}
+.rec h3{margin:0 0 6px;font-size:16px}
+.rec p{margin:0;line-height:1.6;font-size:14.5px}
+.scen{padding:18px}
+.scen-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.scen-num{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;background:var(--surface2);padding:5px 8px;border-radius:999px;color:var(--ink2)}
+.badge{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;letter-spacing:.03em}
+.badge.best{background:var(--green-bg);color:var(--green)}
+.badge.warn{background:var(--amber-bg);color:var(--amber)}
+.badge.bad{background:var(--red-bg);color:var(--red)}
+.scen h3{font-size:17px;line-height:1.3;margin:8px 0 0}
+.rows{padding-top:6px;display:grid;gap:7px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.row span{color:var(--muted)}
+.row b{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
+.row.total{border-top:1px solid var(--line);padding-top:8px;font-size:14.5px}
+.row.total span{color:var(--ink);font-weight:700}
+.row.total b{font-size:15px}
+.row.net b{color:var(--green)}
+.row.sub b{color:var(--ink2)}
+.chartcard{padding:20px;margin-top:14px}
+.chartcard h3{margin:0 0 4px;font-size:17px}
+.chartcard p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:190px 1fr 120px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}
+.bar-track{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy);border-radius:999px;min-width:3px;transition:width .35s ease}
+.bar-fill.gold{background:var(--gold)}
+.bar-fill.green{background:var(--green)}
+.bar-fill.red{background:#c0564a}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:12.5px}
+.section{margin-top:26px}
+.section h2{font-family:"Playfair Display",serif;font-size:28px;margin:0 0 8px}
+.section>p{color:var(--ink2);line-height:1.65;max-width:860px;margin:0 0 16px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:20px}
+.box h3{margin:0 0 10px;font-size:16px}
+.box ul,.box ol{margin:0;padding-left:19px;line-height:1.65;font-size:14px;color:var(--ink2);display:grid;gap:7px}
+.box p{font-size:14px;line-height:1.65;color:var(--ink2);margin:0 0 10px}
+.law{font-size:13px;background:var(--surface2);border-radius:12px;padding:12px 14px;line-height:1.6;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tbody th{font-weight:700}
+.tablewrap{overflow:hidden;padding:6px 14px 14px}
+details{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
+details p{color:var(--ink2);line-height:1.65;font-size:14px;margin:0 0 14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#171106}
+.btn.ghost{background:transparent;color:var(--ink)}
+.exec{display:none}
+body.exec-mode .calc-area{display:none}
+body.exec-mode .exec{display:block}
+.exec-cover{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 24px;margin-bottom:14px}
+.exec-cover h2{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,42px);margin:8px 0;line-height:1.1}
+.exec-cover p{color:#d3dce9;line-height:1.6;max-width:720px;margin:0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1}
+.grid>*{min-width:0}.formcard{min-width:0;max-width:100%}.wrap{max-width:1180px;width:100%}
+.alert{border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.alert.warn{background:var(--amber-bg);color:var(--amber)}
+.alert.ok{background:var(--green-bg);color:var(--green)}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .formcard{position:static;width:100%}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .seg{grid-template-columns:minmax(0,1fr)}
+  .cols,.kpis{grid-template-columns:minmax(0,1fr)}
+  .hero-stats{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:120px minmax(0,1fr) 96px}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  table{min-width:0;font-size:12.5px}
+  th,td{padding:9px 6px}
+  .topbar nav a{padding:8px 10px}
+}
+@media print{ .topbar nav,.modebar,.formcard,.actions{display:none!important} body{background:#fff} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">A</div><div><strong>ABLAW TAX</strong><span>ABLAW Advocacia, Planejamento Patrimonial e Tributário</span></div></div>
+  <nav><a href="#calculadora">Calculadora</a><a href="#fundamentos">Fundamentos</a><a href="#transicao">Transição 2025</a><a href="#passos">Passo a passo</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="pill">Ferramenta 04, Hub ABLAW Tax</span>
+    <h1>IRPF mínimo da Lei 15.270/2025: <em>quanto a renda alta paga a partir de 2026.</em></h1>
+    <p>Estime o Imposto de Renda da Pessoa Física Mínimo, o IRPFm, sobre a soma de todos os rendimentos do ano, com a retenção de 10% sobre dividendos acima de R$ 50 mil no mês, a compensação do imposto já pago e o redutor por empresa que evita a soma com o IRPJ e a CSLL passar do teto legal. Com a leitura da ABLAW para o seu caso.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>R$ 600 mil no ano</b><span>Gatilho do IRPFm. Até esse total de rendimentos no ano, a alíquota mínima é zero.</span></div>
+      <div class="hstat"><b>10% a partir de R$ 1,2 milhão</b><span>Alíquota sobe de forma linear entre R$ 600 mil e R$ 1,2 milhão de rendimentos no ano e trava em 10% acima disso.</span></div>
+      <div class="hstat"><b>R$ 50 mil no mês em dividendos</b><span>Dividendos de uma mesma empresa acima desse valor no mês sofrem retenção de 10% na fonte, que vira antecipação do IRPFm.</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="calculadora">
+  <div class="modebar" role="tablist" aria-label="Modo de visualização">
+    <button id="btnCalc" class="active" onclick="setMode('calc')">Calculadora completa</button>
+    <button id="btnExec" onclick="setMode('exec')">Apresentação executiva</button>
+  </div>
+
+  <div class="calc-area">
+    <div class="grid">
+      <aside class="card formcard">
+        <h2>Dados do ano</h2>
+        <p class="sub">Informe os rendimentos de um ano completo, como 2026. O IRPFm é anual e o acerto acontece na declaração de ajuste do ano seguinte. O resultado recalcula na hora.</p>
+
+        <div class="field"><label for="cliente">Cliente ou família (opcional)</label><input id="cliente" type="text" placeholder="Ex.: Família Silva, sócio da Operadora X" autocomplete="off"><div class="hint">Aparece no cabeçalho da apresentação executiva.</div></div>
+
+        <div class="field"><label for="rendaTotal">Soma de todos os rendimentos no ano (R$)</label><input id="rendaTotal" class="mono money" type="text" inputmode="numeric" value="R$ 1.500.000,00"><div class="hint">Salários, pró-labore, aluguéis, dividendos, aplicações e demais rendimentos recebidos no ano, tributáveis, isentos e de tributação exclusiva, antes de descontar as exclusões legais do campo abaixo.</div></div>
+
+        <div class="field"><label for="exclusoes">Rendimentos fora da base do IRPFm (R$)</label><input id="exclusoes" class="mono money" type="text" inputmode="numeric" value="R$ 100.000,00"><div class="hint">Parcela da renda total que a lei deixa fora da base: poupança, LCI, LCA, CRI, CRA e debêntures incentivadas, rendimentos isentos de FII e Fiagro, herança e doação, indenizações e ganhos de capital fora de bolsa, entre outras exclusões do art. 6º-A da Lei 7.713/1988, com a redação da Lei 15.270/2025. Na dúvida, a ABLAW classifica item a item.</div></div>
+
+        <div class="field"><label for="dividendos">Desse total, dividendos e lucros recebidos no ano (R$)</label><input id="dividendos" class="mono money" type="text" inputmode="numeric" value="R$ 900.000,00"><div class="hint">Dividendos de todas as empresas, já incluídos na renda total acima. Servem para medir a retenção mensal e o redutor por empresa.</div></div>
+
+        <div class="field"><label for="divMensal">Maior dividendo mensal de uma mesma empresa (R$)</label><input id="divMensal" class="mono money" type="text" inputmode="numeric" value="R$ 75.000,00"><div class="hint">O limite de R$ 50 mil é por empresa pagadora e por mês. Se em algum mês os dividendos dessa empresa passarem de R$ 50 mil, a retenção de 10% incide sobre o total pago naquele mês, e não só sobre o excedente.</div></div>
+
+        <div class="field"><label for="mesesRet">Meses no ano com dividendo acima de R$ 50 mil dessa empresa</label>
+          <select id="mesesRet">
+            <option value="0">Nenhum mês</option>
+            <option value="1">1 mês</option><option value="2">2 meses</option><option value="3">3 meses</option>
+            <option value="4">4 meses</option><option value="6">6 meses</option>
+            <option value="12" selected>12 meses, distribuição mensal regular</option>
+          </select>
+          <div class="hint">A calculadora estima a retenção anual como 10% do dividendo mensal, multiplicado por esses meses. Se você já sabe o total retido no ano, ajuste o resultado na análise com a ABLAW.</div>
+        </div>
+
+        <div class="field"><label>Tipo da empresa que paga os dividendos</label>
+          <div class="seg" id="tipoSeg">
+            <button data-teto="34" class="active" onclick="setTeto(34)">Empresa em geral<br><small style="font-weight:500;opacity:.8">Teto de 34%</small></button>
+            <button data-teto="40" onclick="setTeto(40)">Instituição financeira<br><small style="font-weight:500;opacity:.8">Teto de 40%</small></button>
+          </div>
+          <div class="hint">O teto é a alíquota nominal máxima de IRPJ mais CSLL do setor. Seguradoras e empresas de capitalização têm teto de 45%, tratável na análise individual. O teto comanda o redutor.</div>
+        </div>
+
+        <div class="field"><label for="aliqPJ">Alíquota efetiva de IRPJ e CSLL dessa empresa (%)</label><input id="aliqPJ" type="number" min="0" max="60" step="0.1" value="22"><div class="hint">Quanto a empresa realmente pagou de IRPJ e CSLL sobre o lucro contábil dela, em percentual. Empresa no Lucro Presumido costuma ter efetiva bem menor que a nominal, e Lucro Real com prejuízos ou incentivos também. É esse número que abre ou fecha o redutor.</div></div>
+
+        <div class="two">
+          <div class="field"><label for="irAjuste">IRPF do ajuste anual sobre esses rendimentos (R$)</label><input id="irAjuste" class="mono money" type="text" inputmode="numeric" value="R$ 30.000,00"><div class="hint">Imposto devido na declaração anual pelos rendimentos que entraram na base do IRPFm, salário, pró-labore e aluguéis, por exemplo. Ele é compensado com o IRPFm.</div></div>
+          <div class="field"><label for="irExclusivo">Outro IR já pago sobre rendimentos da base (R$)</label><input id="irExclusivo" class="mono money" type="text" inputmode="numeric" value="R$ 0,00"><div class="hint">Imposto de tributação exclusiva ou definitiva já pago sobre rendimentos incluídos na base, como aplicações financeiras e 13º, na parcela que a lei permite compensar.</div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" onclick="setMode('exec')">Ver apresentação executiva</button>
+          <button class="btn ghost" onclick="resetExemplo()">Restaurar exemplo</button>
+        </div>
+      </aside>
+
+      <div>
+        <div id="faixaAlert" class="alert warn"></div>
+        <div class="kpis">
+          <div class="card kpi highlight"><span>IRPFm a pagar no ajuste</span><b id="kpiFinal">R$ 0</b><p id="kpiFinalLabel">Valor final estimado depois de retenções, compensações e redutor.</p></div>
+          <div class="card kpi"><span>Alíquota do IRPFm</span><b id="kpiAliq">0%</b><p id="kpiAliqLabel">Alíquota mínima aplicada sobre a base do ano.</p></div>
+          <div class="card kpi"><span>Carga total sobre a renda</span><b id="kpiCarga">0%</b><p>IRPFm final somado ao imposto já pago, dividido pela renda total do ano.</p></div>
+        </div>
+
+        <div class="card rec"><h3>Leitura da ABLAW para este caso</h3><p id="recomendacao"></p></div>
+
+        <article class="card scen">
+          <div class="scen-head"><span class="scen-num">MEMÓRIA DE CÁLCULO</span><span class="badge warn" id="memBadge">IRPFM</span></div>
+          <h3>Do rendimento bruto ao valor a pagar</h3>
+          <div class="rows" id="memoria"></div>
+        </article>
+
+        <div class="card chartcard">
+          <h3>Para onde vai o IRPFm bruto</h3>
+          <p>Composição do imposto mínimo calculado: quanto é absorvido pela retenção de dividendos, pelo imposto já pago e pelo redutor, e quanto sobra a pagar no ajuste anual.</p>
+          <div id="chartComp"></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">A régua do IRPFm, em exemplos</h2><p style="color:var(--muted);font-size:13.5px;line-height:1.55;margin:6px 0 0">IRPFm bruto pela base anual, antes de retenções, compensações e redutor. Mostra a subida linear da alíquota entre R$ 600 mil e R$ 1,2 milhão.</p></div>
+          <div class="tablewrap table-scroll"><table>
+            <thead><tr><th>Base anual</th><th>Alíquota do IRPFm</th><th>IRPFm bruto</th></tr></thead>
+            <tbody id="reguaBody"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exec" id="execView">
+    <div class="exec-cover">
+      <span class="pill">Apresentação executiva, ABLAW Tax</span>
+      <h2 id="execTitle">IRPFm, Lei 15.270/2025</h2>
+      <p id="execSub"></p>
+    </div>
+    <div class="kpis">
+      <div class="card kpi highlight"><span>IRPFm a pagar no ajuste</span><b id="execFinal">R$ 0</b><p id="execFinalLabel"></p></div>
+      <div class="card kpi"><span>Base do IRPFm no ano</span><b id="execBase">R$ 0</b><p id="execAliq"></p></div>
+      <div class="card kpi"><span>Retenção de dividendos</span><b id="execRet">R$ 0</b><p>Antecipação estimada pela regra dos R$ 50 mil por mês e por empresa.</p></div>
+    </div>
+    <div class="card rec"><h3>Recomendação</h3><p id="execRec"></p></div>
+    <div class="card">
+      <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">Memória de cálculo, em uma página</h2></div>
+      <div style="padding:14px 18px 4px"><div class="rows" id="execMemoria"></div></div>
+      <div style="padding:0 18px 18px">
+        <p style="color:var(--muted);font-size:13px;line-height:1.6">Simulação com base nos valores informados e nas regras da Lei 15.270/2025: IRPFm com alíquota linear de 0% a 10% entre R$ 600 mil e R$ 1,2 milhão de base anual, retenção de 10% sobre dividendos acima de R$ 50 mil no mês por empresa pagadora, compensação do IRPF do ajuste e do imposto exclusivo sobre rendimentos da base, e redutor por empresa limitado ao teto nominal do setor. A classificação das exclusões, a alíquota efetiva de cada empresa e o redutor exato dependem dos informes de rendimentos e da escrituração de cada pagadora, e a ABLAW confirma todos os pontos antes da declaração.</p>
+        <div class="actions">
+          <button class="btn gold" onclick="copiarResumo()">Copiar resumo para WhatsApp</button>
+          <button class="btn primary" onclick="baixarResumo()">Baixar resumo (.txt)</button>
+          <a class="btn ghost" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW, Abi</a>
+          <button class="btn ghost" onclick="setMode('calc')">Voltar à calculadora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="fundamentos">
+    <h2>Como o IRPFm funciona</h2>
+    <p>A Lei 15.270/2025, sancionada em 26 de novembro de 2025, fez duas coisas ao mesmo tempo a partir de 2026: ampliou a isenção de quem ganha até R$ 5 mil por mês e criou um imposto mínimo para quem soma mais de R$ 600 mil de rendimentos no ano. O IRPFm não substitui o IRPF comum. Ele funciona como um piso: se o imposto normal, somado às retenções, ficar abaixo do mínimo calculado, a diferença é cobrada no ajuste anual.</p>
+    <div class="cols">
+      <div class="card box"><h3>Quem paga e qual é a alíquota</h3>
+        <ul>
+          <li>Base anual até R$ 600 mil: alíquota zero, sem IRPFm</li>
+          <li>Entre R$ 600 mil e R$ 1,2 milhão: alíquota sobe de forma linear, calculada por (base menos R$ 600 mil) dividido por R$ 600 mil, vezes 10%</li>
+          <li>Base de R$ 900 mil, por exemplo: alíquota de 5% e IRPFm bruto de R$ 45 mil</li>
+          <li>Base acima de R$ 1,2 milhão: alíquota cheia de 10% sobre toda a base</li>
+          <li>O acerto é anual, na declaração de ajuste do ano seguinte, e não mês a mês</li>
+        </ul>
+        <div class="law">Base legal: art. 6º-A da Lei 7.713/1988, incluído pela Lei 15.270/2025. A mesma lei criou, no art. 6º-B, a redução mensal que zera o imposto de quem ganha até R$ 5 mil e reduz, de forma decrescente, o de quem ganha até R$ 7.350 por mês.</div>
+      </div>
+      <div class="card box"><h3>O que entra e o que fica fora da base</h3>
+        <p>Entram, em regra, todos os rendimentos recebidos no ano: tributáveis, isentos e de tributação exclusiva. É por isso que dividendos, que eram isentos, passaram a pesar no cálculo. A lei lista o que fica fora, entre outros:</p>
+        <ul>
+          <li>Poupança e títulos isentos: LCI, LCA, CRI, CRA e debêntures incentivadas</li>
+          <li>Rendimentos isentos de FII e Fiagro nas condições da lei</li>
+          <li>Herança, doação e adiantamento de legítima</li>
+          <li>Ganhos de capital, salvo operações em bolsa e no mercado de balcão organizado</li>
+          <li>Indenizações e rendimentos recebidos acumuladamente já tributados de forma exclusiva</li>
+          <li>Aposentadoria e pensão por moléstia grave e demais parcelas que a lei exclui</li>
+        </ul>
+        <div class="law">A classificação de cada rendimento muda a base e, com ela, a alíquota. Informe de rendimentos de cada fonte pagadora é o documento que comanda essa etapa.</div>
+      </div>
+      <div class="card box"><h3>Dividendos: a retenção dos R$ 50 mil</h3>
+        <ul>
+          <li>A partir de 2026, dividendos pagos por uma mesma empresa a uma mesma pessoa física que passarem de R$ 50 mil no mês sofrem retenção de 10%</li>
+          <li>A retenção incide sobre o total pago no mês, e não só sobre o que passar de R$ 50 mil</li>
+          <li>O limite é por empresa pagadora: dividendos de empresas diferentes têm limites separados</li>
+          <li>O valor retido é antecipação do IRPFm e é compensado no ajuste anual. Se passar do IRPFm devido, o excesso entra na conta da declaração como imposto a restituir ou a compensar, nas regras da Receita</li>
+          <li>Dividendos de até R$ 50 mil no mês por empresa seguem sem retenção, mas continuam entrando na base anual do IRPFm</li>
+        </ul>
+        <div class="law">Base legal: art. 6º-A e regras de retenção sobre lucros e dividendos incluídas pela Lei 15.270/2025 na Lei 9.249/1995. A isenção ampla de dividendos vigente desde 1996 acabou para os valores alcançados pela nova regra.</div>
+      </div>
+      <div class="card box"><h3>O redutor por empresa, e o que se compensa</h3>
+        <p>Do IRPFm bruto, a lei manda descontar o imposto que já foi pago sobre os mesmos rendimentos e, na parte dos dividendos, aplicar um redutor para que a soma da tributação da empresa com a da pessoa física não passe do teto do setor.</p>
+        <ul>
+          <li>Compensa: o IRPF devido no ajuste anual sobre os rendimentos da base</li>
+          <li>Compensa: a retenção de 10% sobre dividendos e o imposto exclusivo ou definitivo pago sobre rendimentos incluídos na base, nas parcelas previstas em lei</li>
+          <li>Redutor: se a alíquota efetiva de IRPJ e CSLL da empresa, somada à alíquota do IRPFm, passar de 34% para empresas em geral, ou de 40% para instituições financeiras, a diferença vira redutor sobre o IRPFm dos dividendos daquela empresa</li>
+          <li>O redutor é calculado empresa por empresa, e não sobre a média de todas</li>
+          <li>Empresa no Lucro Presumido ou com incentivos costuma ter alíquota efetiva baixa, o que normalmente fecha o redutor. Empresa no Lucro Real com carga cheia é quem costuma abrir</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="transicao">
+    <h2>Transição: lucros apurados até 2025</h2>
+    <p>A lei protege o estoque de lucros antigos. Lucros e dividendos apurados até o ano-calendário de 2025 não entram na nova retenção nem no IRPFm, desde que a distribuição tenha sido aprovada até 31 de dezembro de 2025 e o pagamento aconteça nos termos aprovados, até 2028. O Supremo Tribunal Federal prorrogou o prazo da deliberação de aprovação para 31 de janeiro de 2026, o que deu um mês a mais para as empresas formalizarem a ata.</p>
+    <div class="cols">
+      <div class="card box"><h3>O que garante a isenção do estoque</h3>
+        <ol>
+          <li>Lucro apurado até 2025, demonstrado na escrituração e nas demonstrações da empresa</li>
+          <li>Deliberação de distribuição aprovada dentro do prazo legal, com ata registrada e valores por sócio</li>
+          <li>Pagamento, crédito ou entrega ao sócio até 2028, exatamente nos termos da deliberação</li>
+        </ol>
+      </div>
+      <div class="card box"><h3>Erros que derrubam a proteção</h3>
+        <ul>
+          <li>Aprovar distribuição de valor maior que o lucro apurado e disponível</li>
+          <li>Pagar fora do prazo ou em condições diferentes das da ata</li>
+          <li>Misturar lucro de 2026 na mesma distribuição sem separar os dois estoques</li>
+          <li>Não guardar ata, balanço e comprovantes de pagamento para provar a origem de cada parcela na declaração</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="passos">
+    <h2>Passo a passo do planejamento</h2>
+    <p>Da estimativa à declaração, na ordem em que a ABLAW conduz a adaptação de sócios e famílias empresárias à Lei 15.270/2025.</p>
+    <div class="cols">
+      <div class="card box"><h3>1 a 3, diagnóstico</h3><ol><li><b>Mapa de rendimentos:</b> todas as fontes do ano, por pessoa da família, com a classificação de cada uma dentro ou fora da base do IRPFm.</li><li><b>Simulação do mínimo:</b> esta calculadora com os valores reais, incluindo retenção por empresa e compensações, para saber o tamanho do ajuste que vem na declaração.</li><li><b>Estoque 2025:</b> conferência dos lucros apurados até 2025, da ata de distribuição e do cronograma de pagamento até 2028.</li></ol></div>
+      <div class="card box"><h3>4 a 6, desenho e rotina</h3><ol><li><b>Desenho das retiradas:</b> equilíbrio entre pró-labore, dividendos mensais dentro ou acima do limite de R$ 50 mil por empresa, e outras fontes, medido pelo custo total do ano.</li><li><b>Redutor por empresa:</b> alíquota efetiva de IRPJ e CSLL de cada pagadora, documentada, para sustentar o redutor na declaração.</li><li><b>Rotina anual:</b> acompanhamento das retenções mês a mês e revisão da simulação a cada distribuição relevante, porque um único mês alto muda a alíquota do ano inteiro.</li></ol></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Recebo R$ 45 mil de dividendos por mês de uma empresa. Pago IRPFm?</summary><p>Depende do seu total no ano. R$ 45 mil por mês somam R$ 540 mil no ano só de dividendos. Se você não tiver outros rendimentos relevantes, a base fica abaixo de R$ 600 mil e o IRPFm é zero, sem retenção mensal, porque nenhum mês passou de R$ 50 mil naquela empresa. Se tiver salário, aluguéis ou outros dividendos que levem a base para cima de R$ 600 mil, o IRPFm aparece no ajuste anual, mesmo sem retenção durante o ano.</p></details>
+    <details><summary>Recebo R$ 60 mil em um único mês. A retenção é sobre R$ 10 mil ou sobre R$ 60 mil?</summary><p>Sobre os R$ 60 mil. Passou de R$ 50 mil no mês naquela empresa, a retenção de 10% incide sobre o total pago no mês, gerando R$ 6 mil retidos naquele mês. Esse valor é antecipação e entra como compensação no cálculo anual do IRPFm.</p></details>
+    <details><summary>Dividir os dividendos entre duas empresas da família ajuda?</summary><p>Para a retenção mensal, sim, porque o limite de R$ 50 mil é por empresa pagadora. Para o IRPFm anual, não muda nada por si só, porque a base soma os rendimentos da pessoa física, venham de onde vierem. O desenho correto olha os dois efeitos juntos, e não só o mês.</p></details>
+    <details><summary>O IRPFm substitui o imposto do salário e do aluguel?</summary><p>Não. O IRPF comum continua existindo, com carnê-leão, retenção na fonte e ajuste anual. O IRPFm é um piso sobre o conjunto: o imposto comum devido sobre os rendimentos da base é compensado, e só a diferença para o mínimo é cobrada. Quem já paga imposto alto sobre salário e aluguel pode ter IRPFm final pequeno ou zero, mesmo com base acima de R$ 1,2 milhão.</p></details>
+    <details><summary>Quem ganha até R$ 5 mil por mês precisa se preocupar?</summary><p>Não com o IRPFm. A mesma lei zerou o imposto mensal de quem ganha até R$ 5 mil, com redução decrescente até R$ 7.350 por mês. O IRPFm só alcança quem soma mais de R$ 600 mil de rendimentos no ano.</p></details>
+    <details><summary>Esta simulação substitui a análise do meu caso?</summary><p>Não. Ela organiza a decisão com as regras gerais e os valores que você informou. A classificação exata das exclusões, a alíquota efetiva de cada empresa para o redutor, retenções já feitas e o estoque de lucros até 2025 mudam o resultado final. A ABLAW confirma todos os pontos nos informes e documentos antes da declaração.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><b>ABLAW Advocacia</b>, RioMar Trade Center, Torre A, sala 1710, Recife/PE. ABLAW Tax é o hub de ferramentas e conteúdo tributário da ABLAW para clientes e famílias empresárias. Conteúdo informativo, sem caráter de consulta jurídica individual. Valores simulados em 18 de dezembro de 2026 com as regras da Lei 15.270/2025 descritas nesta página.</p>
+  <p>Atendimento oficial no WhatsApp +55 81 99251-7866 (Abi). Em caso de divergência entre esta simulação e o cálculo da declaração, prevalece a legislação vigente e os informes de rendimentos de cada fonte pagadora.</p>
+</footer>
+
+<div class="toast" id="toast">Resumo copiado</div>
+
+<script>
+var tetoAtual = 34;
+var fmt = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+function parseMoney(id){
+  var v = document.getElementById(id).value.replace(/[^\d]/g,'');
+  return v ? parseInt(v,10)/100 : 0;
+}
+function formatMoneyInput(el){
+  var v = el.value.replace(/[^\d]/g,'');
+  if(!v){ el.value='R$ 0,00'; return; }
+  el.value = fmt.format(parseInt(v,10)/100);
+}
+function aliqIRPFm(base){
+  if(base<=600000) return 0;
+  if(base>=1200000) return 0.10;
+  return ((base-600000)/600000)*0.10;
+}
+function calc(inp){
+  var base = Math.max(0, inp.rendaTotal - inp.exclusoes);
+  var aliq = aliqIRPFm(base);
+  var bruto = base * aliq;
+  var retencao = 0;
+  if(inp.divMensal>50000 && inp.mesesRet>0){ retencao = inp.divMensal * 0.10 * inp.mesesRet; }
+  if(retencao > inp.dividendos * 0.10 && inp.dividendos>0){ retencao = Math.min(retencao, inp.dividendos); }
+  var divBase = Math.min(inp.dividendos, base);
+  var brutoDiv = base>0 ? bruto * (divBase/base) : 0;
+  var excesso = (inp.aliqPJ/100) + aliq - (inp.teto/100);
+  var redutor = 0;
+  if(excesso>0 && divBase>0){ redutor = Math.min(brutoDiv, excesso * divBase); }
+  var compensa = retencao + inp.irAjuste + inp.irExclusivo;
+  var final = Math.max(0, bruto - compensa - redutor);
+  return {base:base, aliq:aliq, bruto:bruto, retencao:retencao, redutor:redutor, compensa:compensa, final:final, brutoDiv:brutoDiv, excesso:excesso};
+}
+function setTeto(t){
+  tetoAtual = t;
+  var btns = document.querySelectorAll('#tipoSeg button');
+  btns.forEach(function(b){ b.classList.toggle('active', parseInt(b.getAttribute('data-teto'),10)===t); });
+  render();
+}
+function setMode(m){
+  document.body.classList.toggle('exec-mode', m==='exec');
+  document.getElementById('btnCalc').classList.toggle('active', m==='calc');
+  document.getElementById('btnExec').classList.toggle('active', m==='exec');
+  if(m==='exec'){ window.scrollTo({top:0,behavior:'smooth'}); }
+  render();
+}
+function resetExemplo(){
+  document.getElementById('cliente').value='';
+  document.getElementById('rendaTotal').value='R$ 1.500.000,00';
+  document.getElementById('exclusoes').value='R$ 100.000,00';
+  document.getElementById('dividendos').value='R$ 900.000,00';
+  document.getElementById('divMensal').value='R$ 75.000,00';
+  document.getElementById('mesesRet').value='12';
+  document.getElementById('aliqPJ').value=22;
+  document.getElementById('irAjuste').value='R$ 30.000,00';
+  document.getElementById('irExclusivo').value='R$ 0,00';
+  setTeto(34);
+}
+function getInputs(){
+  return {
+    rendaTotal: parseMoney('rendaTotal'),
+    exclusoes: parseMoney('exclusoes'),
+    dividendos: parseMoney('dividendos'),
+    divMensal: parseMoney('divMensal'),
+    mesesRet: parseInt(document.getElementById('mesesRet').value,10)||0,
+    teto: tetoAtual,
+    aliqPJ: parseFloat(document.getElementById('aliqPJ').value)||0,
+    irAjuste: parseMoney('irAjuste'),
+    irExclusivo: parseMoney('irExclusivo')
+  };
+}
+function pct(v){ return (v*100).toLocaleString('pt-BR',{minimumFractionDigits:2, maximumFractionDigits:2})+'%'; }
+function pct1(v){ return (v*100).toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:2})+'%'; }
+function render(){
+  var inp = getInputs();
+  var r = calc(inp);
+
+  var alertEl = document.getElementById('faixaAlert');
+  if(r.base<=600000){
+    alertEl.className='alert ok';
+    alertEl.textContent='Base abaixo do gatilho: com os valores informados, não há IRPFm, porque a base anual não passou de R$ 600 mil. A retenção de dividendos, se houver, vira crédito na declaração.';
+  } else if(r.base<1200000){
+    alertEl.className='alert warn';
+    alertEl.textContent='Faixa de subida linear: a base está entre R$ 600 mil e R$ 1,2 milhão, então cada real a mais de rendimento no ano aumenta a alíquota de todo o conjunto. Distribuições concentradas no fim do ano merecem simulação antes de aprovadas.';
+  } else {
+    alertEl.className='alert warn';
+    alertEl.textContent='Alíquota cheia: a base passou de R$ 1,2 milhão e o IRPFm incide a 10% sobre toda a base. O trabalho de planejamento se concentra nas exclusões legais, nas compensações e no redutor por empresa.';
+  }
+
+  document.getElementById('kpiFinal').textContent = fmt.format(r.final);
+  document.getElementById('kpiFinalLabel').textContent = r.final>0
+    ? 'Diferença entre o mínimo calculado e o que já foi pago ou retido, cobrada no ajuste anual.'
+    : 'O imposto já pago e as retenções cobrem o mínimo calculado. Nada a pagar de IRPFm neste cenário.';
+  document.getElementById('kpiAliq').textContent = pct(r.aliq);
+  document.getElementById('kpiAliqLabel').textContent = 'Sobre a base de ' + fmt.format(r.base) + ', IRPFm bruto de ' + fmt.format(r.bruto) + '.';
+  var carga = inp.rendaTotal>0 ? (inp.irAjuste + inp.irExclusivo + r.final + Math.min(r.retencao, Math.max(0, r.bruto - inp.irAjuste - inp.irExclusivo - r.redutor))) / inp.rendaTotal : 0;
+  document.getElementById('kpiCarga').textContent = pct(carga);
+
+  var rec = '';
+  if(inp.rendaTotal<=0){
+    rec = 'Informe a soma dos rendimentos do ano para ver a estimativa. Some todas as fontes da pessoa física, porque o IRPFm olha o conjunto, e não fonte por fonte.';
+  } else if(r.base<=600000){
+    rec = 'Para rendimentos totais de ' + fmt.format(inp.rendaTotal) + ' e base de ' + fmt.format(r.base) + ' depois das exclusões, a leitura da ABLAW é de tranquilidade com vigilância: IRPFm zero neste ano. O ponto de atenção é o crescimento da renda. Faltam ' + fmt.format(600000 - r.base) + ' de base para o gatilho, e um dividendo extraordinário ou a venda tributada em bolsa pode atravessar esse limite e mudar o ano inteiro.';
+  } else if(r.final>0){
+    rec = 'Para base de ' + fmt.format(r.base) + ', o IRPFm bruto é de ' + fmt.format(r.bruto) + ' pela alíquota de ' + pct(r.aliq) + '. Depois da retenção de dividendos de ' + fmt.format(r.retencao) + ', do imposto já pago de ' + fmt.format(inp.irAjuste + inp.irExclusivo) + ' e do redutor de ' + fmt.format(r.redutor) + ', sobram ' + fmt.format(r.final) + ' a pagar no ajuste anual. A leitura da ABLAW: antes de mexer nas retiradas, confira três frentes, a classificação das exclusões, que pode reduzir a base, a alíquota efetiva de cada empresa pagadora, que comanda o redutor, e o ritmo mensal dos dividendos, que comanda a retenção.';
+  } else {
+    rec = 'Para base de ' + fmt.format(r.base) + ', o IRPFm bruto de ' + fmt.format(r.bruto) + ', pela alíquota de ' + pct(r.aliq) + ', já está coberto pelo imposto pago, pelas retenções e pelo redutor de ' + fmt.format(r.redutor) + '. A leitura da ABLAW: mesmo sem valor a pagar, a documentação precisa sustentar cada compensação na declaração, informe por informe, porque é sobre essa memória que a Receita confere o mínimo.';
+  }
+  if(inp.divMensal>50000){
+    rec += ' Atenção à retenção: o dividendo mensal de ' + fmt.format(inp.divMensal) + ' da principal empresa passa do limite de R$ 50 mil, então a retenção de 10% cai sobre o total do mês, estimada em ' + fmt.format(inp.divMensal*0.10) + ' por mês com distribuição.';
+  }
+  if(r.redutor>0){
+    rec += ' O redutor abriu neste caso porque a alíquota efetiva da empresa, ' + pct1(inp.aliqPJ/100) + ', somada à do IRPFm, passa do teto de ' + inp.teto + '% do setor.';
+  } else if(inp.dividendos>0 && r.base>600000){
+    rec += ' O redutor ficou fechado: a alíquota efetiva da empresa, ' + pct1(inp.aliqPJ/100) + ', somada à do IRPFm, não passa do teto de ' + inp.teto + '% do setor.';
+  }
+  document.getElementById('recomendacao').textContent = rec;
+
+  document.getElementById('memBadge').textContent = r.final>0 ? 'A PAGAR NO AJUSTE' : 'SEM VALOR A PAGAR';
+  document.getElementById('memBadge').className = 'badge ' + (r.final>0 ? 'bad' : 'best');
+
+  var mem =
+    '<div class="row"><span>Soma de todos os rendimentos do ano</span><b>' + fmt.format(inp.rendaTotal) + '</b></div>'
+    + '<div class="row"><span>Exclusões legais da base</span><b>- ' + fmt.format(inp.exclusoes) + '</b></div>'
+    + '<div class="row sub"><span>Base do IRPFm</span><b>' + fmt.format(r.base) + '</b></div>'
+    + '<div class="row"><span>Alíquota do IRPFm</span><b>' + pct(r.aliq) + '</b></div>'
+    + '<div class="row sub"><span>IRPFm bruto</span><b>' + fmt.format(r.bruto) + '</b></div>'
+    + '<div class="row"><span>Retenção de 10% sobre dividendos</span><b>- ' + fmt.format(r.retencao) + '</b></div>'
+    + '<div class="row"><span>IRPF do ajuste anual compensado</span><b>- ' + fmt.format(inp.irAjuste) + '</b></div>'
+    + '<div class="row"><span>Outro IR pago sobre a base, compensado</span><b>- ' + fmt.format(inp.irExclusivo) + '</b></div>'
+    + '<div class="row"><span>Redutor por empresa, teto de ' + inp.teto + '%</span><b>- ' + fmt.format(r.redutor) + '</b></div>'
+    + '<div class="row total net"><span>IRPFm a pagar no ajuste anual</span><b>' + fmt.format(r.final) + '</b></div>';
+  document.getElementById('memoria').innerHTML = mem;
+  document.getElementById('execMemoria').innerHTML = mem;
+
+  var usadoRet = Math.min(r.retencao, r.bruto);
+  var usadoPago = Math.min(inp.irAjuste + inp.irExclusivo, Math.max(0, r.bruto - usadoRet));
+  var usadoRed = Math.min(r.redutor, Math.max(0, r.bruto - usadoRet - usadoPago));
+  var maxV = Math.max(r.bruto, 1);
+  function bar(label, val, cls){
+    var p = Math.max(2, val/maxV*100);
+    return '<div class="bar-row"><span>' + label + '</span><div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + p + '%"></div></div><span class="bar-val">' + fmt.format(val) + '</span></div>';
+  }
+  document.getElementById('chartComp').innerHTML =
+    bar('IRPFm bruto', r.bruto, '')
+    + bar('Absorvido pela retenção de dividendos', usadoRet, 'gold')
+    + bar('Absorvido pelo imposto já pago', usadoPago, 'gold')
+    + bar('Absorvido pelo redutor', usadoRed, 'green')
+    + bar('A pagar no ajuste', r.final, 'red');
+
+  var exemplos = [500000, 600000, 750000, 900000, 1050000, 1200000, 2000000, 5000000];
+  var rb = '';
+  exemplos.forEach(function(b){
+    var a = aliqIRPFm(b);
+    var destaque = (Math.abs(b - r.base) < 1) ? ' style="background:var(--surface2)"' : '';
+    rb += '<tr' + destaque + '><th>' + fmt.format(b) + '</th><td>' + pct(a) + '</td><td>' + fmt.format(b*a) + '</td></tr>';
+  });
+  document.getElementById('reguaBody').innerHTML = rb;
+
+  var cliente = document.getElementById('cliente').value.trim();
+  document.getElementById('execTitle').textContent = cliente ? 'IRPFm, Lei 15.270/2025, ' + cliente : 'IRPFm, Lei 15.270/2025';
+  document.getElementById('execSub').textContent = 'Rendimentos totais de ' + fmt.format(inp.rendaTotal) + ' no ano, base do IRPFm de ' + fmt.format(r.base) + ' depois de ' + fmt.format(inp.exclusoes) + ' de exclusões legais, com ' + fmt.format(inp.dividendos) + ' em dividendos. Estimativa pela Lei 15.270/2025, com retenção de dividendos, compensações e redutor por empresa com teto de ' + inp.teto + '%.';
+  document.getElementById('execFinal').textContent = fmt.format(r.final);
+  document.getElementById('execFinalLabel').textContent = r.final>0 ? 'A pagar no ajuste anual, depois de todas as compensações.' : 'Sem valor a pagar. O mínimo já está coberto pelo imposto pago e pelas retenções.';
+  document.getElementById('execBase').textContent = fmt.format(r.base);
+  document.getElementById('execAliq').textContent = 'Alíquota do IRPFm de ' + pct(r.aliq) + ', bruto de ' + fmt.format(r.bruto) + '.';
+  document.getElementById('execRet').textContent = fmt.format(r.retencao);
+  document.getElementById('execRec').textContent = rec;
+}
+function textoResumo(){
+  var inp = getInputs();
+  var r = calc(inp);
+  var lines = [];
+  lines.push('ABLAW Tax, IRPFm Lei 15.270/2025');
+  var cl = document.getElementById('cliente').value.trim(); if(cl) lines.push('Cliente: ' + cl);
+  lines.push('Rendimentos totais no ano: ' + fmt.format(inp.rendaTotal));
+  lines.push('Exclusões legais: ' + fmt.format(inp.exclusoes) + ' | Base do IRPFm: ' + fmt.format(r.base));
+  lines.push('Dividendos no ano: ' + fmt.format(inp.dividendos) + ' | Maior dividendo mensal por empresa: ' + fmt.format(inp.divMensal));
+  lines.push('Alíquota do IRPFm: ' + pct(r.aliq) + ' | IRPFm bruto: ' + fmt.format(r.bruto));
+  lines.push('Retenção de dividendos: ' + fmt.format(r.retencao) + ' | Imposto já pago compensado: ' + fmt.format(inp.irAjuste + inp.irExclusivo) + ' | Redutor: ' + fmt.format(r.redutor));
+  lines.push('IRPFm a pagar no ajuste: ' + fmt.format(r.final));
+  lines.push('');
+  lines.push('Recomendação: ' + document.getElementById('recomendacao').textContent);
+  lines.push('Simulação informativa ABLAW Advocacia. Confirmação depende dos informes de rendimentos e dos documentos de cada empresa pagadora.');
+  return lines.join('\n');
+}
+function copiarResumo(){
+  var t = textoResumo();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ showToast('Resumo copiado'); }, function(){ fallbackCopy(t); });
+  } else { fallbackCopy(t); }
+}
+function fallbackCopy(t){
+  var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('Resumo copiado'); }catch(e){ showToast('Não foi possível copiar'); }
+  document.body.removeChild(ta);
+}
+function baixarResumo(){
+  var blob = new Blob([textoResumo()],{type:'text/plain;charset=utf-8'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ablaw-tax-irpfm-lei-15270-resumo.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  showToast('Resumo baixado');
+}
+function showToast(msg){
+  var el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); },2200);
+}
+document.querySelectorAll('.money').forEach(function(el){
+  el.addEventListener('input', function(){ render(); });
+  el.addEventListener('blur', function(){ formatMoneyInput(el); render(); });
+  el.addEventListener('focus', function(){ el.select(); });
+});
+document.getElementById('mesesRet').addEventListener('change', render);
+document.getElementById('aliqPJ').addEventListener('input', render);
+document.getElementById('cliente').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
