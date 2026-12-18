@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ABLAW Tax, Locação PF x Holding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#10243e; --ink2:#3d4f66; --muted:#6b7a8d;
+  --line:#dde2dc; --navy:#0f2340; --navy2:#162f52; --gold:#b9975b; --gold2:#8f743e; --green:#1a7a4c; --green-bg:#e6f4ec;
+  --red:#b42318; --red-bg:#fdecea; --amber:#9a6b12; --amber-bg:#fdf3d7; --radius:18px;
+  --shadow:0 10px 30px rgba(15,35,64,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1524; --surface:#101f36; --surface2:#162a47; --ink:#eef2f7; --ink2:#c2cedd; --muted:#8ea0b5; --line:#243650; --navy:#0f2340; --green-bg:#123527; --red-bg:#3a1a17; --amber-bg:#3a2f10; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+a{color:var(--gold2)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:800;font-size:19px;color:#fff;letter-spacing:.5px}
+.brand strong{font-size:15px;letter-spacing:.14em}
+.brand span{display:block;font-size:11px;letter-spacing:.08em;color:#c9d3e2;font-weight:500;margin-top:2px}
+.topbar nav{display:flex;gap:8px;flex-wrap:wrap}
+.topbar nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.hero{background:var(--navy);color:#fff;padding:28px 20px 34px;background-image:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.hero-inner,.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,54px);line-height:1.02;margin:10px 0 12px;max-width:820px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d3dce9;font-size:16px;line-height:1.6;max-width:720px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(185,151,91,.16);border:1px solid rgba(185,151,91,.5);color:#ecd9ac;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:820px}
+.hstat{border-top:2px solid var(--gold);padding-top:10px}
+.hstat b{font-size:20px;display:block}
+.hstat span{font-size:12.5px;color:#b9c6d8;line-height:1.4;display:block;margin-top:3px}
+.wrap{padding:22px 16px 40px}
+.modebar{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;width:fit-content;box-shadow:var(--shadow);margin-bottom:18px;flex-wrap:wrap}
+.modebar button{border:0;background:transparent;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
+.modebar button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.formcard{padding:20px;position:sticky;top:16px}
+.formcard h2,.card h2{font-family:"Playfair Display",serif;font-size:22px;margin:0 0 6px}
+.formcard p.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:6px;color:var(--ink2)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;background:var(--surface);color:var(--ink);font-weight:600}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field input.mono{font-family:"IBM Plex Mono",monospace;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);line-height:1.35}
+.seg button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.seg4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg4 button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);line-height:1.35;text-align:left}
+.seg4 button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.seg4 button small{display:block;font-weight:500;opacity:.8;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:16px}
+.kpi span{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+.kpi b{font-size:clamp(19px,2.4vw,26px);display:block;margin-top:6px;line-height:1.1}
+.kpi p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.kpi.highlight{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpi.highlight span,.kpi.highlight p{color:#c9d3e2}
+.rec{padding:18px 20px;margin-bottom:14px;border:1px solid #d8c491;background:#fffaf0;color:#3d2f0a}
+@media (prefers-color-scheme: dark){.rec{background:#2a2412;color:#f0e3b8;border-color:#5a4a1f}}
+.rec h3{margin:0 0 6px;font-size:16px}
+.rec p{margin:0;line-height:1.6;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scen{padding:18px;display:flex;flex-direction:column;gap:10px}
+.scen.best{outline:2px solid var(--green);outline-offset:-2px}
+.scen-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.scen-num{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;background:var(--surface2);padding:5px 8px;border-radius:999px;color:var(--ink2)}
+.badge{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;letter-spacing:.03em}
+.badge.best{background:var(--green-bg);color:var(--green)}
+.badge.warn{background:var(--amber-bg);color:var(--amber)}
+.badge.bad{background:var(--red-bg);color:var(--red)}
+.scen h3{font-size:17px;line-height:1.3;margin:2px 0 0}
+.scen .desc{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.rows{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.row span{color:var(--muted)}
+.row b{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
+.row.total{border-top:1px solid var(--line);padding-top:8px;font-size:14.5px}
+.row.total span{color:var(--ink);font-weight:700}
+.row.total b{font-size:15px}
+.row.net b{color:var(--green)}
+.chartcard{padding:20px;margin-top:14px}
+.chartcard h3{margin:0 0 4px;font-size:17px}
+.chartcard p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}
+.bar-track{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy);border-radius:999px;min-width:3px;transition:width .35s ease}
+.bar-fill.best{background:var(--green)}
+.bar-fill.worst{background:#c0564a}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:12.5px}
+.section{margin-top:26px}
+.section h2{font-family:"Playfair Display",serif;font-size:28px;margin:0 0 8px}
+.section>p{color:var(--ink2);line-height:1.65;max-width:820px;margin:0 0 16px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:20px}
+.box h3{margin:0 0 10px;font-size:16px}
+.box ul,.box ol{margin:0;padding-left:19px;line-height:1.65;font-size:14px;color:var(--ink2);display:grid;gap:7px}
+.box p{font-size:14px;line-height:1.65;color:var(--ink2);margin:0 0 10px}
+.law{font-size:13px;background:var(--surface2);border-radius:12px;padding:12px 14px;line-height:1.6;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tbody th{font-weight:700}
+.tablewrap{overflow:hidden;padding:6px 14px 14px}
+details{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
+details p{color:var(--ink2);line-height:1.65;font-size:14px;margin:0 0 14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#171106}
+.btn.ghost{background:transparent;color:var(--ink)}
+.exec{display:none}
+body.exec-mode .calc-area{display:none}
+body.exec-mode .exec{display:block}
+.exec-cover{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 24px;margin-bottom:14px}
+.exec-cover h2{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,42px);margin:8px 0;line-height:1.1}
+.exec-cover p{color:#d3dce9;line-height:1.6;max-width:700px;margin:0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1}
+.grid>*{min-width:0}.formcard{min-width:0;max-width:100%}.wrap{max-width:1180px;width:100%}
+.hidden-field{display:none}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .formcard{position:static;width:100%}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .seg,.seg4{grid-template-columns:minmax(0,1fr)}
+  .duo,.cols,.kpis{grid-template-columns:minmax(0,1fr)}
+  .hero-stats{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:110px minmax(0,1fr) 92px}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  table{min-width:620px}
+  .topbar nav a{padding:8px 10px}
+}
+@media print{ .topbar nav,.modebar,.formcard,.actions{display:none!important} body{background:#fff} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">A</div><div><strong>ABLAW TAX</strong><span>ABLAW Advocacia, Planejamento Patrimonial e Tributário</span></div></div>
+  <nav><a href="#calculadora">Calculadora</a><a href="#fundamentos">Fundamentos</a><a href="#passos">Passo a passo</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="pill">Ferramenta 02, Hub ABLAW Tax</span>
+    <h1>Locação na pessoa física ou na holding: <em>onde o aluguel rende mais, líquido.</em></h1>
+    <p>Compare a carga tributária e a renda líquida do aluguel recebido como pessoa física, pela tabela progressiva do carnê-leão, e dentro de uma holding patrimonial no Lucro Presumido, para locação residencial, comercial, de curta temporada e de terrenos. Com custo de contabilidade, ponto de virada e leitura da ABLAW.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>Até 27,5% na PF</b><span>Alíquota máxima da tabela progressiva do IRPF sobre o aluguel líquido de despesas dedutíveis.</span></div>
+      <div class="hstat"><b>11,33% na holding</b><span>Carga federal típica do Lucro Presumido sobre a receita bruta de locação, antes do adicional de IRPJ e dos custos da empresa.</span></div>
+      <div class="hstat"><b>O ponto de virada decide</b><span>Abaixo de certo aluguel, a contabilidade e os custos da holding comem a economia. A calculadora mostra esse valor.</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="calculadora">
+  <div class="modebar" role="tablist" aria-label="Modo de visualização">
+    <button id="btnCalc" class="active" onclick="setMode('calc')">Calculadora completa</button>
+    <button id="btnExec" onclick="setMode('exec')">Apresentação executiva</button>
+  </div>
+
+  <div class="calc-area">
+    <div class="grid">
+      <aside class="card formcard">
+        <h2>Dados da locação</h2>
+        <p class="sub">Informe o aluguel total do mês, somando todos os imóveis do mesmo titular ou da mesma holding. O resultado recalcula na hora.</p>
+
+        <div class="field"><label for="cliente">Cliente ou operação (opcional)</label><input id="cliente" type="text" placeholder="Ex.: Família Silva, Holding Patrimonial" autocomplete="off"><div class="hint">Aparece no cabeçalho da apresentação executiva.</div></div>
+
+        <div class="field"><label>Tipo de locação</label>
+          <div class="seg4" id="tipoSeg">
+            <button data-tipo="residencial" class="active" onclick="setTipo('residencial')">Residencial<small>Contrato longo, moradia</small></button>
+            <button data-tipo="comercial" onclick="setTipo('comercial')">Comercial<small>Lojas, salas, galpões</small></button>
+            <button data-tipo="temporada" onclick="setTipo('temporada')">Curta temporada<small>Diárias, plataformas digitais</small></button>
+            <button data-tipo="terreno" onclick="setTipo('terreno')">Terreno<small>Área, estacionamento, outdoor</small></button>
+          </div>
+          <div class="hint" id="tipoHint">Regra padrão dos dois lados: IRPF progressivo na PF e Lucro Presumido sobre a receita bruta na holding, sem ISS sobre locação pura.</div>
+        </div>
+
+        <div class="field"><label for="aluguel">Aluguel bruto mensal total (R$)</label><input id="aluguel" class="mono money" type="text" inputmode="numeric" value="R$ 20.000,00"><div class="hint">Some todos os aluguéis recebidos no mês. É sobre esse total que a comparação faz sentido.</div></div>
+        <div class="field"><label for="despesas">Despesas mensais pagas pelo locador (R$)</label><input id="despesas" class="mono money" type="text" inputmode="numeric" value="R$ 1.500,00"><div class="hint">IPTU, condomínio, taxa de administração e manutenção quando são do locador. Na PF, reduzem a base do carnê-leão. Na holding, reduzem o caixa, mas não reduzem o imposto do Lucro Presumido, que é sobre a receita bruta.</div></div>
+
+        <div class="two">
+          <div class="field"><label for="outros">Outros rendimentos tributáveis da PF no mês (R$)</label><input id="outros" class="mono money" type="text" inputmode="numeric" value="R$ 0,00"><div class="hint">Salário, aposentadoria ou outro aluguel já tributado. O imposto do aluguel é calculado pelo acréscimo que ele gera sobre esses rendimentos.</div></div>
+          <div class="field"><label for="titulares">Titulares que dividem o aluguel na PF</label>
+            <select id="titulares">
+              <option value="1" selected>1 pessoa</option>
+              <option value="2">2 pessoas (ex.: casal)</option>
+              <option value="3">3 pessoas</option>
+              <option value="4">4 pessoas</option>
+            </select>
+            <div class="hint">Dividir entre cônjuges ou coproprietários reparte a base e pode baixar a faixa de cada um. Só vale se a divisão for real, conforme a propriedade e o contrato.</div>
+          </div>
+        </div>
+
+        <div class="field"><label for="contabilidade">Custo mensal da holding (R$)</label><input id="contabilidade" class="mono money" type="text" inputmode="numeric" value="R$ 800,00"><div class="hint">Contabilidade, certidões, taxas e manutenção da empresa. Se a holding já existe por outros motivos, informe apenas o custo adicional da locação, que pode ser zero.</div></div>
+
+        <div class="field hidden-field" id="issField"><label for="iss">ISS sobre hospedagem, curta temporada (%)</label><input id="iss" type="number" min="0" max="5" step="0.5" value="0"><div class="hint">Locação pura não paga ISS, Súmula Vinculante 31 do STF. Se a operação inclui serviços de hospedagem, como limpeza, lavanderia e recepção, o município pode cobrar ISS sobre a receita da holding. Informe a alíquota do seu município, de 2% a 5%, ou deixe zero para locação sem serviços.</div></div>
+
+        <div class="field"><label>Distribuição do lucro da holding</label>
+          <div class="seg">
+            <button id="distSim" class="active" onclick="setDist(true)">Distribui aos sócios<br><small style="font-weight:500;opacity:.8">Compara o líquido que chega à família</small></button>
+            <button id="distNao" onclick="setDist(false)">Reinveste na holding<br><small style="font-weight:500;opacity:.8">Sem distribuição no mês</small></button>
+          </div>
+          <div class="hint">Pela Lei 15.270/2025, a partir de 2026 dividendos acima de R$ 50 mil no mês, por beneficiário, sofrem retenção de 10%. A calculadora aplica essa regra quando a distribuição ultrapassa o limite e mostra a linha separada.</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" onclick="setMode('exec')">Ver apresentação executiva</button>
+          <button class="btn ghost" onclick="resetExemplo()">Restaurar exemplo</button>
+        </div>
+      </aside>
+
+      <div>
+        <div class="kpis">
+          <div class="card kpi highlight"><span id="kpiWinnerLabel">Rende mais na holding</span><b id="kpiDiff">R$ 0</b><p id="kpiDiffLabel">Diferença de renda líquida por mês entre os dois caminhos.</p></div>
+          <div class="card kpi"><span>Economia em 12 meses</span><b id="kpiAno">R$ 0</b><p>Diferença anual de líquido, mantidos o aluguel e os custos atuais.</p></div>
+          <div class="card kpi"><span>Ponto de virada</span><b id="kpiBreakeven">R$ 0</b><p id="kpiBreakevenLabel">Aluguel mensal a partir do qual a holding passa a render mais, com os custos informados.</p></div>
+        </div>
+
+        <div class="card rec"><h3>Leitura da ABLAW para este caso</h3><p id="recomendacao"></p></div>
+
+        <div class="duo" id="duo"></div>
+
+        <div class="card chartcard">
+          <h3>Renda líquida mensal em cada caminho</h3>
+          <p>Quanto sobra por mês depois de despesas pagas pelo locador, impostos e, na holding, custo de manutenção e eventual retenção sobre dividendos.</p>
+          <div id="chartNet"></div>
+          <h3 style="margin-top:18px">Carga tributária efetiva sobre o aluguel bruto</h3>
+          <p>Só impostos, sem despesas e sem contabilidade. Mostra por que a diferença cresce quando o aluguel sobe.</p>
+          <div id="chartTax"></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">Tabela consolidada</h2></div>
+          <div class="tablewrap table-scroll"><table>
+            <thead><tr><th>Item</th><th>Pessoa física, mês</th><th>Pessoa física, ano</th><th>Holding, mês</th><th>Holding, ano</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exec" id="execView">
+    <div class="exec-cover">
+      <span class="pill">Apresentação executiva, ABLAW Tax</span>
+      <h2 id="execTitle">Locação: pessoa física ou holding patrimonial</h2>
+      <p id="execSub"></p>
+    </div>
+    <div class="kpis">
+      <div class="card kpi highlight"><span>Caminho recomendado</span><b id="execBest" style="font-size:20px">Holding</b><p id="execBestCost"></p></div>
+      <div class="card kpi"><span>Aluguel bruto mensal</span><b id="execAluguel">R$ 0</b><p id="execDesc"></p></div>
+      <div class="card kpi"><span>Diferença em 12 meses</span><b id="execAno">R$ 0</b><p>Diferença de renda líquida anual entre os dois caminhos.</p></div>
+    </div>
+    <div class="card rec"><h3>Recomendação</h3><p id="execRec"></p></div>
+    <div class="card">
+      <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">Os dois caminhos, em uma página</h2></div>
+      <div class="tablewrap table-scroll"><table>
+        <thead><tr><th>Caminho</th><th>Impostos no mês</th><th>Carga sobre o bruto</th><th>Líquido no mês</th><th>Líquido no ano</th></tr></thead>
+        <tbody id="execBody"></tbody>
+      </table></div>
+      <div style="padding:0 18px 18px">
+        <p style="color:var(--muted);font-size:13px;line-height:1.6">Simulação com base nos valores informados, na tabela progressiva mensal do IRPF vigente desde maio de 2025, no Lucro Presumido para locação de bens próprios com presunção de 32%, IRPJ de 15% mais adicional de 10%, CSLL de 9%, PIS de 0,65% e Cofins de 3%, e na regra de dividendos da Lei 15.270/2025. Não inclui o custo de integralizar os imóveis na holding, ITBI e ganho de capital da transferência, que a Ferramenta 01 do ABLAW Tax calcula, nem a transição do IBS e da CBS da Reforma Tributária. A confirmação final depende dos contratos, das despesas comprovadas e da análise dos documentos pela ABLAW.</p>
+        <div class="actions">
+          <button class="btn gold" onclick="copiarResumo()">Copiar resumo para WhatsApp</button>
+          <button class="btn primary" onclick="baixarResumo()">Baixar resumo (.txt)</button>
+          <a class="btn ghost" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW, Abi</a>
+          <button class="btn ghost" onclick="setMode('calc')">Voltar à calculadora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="fundamentos">
+    <h2>Como cada lado é tributado</h2>
+    <p>A diferença não está só na alíquota. Na pessoa física o imposto é progressivo e incide sobre o aluguel já descontado das despesas do locador. Na holding do Lucro Presumido o imposto é uma porcentagem quase fixa da receita bruta, sem descontar despesa nenhuma, e a empresa tem custo para existir. É o cruzamento dessas duas curvas que decide.</p>
+    <div class="cols">
+      <div class="card box"><h3>Pessoa física: carnê-leão progressivo</h3>
+        <p>Aluguel recebido de pessoa física entra no carnê-leão mensal e, no ajuste anual, soma com os demais rendimentos tributáveis. Aluguel pago por empresa locatária sofre retenção na fonte pela mesma tabela, com o mesmo efeito final.</p>
+        <ul><li>Até R$ 2.428,80: isento</li><li>De R$ 2.428,81 a R$ 2.826,65: 7,5%, parcela a deduzir de R$ 182,16</li><li>De R$ 2.826,66 a R$ 3.751,05: 15%, parcela de R$ 394,16</li><li>De R$ 3.751,06 a R$ 4.664,68: 22,5%, parcela de R$ 675,49</li><li>Acima de R$ 4.664,68: 27,5%, parcela de R$ 908,73</li></ul>
+        <div class="law">Tabela mensal vigente desde maio de 2025. Despesas com IPTU, condomínio e administração pagas pelo locador e comprovadas reduzem a base. Desconto simplificado mensal e dependentes podem melhorar o resultado no ajuste, conforme o perfil de cada titular.</div>
+      </div>
+      <div class="card box"><h3>Holding: Lucro Presumido sobre o bruto</h3>
+        <p>Para locação de bens próprios, a lei presume lucro de 32% da receita. Sobre essa presunção incidem IRPJ e CSLL, e sobre a receita cheia incidem PIS e Cofins cumulativos. Locação pura de imóvel não paga ISS.</p>
+        <ul><li>IRPJ: 15% sobre 32% da receita, igual a 4,80% do bruto</li><li>Adicional de IRPJ: 10% sobre a presunção que passar de R$ 20 mil no mês</li><li>CSLL: 9% sobre 32% da receita, igual a 2,88% do bruto</li><li>PIS: 0,65% do bruto. Cofins: 3% do bruto</li><li>Total típico: 11,33% do bruto, antes do adicional</li></ul>
+        <div class="law">Holding patrimonial de locação não entra no Simples Nacional por essa receita e, no Lucro Real, raramente compensa nessa atividade. Por isso o comparador trabalha com o Lucro Presumido, que é o regime usual dessas holdings.</div>
+      </div>
+      <div class="card box"><h3>Quando a holding costuma compensar</h3>
+        <ul>
+          <li>Aluguel total alto, com a PF já travada nos 27,5% marginais</li>
+          <li>Holding que já existe para sucessão e proteção, sem custo adicional relevante</li>
+          <li>Vários imóveis e titulares, com gestão centralizada e governança da família</li>
+          <li>Objetivo além do imposto: sucessão das quotas, blindagem e regras de administração do patrimônio</li>
+          <li>Locador sem outros rendimentos altos na PF que empurrem o aluguel para a faixa máxima logo no primeiro real</li>
+        </ul>
+      </div>
+      <div class="card box"><h3>Quando a PF costuma compensar, e os custos escondidos</h3>
+        <ul>
+          <li>Aluguel baixo ou dividido entre vários titulares, com faixas menores da tabela</li>
+          <li>Custo de abrir e manter a holding maior que a economia de imposto</li>
+          <li>Custo de entrada esquecido: levar o imóvel para a holding pode gerar ITBI sobre o excedente e ganho de capital, calcule na Ferramenta 01 antes de decidir</li>
+          <li>Dividendos acima de R$ 50 mil no mês por beneficiário, com retenção de 10% a partir de 2026, Lei 15.270/2025</li>
+          <li>Reforma Tributária, LC 214/2025: IBS e CBS passam a alcançar a locação de forma gradual na transição, para PJ sempre e para PF com mais de 3 imóveis e receita anual acima de R$ 240 mil. O desenho precisa prever essa virada</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="passos">
+    <h2>Passo a passo da decisão</h2>
+    <p>Da simulação à migração dos contratos, na ordem em que a ABLAW conduz a troca de titularidade da locação.</p>
+    <div class="cols">
+      <div class="card box"><h3>1 a 3, diagnóstico e desenho</h3><ol><li><b>Levantamento:</b> contratos, valores, despesas do locador, titularidade atual e outros rendimentos de cada proprietário.</li><li><b>Simulação completa:</b> esta comparação de fluxo mensal junto com o custo de entrada da Ferramenta 01, ITBI na integralização, para saber em quantos meses a economia paga a migração.</li><li><b>Desenho da holding:</b> capital social, quotas entre os familiares, administração, regras de sucessão e regime tributário confirmados com a contabilidade.</li></ol></div>
+      <div class="card box"><h3>4 a 6, migração e rotina</h3><ol><li><b>Integralização e registro:</b> ato societário, Junta Comercial e registro da transferência na matrícula de cada imóvel.</li><li><b>Contratos de locação:</b> aditivos ou novos contratos com a holding como locadora, aviso aos locatários e troca da conta de recebimento.</li><li><b>Rotina mensal:</b> emissão das guias do Lucro Presumido, escrituração, distribuição de lucros documentada e revisão anual da comparação, porque aluguel, custos e lei mudam.</li></ol></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Curta temporada, tipo Airbnb, muda a tributação?</summary><p>Na pessoa física, a regra continua sendo o carnê-leão progressivo sobre o valor recebido, descontadas as despesas comprovadas do anfitrião. Na holding, se for locação pura, segue o Lucro Presumido de locação. Se a operação presta serviços de hospedagem, com limpeza durante a estadia, lavanderia, recepção ou café, o município pode exigir ISS e o enquadramento muda. Por isso a calculadora abre o campo de ISS quando você escolhe curta temporada: informe a alíquota apenas se houver serviços.</p></details>
+    <details><summary>Aluguel comercial recebido de empresa tem retenção. Isso muda a conta?</summary><p>Muda o fluxo, não a carga final. Quando o locatário é pessoa jurídica e o locador é pessoa física, a empresa retém o IRPF pela tabela progressiva e repassa à Receita. No ajuste anual esse valor é compensado. Na holding locadora não há essa retenção do aluguel, e sim as guias próprias do Lucro Presumido.</p></details>
+    <details><summary>Dividir o aluguel entre o casal realmente reduz o imposto?</summary><p>Reduz quando a divisão é verdadeira: bem comum ou copropriedade, contrato coerente e recebimento declarado por cada titular na sua proporção. Cada um aplica a tabela sobre a sua parte, o que pode tirar parte da renda da faixa de 27,5%. Divisão só no papel, sem lastro na propriedade, é planejamento frágil e a ABLAW não recomenda.</p></details>
+    <details><summary>Por que a calculadora pede os outros rendimentos?</summary><p>Porque o imposto do aluguel na PF depende da faixa em que ele cai. Quem já tem salário ou aposentadoria alta paga 27,5% sobre praticamente todo o aluguel. Quem não tem outra renda usa as faixas menores primeiro. Sem esse dado, a comparação mais comum erra justamente no ponto que decide.</p></details>
+    <details><summary>A economia mensal garante que devo migrar?</summary><p>Não sozinha. É preciso descontar o custo de entrada, ITBI e eventual ganho de capital da integralização, e dividir esse custo pela economia mensal para achar o prazo de retorno. Some a isso sucessão, proteção patrimonial e a transição do IBS e da CBS. A decisão boa é a que soma fluxo, custo de entrada e objetivo da família, e é essa conta completa que a ABLAW fecha com você.</p></details>
+    <details><summary>Esta simulação substitui a análise do meu caso?</summary><p>Não. Ela organiza a decisão com as regras gerais e os valores que você informou. Despesas dedutíveis comprovadas, dependentes, desconto simplificado, enquadramento da curta temporada, alíquota municipal de ISS e o custo real da contabilidade alteram o resultado. A ABLAW confirma todos os pontos nos contratos e documentos antes de qualquer migração.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><b>ABLAW Advocacia</b>, RioMar Trade Center, Torre A, sala 1710, Recife/PE. ABLAW Tax é o hub de ferramentas e conteúdo tributário da ABLAW para clientes e famílias empresárias. Conteúdo informativo, sem caráter de consulta jurídica individual. Valores simulados em 18 de dezembro de 2026 com as regras informadas nesta página.</p>
+  <p>Atendimento oficial no WhatsApp +55 81 99251-7866 (Abi). Em caso de divergência entre esta simulação e as guias emitidas, prevalece a legislação vigente na data do fato gerador.</p>
+</footer>
+
+<div class="toast" id="toast">Resumo copiado</div>
+
+<script>
+var tipoAtual = 'residencial';
+var distribui = true;
+var fmt = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+var TIPO_LABEL = {residencial:'Residencial de longo prazo', comercial:'Comercial', temporada:'Curta temporada', terreno:'Terreno'};
+var TIPO_HINT = {
+  residencial:'Regra padrão dos dois lados: IRPF progressivo na PF e Lucro Presumido sobre a receita bruta na holding, sem ISS sobre locação pura.',
+  comercial:'Mesma tributação do residencial. Se o locatário for empresa e o locador PF, a empresa retém o IRPF na fonte pela tabela, sem mudar a carga final.',
+  temporada:'Na PF, carnê-leão sobre o recebido. Na holding, locação pura segue o Presumido. Com serviços de hospedagem, o município pode cobrar ISS: ajuste o campo abaixo.',
+  terreno:'Locação de terreno urbano segue a regra padrão. Arrendamento rural com exploração agrícola tem regras próprias e precisa de análise separada.'
+};
+function parseMoney(id){
+  var v = document.getElementById(id).value.replace(/[^\d]/g,'');
+  return v ? parseInt(v,10)/100 : 0;
+}
+function formatMoneyInput(el){
+  var v = el.value.replace(/[^\d]/g,'');
+  if(!v){ el.value='R$ 0,00'; return; }
+  var n = parseInt(v,10)/100;
+  el.value = fmt.format(n);
+}
+function irpfMensal(base){
+  if(base<=0) return 0;
+  var faixas=[
+    {lim:2428.80, aliq:0, ded:0},
+    {lim:2826.65, aliq:0.075, ded:182.16},
+    {lim:3751.05, aliq:0.15, ded:394.16},
+    {lim:4664.68, aliq:0.225, ded:675.49},
+    {lim:Infinity, aliq:0.275, ded:908.73}
+  ];
+  for(var i=0;i<faixas.length;i++){
+    if(base<=faixas[i].lim || i===faixas.length-1){
+      return Math.max(0, base*faixas[i].aliq - faixas[i].ded);
+    }
+  }
+  return 0;
+}
+function calcPF(aluguel, despesas, outros, titulares){
+  var baseLiquida = Math.max(0, aluguel - despesas);
+  var porTitularBase = baseLiquida / titulares;
+  var porTitularOutros = outros / titulares;
+  var impostoPorTitular = irpfMensal(porTitularBase + porTitularOutros) - irpfMensal(porTitularOutros);
+  var imposto = impostoPorTitular * titulares;
+  var liquido = aluguel - despesas - imposto;
+  return {imposto:imposto, liquido:liquido, base:baseLiquida, carga: aluguel>0 ? imposto/aluguel : 0};
+}
+function calcPJ(aluguel, despesas, contabilidade, issAliq, distribuirFlag, titulares){
+  var presumida = aluguel * 0.32;
+  var irpjBase = presumida * 0.15;
+  var adicional = Math.max(0, presumida - 20000) * 0.10;
+  var irpj = irpjBase + adicional;
+  var csll = presumida * 0.09;
+  var pis = aluguel * 0.0065;
+  var cofins = aluguel * 0.03;
+  var iss = aluguel * (issAliq/100);
+  var impostos = irpj + csll + pis + cofins + iss;
+  var lucroCaixa = aluguel - despesas - impostos - contabilidade;
+  var retencao = 0;
+  if(distribuirFlag && lucroCaixa > 0){
+    var porBeneficiario = lucroCaixa / Math.max(1, titulares);
+    if(porBeneficiario > 50000){ retencao = lucroCaixa * 0.10; }
+  }
+  var liquido = lucroCaixa - retencao;
+  return {irpj:irpj, adicional:adicional, csll:csll, pis:pis, cofins:cofins, iss:iss, impostos:impostos, retencao:retencao, liquido:liquido, carga: aluguel>0 ? impostos/aluguel : 0};
+}
+function setTipo(t){
+  tipoAtual = t;
+  var btns = document.querySelectorAll('#tipoSeg button');
+  btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tipo')===t); });
+  document.getElementById('tipoHint').textContent = TIPO_HINT[t];
+  document.getElementById('issField').classList.toggle('hidden-field', t!=='temporada');
+  render();
+}
+function setDist(v){
+  distribui = v;
+  document.getElementById('distSim').classList.toggle('active', v);
+  document.getElementById('distNao').classList.toggle('active', !v);
+  render();
+}
+function setMode(m){
+  document.body.classList.toggle('exec-mode', m==='exec');
+  document.getElementById('btnCalc').classList.toggle('active', m==='calc');
+  document.getElementById('btnExec').classList.toggle('active', m==='exec');
+  if(m==='exec'){ window.scrollTo({top:0,behavior:'smooth'}); }
+  render();
+}
+function resetExemplo(){
+  document.getElementById('cliente').value='';
+  document.getElementById('aluguel').value='R$ 20.000,00';
+  document.getElementById('despesas').value='R$ 1.500,00';
+  document.getElementById('outros').value='R$ 0,00';
+  document.getElementById('titulares').value='1';
+  document.getElementById('contabilidade').value='R$ 800,00';
+  document.getElementById('iss').value=0;
+  setDist(true);
+  setTipo('residencial');
+}
+function getInputs(){
+  return {
+    aluguel: parseMoney('aluguel'),
+    despesas: parseMoney('despesas'),
+    outros: parseMoney('outros'),
+    titulares: parseInt(document.getElementById('titulares').value,10)||1,
+    contabilidade: parseMoney('contabilidade'),
+    iss: parseFloat(document.getElementById('iss').value)||0
+  };
+}
+function breakeven(inp){
+  var step = 100;
+  var prev = null;
+  for(var r=0; r<=300000; r+=step){
+    var pf = calcPF(r, inp.despesas, inp.outros, inp.titulares);
+    var pj = calcPJ(r, inp.despesas, inp.contabilidade, tipoAtual==='temporada'?inp.iss:0, distribui, inp.titulares);
+    var diff = pj.liquido - pf.liquido;
+    if(diff >= 0){
+      if(r===0) return 0;
+      return r;
+    }
+    prev = diff;
+  }
+  return null;
+}
+function pct(v){ return (v*100).toLocaleString('pt-BR',{minimumFractionDigits:2, maximumFractionDigits:2})+'%'; }
+function render(){
+  var inp = getInputs();
+  var issAplicado = tipoAtual==='temporada' ? inp.iss : 0;
+  var pf = calcPF(inp.aluguel, inp.despesas, inp.outros, inp.titulares);
+  var pj = calcPJ(inp.aluguel, inp.despesas, inp.contabilidade, issAplicado, distribui, inp.titulares);
+  var holdingWins = pj.liquido >= pf.liquido;
+  var diff = pj.liquido - pf.liquido;
+  var diffAbs = Math.abs(diff);
+
+  document.getElementById('kpiWinnerLabel').textContent = holdingWins ? 'Rende mais na holding' : 'Rende mais na pessoa física';
+  document.getElementById('kpiDiff').textContent = fmt.format(diffAbs) + ' / mês';
+  document.getElementById('kpiDiffLabel').textContent = holdingWins
+    ? 'A holding entrega esse valor a mais de líquido por mês, já com contabilidade' + (pj.retencao>0 ? ' e retenção de dividendos.' : '.')
+    : 'A pessoa física entrega esse valor a mais de líquido por mês, já considerada a contabilidade da holding.';
+  document.getElementById('kpiAno').textContent = fmt.format(diffAbs*12);
+  var be = breakeven(inp);
+  document.getElementById('kpiBreakeven').textContent = be===null ? 'Acima de R$ 300 mil' : fmt.format(be) + ' / mês';
+  document.getElementById('kpiBreakevenLabel').textContent = be===null
+    ? 'Com estes custos e rendimentos, a holding não alcança a PF na faixa simulada até R$ 300 mil de aluguel.'
+    : (holdingWins ? 'Seu aluguel atual está acima do ponto de virada, por isso a holding está na frente.' : 'Seu aluguel atual está abaixo do ponto de virada, por isso a PF está na frente.');
+
+  var rec = '';
+  if(inp.aluguel<=0){
+    rec = 'Informe o aluguel bruto mensal para ver a comparação. Some todos os imóveis do mesmo titular, porque é o total que define a faixa da pessoa física e o adicional de IRPJ da holding.';
+  } else if(holdingWins){
+    rec = 'Para ' + TIPO_LABEL[tipoAtual].toLowerCase() + ' com aluguel de ' + fmt.format(inp.aluguel) + ' por mês, a leitura da ABLAW é a holding: líquido de ' + fmt.format(pj.liquido) + ' contra ' + fmt.format(pf.liquido) + ' na pessoa física, economia de ' + fmt.format(diffAbs) + ' por mês e ' + fmt.format(diffAbs*12) + ' em 12 meses. A carga cai de ' + pct(pf.carga) + ' para ' + pct(pj.carga) + ' sobre o bruto. Antes de migrar, some o custo de entrada da integralização, calculado na Ferramenta 01, e divida pela economia mensal para confirmar o prazo de retorno.';
+  } else {
+    rec = 'Para ' + TIPO_LABEL[tipoAtual].toLowerCase() + ' com aluguel de ' + fmt.format(inp.aluguel) + ' por mês, a leitura da ABLAW é manter na pessoa física por enquanto: líquido de ' + fmt.format(pf.liquido) + ' contra ' + fmt.format(pj.liquido) + ' na holding. Mesmo com carga menor no Presumido, ' + pct(pj.carga) + ' contra ' + pct(pf.carga) + ', o custo mensal de ' + fmt.format(inp.contabilidade) + ' da empresa consome a vantagem. A holding volta a fazer sentido por imposto a partir de ' + (be===null ? 'valores bem mais altos de aluguel' : fmt.format(be) + ' de aluguel mensal') + ', ou antes disso se o objetivo principal for sucessão e proteção patrimonial.';
+  }
+  if(pj.retencao>0){
+    rec += ' Atenção: a distribuição mensal supera R$ 50 mil por beneficiário, por isso a retenção de 10% da Lei 15.270/2025 entrou na conta da holding, no valor de ' + fmt.format(pj.retencao) + ' por mês. Reinvestir parte do lucro ou rever o ritmo de distribuição muda esse ponto.';
+  }
+  if(tipoAtual==='temporada' && issAplicado===0){
+    rec += ' Na curta temporada, a simulação considerou locação sem serviços de hospedagem, sem ISS. Se houver limpeza durante a estadia, lavanderia ou recepção, informe a alíquota do município para refazer a conta.';
+  }
+  document.getElementById('recomendacao').textContent = rec;
+
+  var pfRows =
+    '<div class="row"><span>Aluguel bruto</span><b>' + fmt.format(inp.aluguel) + '</b></div>'
+    + '<div class="row"><span>Despesas do locador</span><b>- ' + fmt.format(inp.despesas) + '</b></div>'
+    + '<div class="row"><span>Base do carnê-leão</span><b>' + fmt.format(pf.base) + '</b></div>'
+    + '<div class="row"><span>IRPF do aluguel</span><b>- ' + fmt.format(pf.imposto) + '</b></div>'
+    + '<div class="row"><span>Carga sobre o bruto</span><b>' + pct(pf.carga) + '</b></div>'
+    + '<div class="row total net"><span>Líquido no mês</span><b>' + fmt.format(pf.liquido) + '</b></div>'
+    + '<div class="row"><span>Líquido em 12 meses</span><b>' + fmt.format(pf.liquido*12) + '</b></div>';
+  var pjRows =
+    '<div class="row"><span>Aluguel bruto</span><b>' + fmt.format(inp.aluguel) + '</b></div>'
+    + '<div class="row"><span>Despesas do locador</span><b>- ' + fmt.format(inp.despesas) + '</b></div>'
+    + '<div class="row"><span>IRPJ (com adicional de ' + fmt.format(pj.adicional) + ')</span><b>- ' + fmt.format(pj.irpj) + '</b></div>'
+    + '<div class="row"><span>CSLL</span><b>- ' + fmt.format(pj.csll) + '</b></div>'
+    + '<div class="row"><span>PIS e Cofins</span><b>- ' + fmt.format(pj.pis + pj.cofins) + '</b></div>'
+    + (issAplicado>0 ? '<div class="row"><span>ISS hospedagem (' + issAplicado.toLocaleString('pt-BR') + '%)</span><b>- ' + fmt.format(pj.iss) + '</b></div>' : '')
+    + '<div class="row"><span>Custo da holding</span><b>- ' + fmt.format(inp.contabilidade) + '</b></div>'
+    + (pj.retencao>0 ? '<div class="row"><span>Retenção dividendos, Lei 15.270/2025</span><b>- ' + fmt.format(pj.retencao) + '</b></div>' : '')
+    + '<div class="row"><span>Carga tributária sobre o bruto</span><b>' + pct(pj.carga) + '</b></div>'
+    + '<div class="row total net"><span>Líquido no mês</span><b>' + fmt.format(pj.liquido) + '</b></div>'
+    + '<div class="row"><span>Líquido em 12 meses</span><b>' + fmt.format(pj.liquido*12) + '</b></div>';
+
+  document.getElementById('duo').innerHTML =
+    '<article class="card scen' + (!holdingWins ? ' best' : '') + '">'
+    + '<div class="scen-head"><span class="scen-num">PESSOA FÍSICA</span><span class="badge ' + (!holdingWins ? 'best' : 'warn') + '">' + (!holdingWins ? 'RENDE MAIS HOJE' : 'CARNÊ-LEÃO') + '</span></div>'
+    + '<h3>Aluguel no CPF, tabela progressiva</h3><p class="desc">Imposto mensal pelo carnê-leão sobre o aluguel líquido das despesas do locador, somado aos outros rendimentos' + (inp.titulares>1 ? ' e dividido entre ' + inp.titulares + ' titulares.' : '.') + '</p>'
+    + '<div class="rows">' + pfRows + '</div></article>'
+    + '<article class="card scen' + (holdingWins ? ' best' : '') + '">'
+    + '<div class="scen-head"><span class="scen-num">HOLDING</span><span class="badge ' + (holdingWins ? 'best' : 'warn') + '">' + (holdingWins ? 'RENDE MAIS HOJE' : 'LUCRO PRESUMIDO') + '</span></div>'
+    + '<h3>Holding patrimonial, Lucro Presumido</h3><p class="desc">Impostos federais sobre a receita bruta de locação, com presunção de 32%, mais o custo mensal de manutenção da empresa' + (distribui ? ' e a distribuição aos sócios.' : ', sem distribuição no mês.') + '</p>'
+    + '<div class="rows">' + pjRows + '</div></article>';
+
+  var maxNet = Math.max(pf.liquido, pj.liquido, 1);
+  function bar(label, val, cls){
+    var p = Math.max(2, val/maxNet*100);
+    return '<div class="bar-row"><span>' + label + '</span><div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + p + '%"></div></div><span class="bar-val">' + fmt.format(val) + '</span></div>';
+  }
+  document.getElementById('chartNet').innerHTML =
+    bar('Pessoa física', pf.liquido, !holdingWins ? 'best' : '') + bar('Holding', pj.liquido, holdingWins ? 'best' : '');
+  var maxTax = Math.max(pf.carga, pj.carga, 0.01);
+  function barTax(label, carga, imposto, cls){
+    var p = Math.max(2, carga/maxTax*100);
+    return '<div class="bar-row"><span>' + label + '</span><div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + p + '%"></div></div><span class="bar-val">' + pct(carga) + '</span></div>';
+  }
+  document.getElementById('chartTax').innerHTML =
+    barTax('Pessoa física', pf.carga, pf.imposto, pf.carga>pj.carga ? 'worst' : '') + barTax('Holding', pj.carga, pj.impostos, pj.carga>pf.carga ? 'worst' : '');
+
+  var tb = '';
+  tb += '<tr><th>Aluguel bruto</th><td>' + fmt.format(inp.aluguel) + '</td><td>' + fmt.format(inp.aluguel*12) + '</td><td>' + fmt.format(inp.aluguel) + '</td><td>' + fmt.format(inp.aluguel*12) + '</td></tr>';
+  tb += '<tr><th>Despesas do locador</th><td>- ' + fmt.format(inp.despesas) + '</td><td>- ' + fmt.format(inp.despesas*12) + '</td><td>- ' + fmt.format(inp.despesas) + '</td><td>- ' + fmt.format(inp.despesas*12) + '</td></tr>';
+  tb += '<tr><th>Impostos sobre o aluguel</th><td>- ' + fmt.format(pf.imposto) + '</td><td>- ' + fmt.format(pf.imposto*12) + '</td><td>- ' + fmt.format(pj.impostos) + '</td><td>- ' + fmt.format(pj.impostos*12) + '</td></tr>';
+  tb += '<tr><th>Custo da holding e retenção de dividendos</th><td>R$ 0,00</td><td>R$ 0,00</td><td>- ' + fmt.format(inp.contabilidade + pj.retencao) + '</td><td>- ' + fmt.format((inp.contabilidade + pj.retencao)*12) + '</td></tr>';
+  tb += '<tr><th>Renda líquida</th><td><b>' + fmt.format(pf.liquido) + '</b></td><td><b>' + fmt.format(pf.liquido*12) + '</b></td><td><b>' + fmt.format(pj.liquido) + '</b></td><td><b>' + fmt.format(pj.liquido*12) + '</b></td></tr>';
+  document.getElementById('tbody').innerHTML = tb;
+
+  var cliente = document.getElementById('cliente').value.trim();
+  document.getElementById('execTitle').textContent = cliente ? 'Locação PF x Holding, ' + cliente : 'Locação: pessoa física ou holding patrimonial';
+  document.getElementById('execSub').textContent = 'Locação do tipo ' + TIPO_LABEL[tipoAtual].toLowerCase() + ', aluguel bruto de ' + fmt.format(inp.aluguel) + ' por mês, despesas do locador de ' + fmt.format(inp.despesas) + ' e custo de holding de ' + fmt.format(inp.contabilidade) + ' por mês. Comparação pela tabela progressiva do IRPF e pelo Lucro Presumido de locação.';
+  document.getElementById('execBest').textContent = holdingWins ? 'Holding patrimonial' : 'Pessoa física';
+  document.getElementById('execBestCost').textContent = 'Líquido de ' + fmt.format(holdingWins ? pj.liquido : pf.liquido) + ' por mês, ' + fmt.format(diffAbs) + ' a mais que o outro caminho.';
+  document.getElementById('execAluguel').textContent = fmt.format(inp.aluguel);
+  document.getElementById('execDesc').textContent = TIPO_LABEL[tipoAtual] + (inp.titulares>1 ? ', dividido entre ' + inp.titulares + ' titulares na PF.' : ', titular único na PF.');
+  document.getElementById('execAno').textContent = fmt.format(diffAbs*12);
+  document.getElementById('execRec').textContent = rec;
+  var eb = '';
+  eb += '<tr><th>Pessoa física, carnê-leão</th><td>' + fmt.format(pf.imposto) + '</td><td>' + pct(pf.carga) + '</td><td>' + fmt.format(pf.liquido) + '</td><td><b>' + fmt.format(pf.liquido*12) + '</b></td></tr>';
+  eb += '<tr><th>Holding, Lucro Presumido</th><td>' + fmt.format(pj.impostos) + '</td><td>' + pct(pj.carga) + '</td><td>' + fmt.format(pj.liquido) + '</td><td><b>' + fmt.format(pj.liquido*12) + '</b></td></tr>';
+  document.getElementById('execBody').innerHTML = eb;
+}
+function textoResumo(){
+  var inp = getInputs();
+  var issAplicado = tipoAtual==='temporada' ? inp.iss : 0;
+  var pf = calcPF(inp.aluguel, inp.despesas, inp.outros, inp.titulares);
+  var pj = calcPJ(inp.aluguel, inp.despesas, inp.contabilidade, issAplicado, distribui, inp.titulares);
+  var lines = [];
+  lines.push('ABLAW Tax, Locação PF x Holding');
+  var cl = document.getElementById('cliente').value.trim(); if(cl) lines.push('Cliente: ' + cl);
+  lines.push('Tipo de locação: ' + TIPO_LABEL[tipoAtual]);
+  lines.push('Aluguel bruto mensal: ' + fmt.format(inp.aluguel));
+  lines.push('Despesas do locador: ' + fmt.format(inp.despesas));
+  lines.push('Outros rendimentos da PF: ' + fmt.format(inp.outros) + ' | Titulares na PF: ' + inp.titulares);
+  lines.push('Custo mensal da holding: ' + fmt.format(inp.contabilidade));
+  lines.push('');
+  lines.push('Pessoa física: IRPF ' + fmt.format(pf.imposto) + ' (' + pct(pf.carga) + ' do bruto), líquido ' + fmt.format(pf.liquido) + '/mês, ' + fmt.format(pf.liquido*12) + '/ano.');
+  lines.push('Holding no Lucro Presumido: impostos ' + fmt.format(pj.impostos) + ' (' + pct(pj.carga) + ' do bruto), líquido ' + fmt.format(pj.liquido) + '/mês, ' + fmt.format(pj.liquido*12) + '/ano.');
+  lines.push('');
+  lines.push('Recomendação: ' + document.getElementById('recomendacao').textContent);
+  lines.push('Simulação informativa ABLAW Advocacia. Confirmação depende de contratos, despesas comprovadas e documentos.');
+  return lines.join('\n');
+}
+function copiarResumo(){
+  var t = textoResumo();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ showToast('Resumo copiado'); }, function(){ fallbackCopy(t); });
+  } else { fallbackCopy(t); }
+}
+function fallbackCopy(t){
+  var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('Resumo copiado'); }catch(e){ showToast('Não foi possível copiar'); }
+  document.body.removeChild(ta);
+}
+function baixarResumo(){
+  var blob = new Blob([textoResumo()],{type:'text/plain;charset=utf-8'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ablaw-tax-locacao-pf-x-holding-resumo.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  showToast('Resumo baixado');
+}
+function showToast(msg){
+  var el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); },2200);
+}
+document.querySelectorAll('.money').forEach(function(el){
+  el.addEventListener('input', function(){ render(); });
+  el.addEventListener('blur', function(){ formatMoneyInput(el); render(); });
+  el.addEventListener('focus', function(){ el.select(); });
+});
+document.getElementById('iss').addEventListener('input', render);
+document.getElementById('cliente').addEventListener('input', render);
+document.getElementById('titulares').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
