@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ABLAW Tax, ITBI na Integralização</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#10243e; --ink2:#3d4f66; --muted:#6b7a8d;
+  --line:#dde2dc; --navy:#0f2340; --navy2:#162f52; --gold:#b9975b; --gold2:#8f743e; --green:#1a7a4c; --green-bg:#e6f4ec;
+  --red:#b42318; --red-bg:#fdecea; --amber:#9a6b12; --amber-bg:#fdf3d7; --radius:18px;
+  --shadow:0 10px 30px rgba(15,35,64,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1524; --surface:#101f36; --surface2:#162a47; --ink:#eef2f7; --ink2:#c2cedd; --muted:#8ea0b5; --line:#243650; --navy:#0f2340; --green-bg:#123527; --red-bg:#3a1a17; --amber-bg:#3a2f10; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+a{color:var(--gold2)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:800;font-size:19px;color:#fff;letter-spacing:.5px}
+.brand strong{font-size:15px;letter-spacing:.14em}
+.brand span{display:block;font-size:11px;letter-spacing:.08em;color:#c9d3e2;font-weight:500;margin-top:2px}
+.topbar nav{display:flex;gap:8px;flex-wrap:wrap}
+.topbar nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.hero{background:var(--navy);color:#fff;padding:28px 20px 34px;background-image:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.hero-inner,.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,54px);line-height:1.02;margin:10px 0 12px;max-width:820px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d3dce9;font-size:16px;line-height:1.6;max-width:720px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(185,151,91,.16);border:1px solid rgba(185,151,91,.5);color:#ecd9ac;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:820px}
+.hstat{border-top:2px solid var(--gold);padding-top:10px}
+.hstat b{font-size:20px;display:block}
+.hstat span{font-size:12.5px;color:#b9c6d8;line-height:1.4;display:block;margin-top:3px}
+.wrap{padding:22px 16px 40px}
+.modebar{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;width:fit-content;box-shadow:var(--shadow);margin-bottom:18px;flex-wrap:wrap}
+.modebar button{border:0;background:transparent;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
+.modebar button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.formcard{padding:20px;position:sticky;top:16px}
+.formcard h2,.card h2{font-family:"Playfair Display",serif;font-size:22px;margin:0 0 6px}
+.formcard p.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:6px;color:var(--ink2)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;background:var(--surface);color:var(--ink);font-weight:600}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field input.mono{font-family:"IBM Plex Mono",monospace;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink2);line-height:1.35}
+.seg button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:16px}
+.kpi span{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+.kpi b{font-size:clamp(19px,2.4vw,26px);display:block;margin-top:6px;line-height:1.1}
+.kpi p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.kpi.highlight{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpi.highlight span,.kpi.highlight p{color:#c9d3e2}
+.rec{padding:18px 20px;margin-bottom:14px;border:1px solid #d8c491;background:#fffaf0;color:#3d2f0a}
+@media (prefers-color-scheme: dark){.rec{background:#2a2412;color:#f0e3b8;border-color:#5a4a1f}}
+.rec h3{margin:0 0 6px;font-size:16px}
+.rec p{margin:0;line-height:1.6;font-size:14.5px}
+.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scen{padding:18px;display:flex;flex-direction:column;gap:10px}
+.scen.best{outline:2px solid var(--green);outline-offset:-2px}
+.scen-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.scen-num{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;background:var(--surface2);padding:5px 8px;border-radius:999px;color:var(--ink2)}
+.badge{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;letter-spacing:.03em}
+.badge.best{background:var(--green-bg);color:var(--green)}
+.badge.warn{background:var(--amber-bg);color:var(--amber)}
+.badge.bad{background:var(--red-bg);color:var(--red)}
+.scen h3{font-size:16.5px;line-height:1.3;margin:2px 0 0}
+.scen .desc{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.rows{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.row span{color:var(--muted)}
+.row b{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
+.row.total{border-top:1px solid var(--line);padding-top:8px;font-size:14.5px}
+.row.total span{color:var(--ink);font-weight:700}
+.row.total b{font-size:15px}
+.chartcard{padding:20px;margin-top:14px}
+.chartcard h3{margin:0 0 4px;font-size:17px}
+.chartcard p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}
+.bar-track{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy);border-radius:999px;min-width:3px;transition:width .35s ease}
+.bar-fill.best{background:var(--green)}
+.bar-fill.worst{background:#c0564a}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:12.5px}
+.section{margin-top:26px}
+.section h2{font-family:"Playfair Display",serif;font-size:28px;margin:0 0 8px}
+.section>p{color:var(--ink2);line-height:1.65;max-width:820px;margin:0 0 16px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:20px}
+.box h3{margin:0 0 10px;font-size:16px}
+.box ul,.box ol{margin:0;padding-left:19px;line-height:1.65;font-size:14px;color:var(--ink2);display:grid;gap:7px}
+.box p{font-size:14px;line-height:1.65;color:var(--ink2);margin:0 0 10px}
+.law{font-size:13px;background:var(--surface2);border-radius:12px;padding:12px 14px;line-height:1.6;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tbody th{font-weight:700}
+.tablewrap{overflow:hidden;padding:6px 14px 14px}
+details{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
+details p{color:var(--ink2);line-height:1.65;font-size:14px;margin:0 0 14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#171106}
+.btn.ghost{background:transparent;color:var(--ink)}
+.exec{display:none}
+body.exec-mode .calc-area{display:none}
+body.exec-mode .exec{display:block}
+.exec-cover{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 24px;margin-bottom:14px}
+.exec-cover h2{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,42px);margin:8px 0;line-height:1.1}
+.exec-cover p{color:#d3dce9;line-height:1.6;max-width:700px;margin:0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1}
+.grid>*{min-width:0}.formcard{min-width:0;max-width:100%}.wrap{max-width:1180px;width:100%}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .formcard{position:static;width:100%}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .seg{grid-template-columns:minmax(0,1fr)}
+  .scenarios,.cols,.kpis{grid-template-columns:minmax(0,1fr)}
+  .hero-stats{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:110px minmax(0,1fr) 92px}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  table{min-width:620px}
+  .topbar nav a{padding:8px 10px}
+}
+@media print{ .topbar nav,.modebar,.formcard,.actions{display:none!important} body{background:#fff} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">A</div><div><strong>ABLAW TAX</strong><span>ABLAW Advocacia, Planejamento Patrimonial e Tributário</span></div></div>
+  <nav><a href="#calculadora">Calculadora</a><a href="#fundamentos">Fundamentos</a><a href="#passos">Passo a passo</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="pill">Ferramenta 01, Hub ABLAW Tax</span>
+    <h1>ITBI na integralização de imóveis: <em>quanto custa, de verdade, em cada caminho.</em></h1>
+    <p>Compare cinco cenários para levar um imóvel da pessoa física para a holding: pelo valor declarado, pelo valor de mercado, com reserva de capital, sem imunidade e pela compra e venda. Com ITBI, ganho de capital e custo total lado a lado, no padrão de apresentação que você mostra ao cliente.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>Art. 156, § 2º, I, CF</b><span>É a regra da imunidade do ITBI na integralização de capital.</span></div>
+      <div class="hstat"><b>Tema 796 do STF</b><span>A imunidade cobre só o valor do capital integralizado. O excedente tributa.</span></div>
+      <div class="hstat"><b>15% a 22,5%</b><span>Faixas progressivas do ganho de capital na pessoa física, Lei 13.259/2016.</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="calculadora">
+  <div class="modebar" role="tablist" aria-label="Modo de visualização">
+    <button id="btnCalc" class="active" onclick="setMode('calc')">Calculadora completa</button>
+    <button id="btnExec" onclick="setMode('exec')">Apresentação executiva</button>
+  </div>
+
+  <div class="calc-area">
+    <div class="grid">
+      <aside class="card formcard">
+        <h2>Dados do imóvel e da operação</h2>
+        <p class="sub">Preencha com os valores da matrícula, da declaração de IR e da avaliação. O resultado recalcula na hora.</p>
+
+        <div class="field"><label for="cliente">Cliente ou operação (opcional)</label><input id="cliente" type="text" placeholder="Ex.: Família Silva, Holding Patrimonial" autocomplete="off"><div class="hint">Aparece no cabeçalho da apresentação executiva.</div></div>
+        <div class="field"><label for="descricao">Imóvel (opcional)</label><input id="descricao" type="text" placeholder="Ex.: Apartamento em Boa Viagem, Recife/PE" autocomplete="off"></div>
+
+        <div class="field"><label for="custo">Valor declarado no IRPF, custo de aquisição (R$)</label><input id="custo" class="mono money" type="text" inputmode="numeric" value="R$ 400.000,00"><div class="hint">É o valor que consta na ficha Bens e Direitos. Serve de base para o ganho de capital.</div></div>
+        <div class="field"><label for="mercado">Valor de mercado atual (R$)</label><input id="mercado" class="mono money" type="text" inputmode="numeric" value="R$ 1.200.000,00"><div class="hint">Avaliação realista do imóvel hoje. É a referência econômica da operação.</div></div>
+        <div class="field"><label for="venal">Valor venal de referência da Prefeitura (R$)</label><input id="venal" class="mono money" type="text" inputmode="numeric" value="R$ 1.000.000,00"><div class="hint">Muitos municípios cobram o ITBI sobre o maior valor entre o declarado e o venal de referência.</div></div>
+        <div class="field"><label for="integral">Valor de integralização pretendido (R$)</label><input id="integral" class="mono money" type="text" inputmode="numeric" value="R$ 1.200.000,00"><div class="hint">Valor pelo qual o imóvel entrará na holding. Por padrão, igual ao valor de mercado.</div></div>
+        <div class="field"><label for="capital">Desse valor, quanto vai para o capital social (R$)</label><input id="capital" class="mono money" type="text" inputmode="numeric" value="R$ 400.000,00"><div class="hint">O que passar do capital social vira reserva de capital (ágio) e, pelo Tema 796, paga ITBI.</div></div>
+
+        <div class="two">
+          <div class="field"><label for="municipio">Município do imóvel</label>
+            <select id="municipio">
+              <option value="3" selected>Recife/PE, 3%</option>
+              <option value="3">São Paulo/SP, 3%</option>
+              <option value="3">Rio de Janeiro/RJ, 3%</option>
+              <option value="3">Belo Horizonte/MG, 3%</option>
+              <option value="3">Salvador/BA, 3%</option>
+              <option value="3">Porto Alegre/RS, 3%</option>
+              <option value="2.7">Curitiba/PR, 2,7%</option>
+              <option value="2">Fortaleza/CE, 2%</option>
+              <option value="2">João Pessoa/PB, 2%</option>
+              <option value="custom">Outro (editar ao lado)</option>
+            </select>
+          </div>
+          <div class="field"><label for="aliquota">Alíquota de ITBI (%)</label><input id="aliquota" type="number" min="0" max="10" step="0.1" value="3"></div>
+        </div>
+
+        <div class="field"><label>Atividade preponderante da holding</label>
+          <div class="seg">
+            <button id="atvNao" class="active" onclick="setAtividade(false)">Não é imobiliária<br><small style="font-weight:500;opacity:.8">Participações e gestão patrimonial</small></button>
+            <button id="atvSim" onclick="setAtividade(true)">É imobiliária<br><small style="font-weight:500;opacity:.8">Locação, compra e venda de imóveis</small></button>
+          </div>
+          <div class="hint">Se mais de 50% da receita vier de imóveis, a imunidade cai, CTN, arts. 36 e 37. Isso muda tudo no cenário sem imunidade.</div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" onclick="setMode('exec')">Ver apresentação executiva</button>
+          <button class="btn ghost" onclick="resetExemplo()">Restaurar exemplo</button>
+        </div>
+      </aside>
+
+      <div>
+        <div class="kpis">
+          <div class="card kpi highlight"><span>Menor custo imediato</span><b id="kpiBest">R$ 0</b><p id="kpiBestLabel">Cenário 1</p></div>
+          <div class="card kpi"><span>Economia vs. compra e venda</span><b id="kpiEco">R$ 0</b><p>Diferença entre o cenário mais barato e vender o imóvel para a holding.</p></div>
+          <div class="card kpi"><span>Ganho de capital em jogo</span><b id="kpiGanho">R$ 0</b><p id="kpiGanhoLabel">Sobre a valorização do imóvel.</p></div>
+        </div>
+
+        <div class="card rec"><h3>Leitura da ABLAW para este caso</h3><p id="recomendacao"></p></div>
+
+        <div class="scenarios" id="scenarios"></div>
+
+        <div class="card chartcard">
+          <h3>Custo total de impostos por cenário</h3>
+          <p>Soma de ITBI e imposto sobre ganho de capital em cada caminho. Não inclui custas de cartório, Junta Comercial e honorários.</p>
+          <div id="chart"></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">Tabela consolidada</h2></div>
+          <div class="tablewrap table-scroll"><table>
+            <thead><tr><th>Cenário</th><th>Base do ITBI</th><th>ITBI</th><th>Ganho de capital</th><th>IR ganho capital</th><th>Total</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exec" id="execView">
+    <div class="exec-cover">
+      <span class="pill">Apresentação executiva, ABLAW Tax</span>
+      <h2 id="execTitle">Integralização de imóvel em holding patrimonial</h2>
+      <p id="execSub"></p>
+    </div>
+    <div class="kpis">
+      <div class="card kpi highlight"><span>Estratégia recomendada</span><b id="execBest" style="font-size:20px">Cenário 1</b><p id="execBestCost"></p></div>
+      <div class="card kpi"><span>Valor de mercado do imóvel</span><b id="execMercado">R$ 0</b><p id="execDesc"></p></div>
+      <div class="card kpi"><span>Economia potencial</span><b id="execEco">R$ 0</b><p>Em relação à compra e venda direta para a holding.</p></div>
+    </div>
+    <div class="card rec"><h3>Recomendação</h3><p id="execRec"></p></div>
+    <div class="card">
+      <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">Os cinco cenários, em uma página</h2></div>
+      <div class="tablewrap table-scroll"><table>
+        <thead><tr><th>Cenário</th><th>Como funciona</th><th>ITBI</th><th>IR ganho capital</th><th>Custo total</th></tr></thead>
+        <tbody id="execBody"></tbody>
+      </table></div>
+      <div style="padding:0 18px 18px">
+        <p style="color:var(--muted);font-size:13px;line-height:1.6">Simulação com base nos valores informados, na Constituição Federal, art. 156, § 2º, I, no CTN, arts. 36 e 37, no Tema 796 do STF e nas faixas do ganho de capital da Lei 13.259/2016. Não inclui custas cartorárias, emolumentos da Junta Comercial nem honorários. A confirmação final depende da legislação do município do imóvel, da certidão de valor venal e da análise dos documentos pela ABLAW.</p>
+        <div class="actions">
+          <button class="btn gold" onclick="copiarResumo()">Copiar resumo para WhatsApp</button>
+          <button class="btn primary" onclick="baixarResumo()">Baixar resumo (.txt)</button>
+          <a class="btn ghost" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW, Abi</a>
+          <button class="btn ghost" onclick="setMode('calc')">Voltar à calculadora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="fundamentos">
+    <h2>Por que a imunidade existe, e onde ela acaba</h2>
+    <p>A integralização é o ato de transferir o imóvel da pessoa física para o capital social da holding. A Constituição afasta o ITBI nesse ato, mas a proteção tem limites claros que precisam ser desenhados antes do protocolo na Prefeitura e no cartório.</p>
+    <div class="cols">
+      <div class="card box"><h3>A regra: imunidade condicionada</h3>
+        <p>A imunidade do art. 156, § 2º, I, da Constituição cobre a transmissão de bens incorporados ao patrimônio da pessoa jurídica em realização de capital. Ela deixa de valer quando a atividade preponderante da empresa é comprar e vender imóveis, locar ou arrendar mercantilmente.</p>
+        <div class="law">CTN, art. 37: atividade preponderante é mais de 50% da receita operacional nos 2 anos anteriores e nos 2 anos seguintes ao ato. Para empresa recém-criada, observam-se os 3 primeiros anos.</div>
+      </div>
+      <div class="card box"><h3>O limite: Tema 796 do STF</h3>
+        <p>No RE 796.376, o STF fixou que a imunidade alcança apenas o valor do capital social integralizado. Se o imóvel vale mais e o excedente vai para reserva de capital, esse excedente é fato gerador de ITBI para o município.</p>
+        <div class="law">Tese do Tema 796: a imunidade em relação ao ITBI, prevista no art. 156, § 2º, I, da CF, não alcança o valor dos bens que exceder o limite do capital social a ser integralizado.</div>
+      </div>
+      <div class="card box"><h3>O outro imposto: ganho de capital</h3>
+        <p>Integralizar pelo valor de mercado acima do valor declarado gera ganho de capital na pessoa física, mesmo sem venda. Integralizar pelo valor da declaração evita o imposto agora, mas o imóvel entra pelo valor histórico na holding, o que afeta uma venda futura pela empresa.</p>
+        <ul><li>Até R$ 5 milhões de ganho: 15%</li><li>De R$ 5 a 10 milhões: 17,5% sobre a parcela</li><li>De R$ 10 a 30 milhões: 20% sobre a parcela</li><li>Acima de R$ 30 milhões: 22,5% sobre a parcela</li></ul>
+      </div>
+      <div class="card box"><h3>Checklist para sustentar a imunidade</h3>
+        <ul>
+          <li>Contrato social com objeto compatível e capital social definido antes do ato</li>
+          <li>Sem atividade preponderante imobiliária, com receita comprovável</li>
+          <li>Laudo ou avaliação do imóvel e certidão de valor venal do município</li>
+          <li>Declaração de IR com o valor do bem coerente com a integralização</li>
+          <li>Requerimento de imunidade protocolado na Prefeitura antes da lavratura</li>
+          <li>Registro na matrícula após o arquivamento na Junta Comercial</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="passos">
+    <h2>Passo a passo da operação</h2>
+    <p>Do diagnóstico ao registro na matrícula, na ordem em que a ABLAW conduz a integralização.</p>
+    <div class="cols">
+      <div class="card box"><h3>1 a 3, desenho e validação</h3><ol><li><b>Diagnóstico:</b> valores do IR, mercado e venal, objetivo da família e destino do imóvel, locação, venda futura ou sucessão.</li><li><b>Escolha do cenário:</b> definição do valor de integralização e do capital social, já com o cálculo de ITBI e ganho de capital desta página.</li><li><b>Validação municipal:</b> consulta e requerimento de imunidade na Prefeitura do município do imóvel, com a minuta do ato.</li></ol></div>
+      <div class="card box"><h3>4 a 6, formalização e registro</h3><ol><li><b>Ato societário:</b> constituição ou alteração contratual da holding com a integralização descrita imóvel a imóvel.</li><li><b>Junta Comercial e cartório:</b> arquivamento do ato e registro da transmissão na matrícula do imóvel.</li><li><b>Pós-operação:</b> atualização da declaração de bens, contabilidade da holding e acompanhamento da preponderância por 2 anos.</li></ol></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Integralizar pelo valor da declaração é sempre o melhor caminho?</summary><p>É o de menor custo imediato, porque zera ITBI e ganho de capital. Mas o imóvel entra pelo valor histórico na holding. Se a holding vender esse imóvel depois, o ganho será calculado sobre esse valor baixo, com tributação na pessoa jurídica. Para imóvel de uso familiar e sucessão, costuma ser eficiente. Para imóvel que será vendido em breve, a conta muda e precisa ser simulada caso a caso.</p></details>
+    <details><summary>Holding que aluga imóveis perde a imunidade?</summary><p>Não automaticamente. A perda ocorre quando a locação é a atividade preponderante, mais de 50% da receita operacional, nos períodos do CTN. Holding patrimonial que recebe aluguéis precisa de desenho cuidadoso: objeto social, composição de receitas e acompanhamento contábil nos 2 anos seguintes são decisivos.</p></details>
+    <details><summary>O município pode cobrar ITBI sobre o valor venal, e não sobre o valor que declarei?</summary><p>Na compra e venda, o STF, no Tema 1113, definiu que a base é o valor da transação, com o valor venal como referência, não como base automática. Na integralização com excedente, os municípios aplicam o Tema 796 sobre o excedente. Na prática, muitos exigem certidão de valor venal e podem abrir avaliação. Por isso a simulação trabalha com o maior valor entre integralização e venal nos cenários tributados.</p></details>
+    <details><summary>Preciso pagar o ganho de capital mesmo sem receber dinheiro?</summary><p>Sim, quando integra pelo valor de mercado. A lei trata a integralização acima do custo como alienação pelo valor atribuído ao bem. O imposto vence no mês seguinte ao ato, via GCAP da Receita Federal, mesmo sem entrada de caixa. É o ponto que mais surpreende as famílias, e o motivo de simular antes de assinar.</p></details>
+    <details><summary>Esta simulação substitui a análise do meu caso?</summary><p>Não. Ela organiza a decisão e quantifica os cenários com as regras gerais. Alíquota municipal, valor venal, regime da holding, estado civil, origem do imóvel e planejamento sucessório alteram o resultado. A ABLAW confirma todos os pontos nos documentos antes de protocolar qualquer ato.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><b>ABLAW Advocacia</b>, RioMar Trade Center, Torre A, sala 1710, Recife/PE. ABLAW Tax é o hub de ferramentas e conteúdo tributário da ABLAW para clientes e famílias empresárias. Conteúdo informativo, sem caráter de consulta jurídica individual. Valores simulados em 18 de dezembro de 2026 com as regras informadas nesta página.</p>
+  <p>Atendimento oficial no WhatsApp +55 81 99251-7866 (Abi). Em caso de divergência entre esta simulação e a guia emitida pelo município, prevalece a legislação municipal vigente na data do fato gerador.</p>
+</footer>
+
+<div class="toast" id="toast">Resumo copiado</div>
+
+<script>
+var atividadeImobiliaria = false;
+var fmt = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+function parseMoney(id){
+  var v = document.getElementById(id).value.replace(/[^\d]/g,'');
+  return v ? parseInt(v,10)/100 : 0;
+}
+function formatMoneyInput(el){
+  var v = el.value.replace(/[^\d]/g,'');
+  if(!v){ el.value='R$ 0,00'; return; }
+  var n = parseInt(v,10)/100;
+  el.value = fmt.format(n);
+}
+function calcGC(ganho){
+  if(ganho<=0) return 0;
+  var faixas=[[5000000,0.15],[5000000,0.175],[20000000,0.20],[Infinity,0.225]];
+  var imposto=0, resto=ganho;
+  for(var i=0;i<faixas.length;i++){
+    var base=Math.min(resto, faixas[i][0]);
+    imposto += base*faixas[i][1];
+    resto -= base;
+    if(resto<=0) break;
+  }
+  return imposto;
+}
+function setAtividade(v){
+  atividadeImobiliaria=v;
+  document.getElementById('atvSim').classList.toggle('active',v);
+  document.getElementById('atvNao').classList.toggle('active',!v);
+  render();
+}
+function setMode(m){
+  document.body.classList.toggle('exec-mode', m==='exec');
+  document.getElementById('btnCalc').classList.toggle('active', m==='calc');
+  document.getElementById('btnExec').classList.toggle('active', m==='exec');
+  if(m==='exec'){ window.scrollTo({top:0,behavior:'smooth'}); }
+  render();
+}
+function resetExemplo(){
+  document.getElementById('cliente').value='';
+  document.getElementById('descricao').value='';
+  document.getElementById('custo').value='R$ 400.000,00';
+  document.getElementById('mercado').value='R$ 1.200.000,00';
+  document.getElementById('venal').value='R$ 1.000.000,00';
+  document.getElementById('integral').value='R$ 1.200.000,00';
+  document.getElementById('capital').value='R$ 400.000,00';
+  document.getElementById('aliquota').value=3;
+  document.getElementById('municipio').value='3';
+  setAtividade(false);
+}
+function getData(){
+  var custo=parseMoney('custo'), mercado=parseMoney('mercado'), venal=parseMoney('venal'),
+      integral=parseMoney('integral'), capital=parseMoney('capital'),
+      aliq=parseFloat(document.getElementById('aliquota').value)||0;
+  var t=aliq/100;
+  var baseRef=Math.max(integral, venal);
+  var ganhoIntegral=Math.max(0, integral-custo);
+  var gcIntegral=calcGC(ganhoIntegral);
+  var excedente=Math.max(0, baseRef-capital);
+  var ganhoVenda=Math.max(0, mercado-custo);
+  var gcVenda=calcGC(ganhoVenda);
+  var cenarios=[
+    {n:1, titulo:'Pelo valor da declaração, com imunidade', desc:'O imóvel entra na holding pelo valor do IRPF. Sem valorização reconhecida, sem ganho e sem ITBI. Menor custo agora, menor custo de aquisição dentro da PJ.', base:0, itbi:0, ganho:0, gc:0, badge: atividadeImobiliaria?'Requer atenção':'Menor custo', cls: atividadeImobiliaria?'warn':'best'},
+    {n:2, titulo:'Pelo valor de mercado, tudo em capital social', desc:'O capital social sobe até o valor do imóvel, sem reserva. Pelo Tema 796, sem excedente, sem ITBI. O ganho de capital, porém, é devido na PF.', base:0, itbi:0, ganho:ganhoIntegral, gc:gcIntegral, badge:'Sem ITBI', cls:'best'},
+    {n:3, titulo:'Pelo valor de mercado, excedente em reserva', desc:'Parte vira capital social e o restante, reserva de capital. É o caso clássico do Tema 796: ITBI só sobre o excedente, mais o ganho de capital integral.', base:excedente, itbi:excedente*t, ganho:ganhoIntegral, gc:gcIntegral, badge:'Tema 796', cls:'warn'},
+    {n:4, titulo:'Sem imunidade, atividade preponderante', desc:'Se a holding tem receita preponderante de locação ou compra e venda, a Prefeitura nega a imunidade e cobra ITBI sobre a base cheia da operação.', base:baseRef, itbi:baseRef*t, ganho:ganhoIntegral, gc:gcIntegral, badge:'Sem imunidade', cls:'bad'},
+    {n:5, titulo:'Compra e venda direta para a holding', desc:'Referência de custo máximo: a PF vende e a holding compra, sem qualquer imunidade. Serve para medir a economia de todos os outros cenários.', base:Math.max(mercado,venal), itbi:Math.max(mercado,venal)*t, ganho:ganhoVenda, gc:gcVenda, badge:'Referência', cls:'warn'}
+  ];
+  cenarios.forEach(function(c){ c.total=c.itbi+c.gc; });
+  if(atividadeImobiliaria){
+    cenarios[0].itbi=baseRef*t; cenarios[0].base=baseRef; cenarios[0].total=cenarios[0].itbi;
+    cenarios[0].desc='Atenção: com atividade preponderante imobiliária, nem este caminho sustenta a imunidade. O ITBI passa a ser cobrado sobre a base cheia.';
+    cenarios[1].itbi=baseRef*t; cenarios[1].base=baseRef; cenarios[1].total=cenarios[1].itbi+cenarios[1].gc; cenarios[1].badge='Imunidade perdida'; cenarios[1].cls='bad';
+    cenarios[2].badge='Imunidade perdida'; cenarios[2].cls='bad'; cenarios[2].itbi=baseRef*t; cenarios[2].base=baseRef; cenarios[2].total=cenarios[2].itbi+cenarios[2].gc;
+  }
+  return {custo:custo,mercado:mercado,venal:venal,integral:integral,capital:capital,aliq:aliq,cenarios:cenarios};
+}
+function render(){
+  var d=getData(), cs=d.cenarios;
+  var best=cs.slice().sort(function(a,b){return a.total-b.total;})[0];
+  var ref=cs[4];
+  var ganhoMax=Math.max(0,d.integral-d.custo);
+  document.getElementById('kpiBest').textContent=fmt.format(best.total);
+  document.getElementById('kpiBestLabel').textContent='Cenário '+best.n+': '+best.titulo;
+  document.getElementById('kpiEco').textContent=fmt.format(Math.max(0,ref.total-best.total));
+  document.getElementById('kpiGanho').textContent=fmt.format(ganhoMax);
+  document.getElementById('kpiGanhoLabel').textContent='Valorização de '+fmt.format(d.custo)+' para '+fmt.format(d.integral)+', IR de '+fmt.format(calcGC(ganhoMax))+'.';
+
+  var rec='';
+  if(atividadeImobiliaria){
+    rec='Com atividade preponderante imobiliária, a imunidade não se sustenta em nenhum cenário de integralização e o ITBI de '+d.aliq.toLocaleString('pt-BR')+'% incide sobre '+fmt.format(Math.max(d.integral,d.venal))+'. Antes de integralizar, vale redesenhar o objeto e a composição de receitas da holding ou avaliar manter o imóvel na pessoa física. Não protocole o requerimento sem essa revisão, porque a cobrança pode ser mantida com multa.';
+  } else if(ganhoMax===0){
+    rec='Neste caso não há valorização tributável entre o valor declarado e o valor de integralização. O cenário 1 preserva a imunidade integral, com custo zero de ITBI e de ganho de capital, e é a leitura natural da ABLAW, confirmando apenas o valor venal e a documentação do imóvel.';
+  } else if(best.n===1){
+    rec='A leitura da ABLAW para estes números é o cenário 1: integralizar por '+fmt.format(d.custo)+', o valor da declaração, preserva a imunidade integral e zera o custo imediato. Subir para o valor de mercado custaria '+fmt.format(calcGC(ganhoMax))+' só de ganho de capital, sem benefício sucessório proporcional, salvo se houver venda futura planejada do imóvel pela holding, hipótese em que o cenário 2 deve ser comparado com a tributação dessa venda.';
+  } else {
+    rec='O menor custo está no cenário '+best.n+', com '+fmt.format(best.total)+' de impostos. A diferença para a compra e venda direta é de '+fmt.format(ref.total-best.total)+'. Confirme o valor venal na Prefeitura antes de fechar o capital social, porque é ele que define o excedente tributável do Tema 796.';
+  }
+  document.getElementById('recomendacao').textContent=rec;
+
+  var html='';
+  cs.forEach(function(c){
+    var isBest = c.n===best.n;
+    html+='<article class="card scen'+(isBest?' best':'')+'">'
+      +'<div class="scen-head"><span class="scen-num">CENÁRIO '+c.n+'</span><span class="badge '+c.cls+'">'+(isBest?'MENOR CUSTO':c.badge)+'</span></div>'
+      +'<h3>'+c.titulo+'</h3><p class="desc">'+c.desc+'</p>'
+      +'<div class="rows">'
+      +'<div class="row"><span>ITBI ('+d.aliq.toLocaleString('pt-BR')+'%)</span><b>'+fmt.format(c.itbi)+'</b></div>'
+      +'<div class="row"><span>IR sobre ganho de capital</span><b>'+fmt.format(c.gc)+'</b></div>'
+      +'<div class="row"><span>Ganho tributável</span><b>'+fmt.format(c.ganho)+'</b></div>'
+      +'<div class="row total"><span>Custo total</span><b>'+fmt.format(c.total)+'</b></div>'
+      +'</div></article>';
+  });
+  document.getElementById('scenarios').innerHTML=html;
+
+  var maxTotal=Math.max.apply(null, cs.map(function(c){return c.total;}).concat([1]));
+  var chart='';
+  cs.forEach(function(c){
+    var pct=Math.max(2, c.total/maxTotal*100);
+    var cls = c.n===best.n ? 'best' : (c.n===ref.n ? 'worst' : '');
+    chart+='<div class="bar-row"><span>Cenário '+c.n+'</span><div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+pct+'%"></div></div><span class="bar-val">'+fmt.format(c.total)+'</span></div>';
+  });
+  document.getElementById('chart').innerHTML=chart;
+
+  var tb='';
+  cs.forEach(function(c){
+    tb+='<tr><th>Cenário '+c.n+': '+c.titulo+'</th><td>'+fmt.format(c.base)+'</td><td>'+fmt.format(c.itbi)+'</td><td>'+fmt.format(c.ganho)+'</td><td>'+fmt.format(c.gc)+'</td><td><b>'+fmt.format(c.total)+'</b></td></tr>';
+  });
+  document.getElementById('tbody').innerHTML=tb;
+
+  var cliente=document.getElementById('cliente').value.trim();
+  var descImovel=document.getElementById('descricao').value.trim();
+  document.getElementById('execTitle').textContent = cliente ? 'Integralização de imóvel, '+cliente : 'Integralização de imóvel em holding patrimonial';
+  document.getElementById('execSub').textContent = (descImovel?descImovel+'. ':'')+'Imóvel avaliado em '+fmt.format(d.mercado)+', declarado no IR por '+fmt.format(d.custo)+', com valor venal de referência de '+fmt.format(d.venal)+'. Simulação de ITBI a '+d.aliq.toLocaleString('pt-BR')+'% e ganho de capital pelas faixas da Lei 13.259/2016.';
+  document.getElementById('execBest').textContent='Cenário '+best.n;
+  document.getElementById('execBestCost').textContent=best.titulo+', custo de '+fmt.format(best.total)+'.';
+  document.getElementById('execMercado').textContent=fmt.format(d.mercado);
+  document.getElementById('execDesc').textContent=descImovel||'Conforme valores informados na simulação.';
+  document.getElementById('execEco').textContent=fmt.format(Math.max(0,ref.total-best.total));
+  document.getElementById('execRec').textContent=rec;
+  var eb='';
+  cs.forEach(function(c){ eb+='<tr><th>Cenário '+c.n+': '+c.titulo+'</th><td style="text-align:left">'+c.desc+'</td><td>'+fmt.format(c.itbi)+'</td><td>'+fmt.format(c.gc)+'</td><td><b>'+fmt.format(c.total)+'</b></td></tr>'; });
+  document.getElementById('execBody').innerHTML=eb;
+}
+function textoResumo(){
+  var d=getData(); var cs=d.cenarios;
+  var best=cs.slice().sort(function(a,b){return a.total-b.total;})[0];
+  var lines=[];
+  lines.push('ABLAW Tax, ITBI na Integralização');
+  var cl=document.getElementById('cliente').value.trim(); if(cl) lines.push('Cliente: '+cl);
+  var di=document.getElementById('descricao').value.trim(); if(di) lines.push('Imóvel: '+di);
+  lines.push('Valor declarado no IR: '+fmt.format(d.custo));
+  lines.push('Valor de mercado: '+fmt.format(d.mercado));
+  lines.push('Valor venal de referência: '+fmt.format(d.venal));
+  lines.push('Alíquota de ITBI: '+d.aliq.toLocaleString('pt-BR')+'%');
+  lines.push('');
+  cs.forEach(function(c){ lines.push('Cenário '+c.n+', '+c.titulo+': ITBI '+fmt.format(c.itbi)+' + IR ganho de capital '+fmt.format(c.gc)+' = '+fmt.format(c.total)); });
+  lines.push('');
+  lines.push('Menor custo: Cenário '+best.n+', '+fmt.format(best.total)+'.');
+  lines.push('Recomendação: '+document.getElementById('recomendacao').textContent);
+  lines.push('Simulação informativa ABLAW Advocacia. Confirmação depende de documentos e da legislação municipal.');
+  return lines.join('\n');
+}
+function copiarResumo(){
+  var t=textoResumo();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ showToast('Resumo copiado'); }, function(){ fallbackCopy(t); });
+  } else { fallbackCopy(t); }
+}
+function fallbackCopy(t){
+  var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('Resumo copiado'); }catch(e){ showToast('Não foi possível copiar'); }
+  document.body.removeChild(ta);
+}
+function baixarResumo(){
+  var blob=new Blob([textoResumo()],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ablaw-tax-itbi-integralizacao-resumo.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  showToast('Resumo baixado');
+}
+function showToast(msg){
+  var el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); },2200);
+}
+document.querySelectorAll('.money').forEach(function(el){
+  el.addEventListener('input', function(){ render(); });
+  el.addEventListener('blur', function(){ formatMoneyInput(el); render(); });
+  el.addEventListener('focus', function(){ el.select(); });
+});
+document.getElementById('aliquota').addEventListener('input', render);
+document.getElementById('cliente').addEventListener('input', render);
+document.getElementById('descricao').addEventListener('input', render);
+document.getElementById('municipio').addEventListener('change', function(){
+  if(this.value!=='custom'){ document.getElementById('aliquota').value=this.value; }
+  render();
+});
+render();
+</script>
+</body>
+</html>
