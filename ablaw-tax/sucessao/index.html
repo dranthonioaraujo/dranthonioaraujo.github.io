@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ABLAW Tax, Sucessão e ITCMD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#10243e; --ink2:#3d4f66; --muted:#6b7a8d;
+  --line:#dde2dc; --navy:#0f2340; --navy2:#162f52; --gold:#b9975b; --gold2:#8f743e; --green:#1a7a4c; --green-bg:#e6f4ec;
+  --red:#b42318; --red-bg:#fdecea; --amber:#9a6b12; --amber-bg:#fdf3d7; --radius:18px;
+  --shadow:0 10px 30px rgba(15,35,64,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1524; --surface:#101f36; --surface2:#162a47; --ink:#eef2f7; --ink2:#c2cedd; --muted:#8ea0b5; --line:#243650; --navy:#0f2340; --green-bg:#123527; --red-bg:#3a1a17; --amber-bg:#3a2f10; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+a{color:var(--gold2)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:800;font-size:19px;color:#fff;letter-spacing:.5px}
+.brand strong{font-size:15px;letter-spacing:.14em}
+.brand span{display:block;font-size:11px;letter-spacing:.08em;color:#c9d3e2;font-weight:500;margin-top:2px}
+.topbar nav{display:flex;gap:8px;flex-wrap:wrap}
+.topbar nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+.hero{background:var(--navy);color:#fff;padding:28px 20px 34px;background-image:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%)}
+.hero-inner,.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,54px);line-height:1.02;margin:10px 0 12px;max-width:860px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d3dce9;font-size:16px;line-height:1.6;max-width:740px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(185,151,91,.16);border:1px solid rgba(185,151,91,.5);color:#ecd9ac;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;max-width:860px}
+.hstat{border-top:2px solid var(--gold);padding-top:10px}
+.hstat b{font-size:20px;display:block}
+.hstat span{font-size:12.5px;color:#b9c6d8;line-height:1.4;display:block;margin-top:3px}
+.wrap{padding:22px 16px 40px}
+.modebar{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;width:fit-content;box-shadow:var(--shadow);margin-bottom:18px;flex-wrap:wrap}
+.modebar button{border:0;background:transparent;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
+.modebar button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.formcard{padding:20px;position:sticky;top:16px}
+.formcard h2,.card h2{font-family:"Playfair Display",serif;font-size:22px;margin:0 0 6px}
+.formcard p.sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:6px;color:var(--ink2)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;background:var(--surface);color:var(--ink);font-weight:600}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field input.mono{font-family:"IBM Plex Mono",monospace;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:16px}
+.kpi span{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block}
+.kpi b{font-size:clamp(19px,2.4vw,26px);display:block;margin-top:6px;line-height:1.1}
+.kpi p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.kpi.highlight{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpi.highlight span,.kpi.highlight p{color:#c9d3e2}
+.rec{padding:18px 20px;margin-bottom:14px;border:1px solid #d8c491;background:#fffaf0;color:#3d2f0a}
+@media (prefers-color-scheme: dark){.rec{background:#2a2412;color:#f0e3b8;border-color:#5a4a1f}}
+.rec h3{margin:0 0 6px;font-size:16px}
+.rec p{margin:0;line-height:1.6;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scen{padding:18px;display:flex;flex-direction:column;gap:10px}
+.scen.best{outline:2px solid var(--green);outline-offset:-2px}
+.scen-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.scen-num{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;background:var(--surface2);padding:5px 8px;border-radius:999px;color:var(--ink2)}
+.badge{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;letter-spacing:.03em}
+.badge.best{background:var(--green-bg);color:var(--green)}
+.badge.warn{background:var(--amber-bg);color:var(--amber)}
+.badge.bad{background:var(--red-bg);color:var(--red)}
+.scen h3{font-size:17px;line-height:1.3;margin:2px 0 0}
+.scen .desc{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.rows{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:7px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.row span{color:var(--muted)}
+.row b{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
+.row.total{border-top:1px solid var(--line);padding-top:8px;font-size:14.5px}
+.row.total span{color:var(--ink);font-weight:700}
+.row.total b{font-size:15px}
+.row.net b{color:var(--green)}
+.chartcard{padding:20px;margin-top:14px}
+.chartcard h3{margin:0 0 4px;font-size:17px}
+.chartcard p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.bar-row{display:grid;grid-template-columns:190px 1fr 110px;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}
+.bar-track{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy);border-radius:999px;min-width:3px;transition:width .35s ease}
+.bar-fill.best{background:var(--green)}
+.bar-fill.worst{background:#c0564a}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:12.5px}
+.section{margin-top:26px}
+.section h2{font-family:"Playfair Display",serif;font-size:28px;margin:0 0 8px}
+.section>p{color:var(--ink2);line-height:1.65;max-width:840px;margin:0 0 16px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:20px}
+.box h3{margin:0 0 10px;font-size:16px}
+.box ul,.box ol{margin:0;padding-left:19px;line-height:1.65;font-size:14px;color:var(--ink2);display:grid;gap:7px}
+.box p{font-size:14px;line-height:1.65;color:var(--ink2);margin:0 0 10px}
+.law{font-size:13px;background:var(--surface2);border-radius:12px;padding:12px 14px;line-height:1.6;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tbody th{font-weight:700}
+.tablewrap{overflow:hidden;padding:6px 14px 14px}
+details{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px}
+details p{color:var(--ink2);line-height:1.65;font-size:14px;margin:0 0 14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#171106}
+.btn.ghost{background:transparent;color:var(--ink)}
+.exec{display:none}
+body.exec-mode .calc-area{display:none}
+body.exec-mode .exec{display:block}
+.exec-cover{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 24px;margin-bottom:14px}
+.exec-cover h2{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,42px);margin:8px 0;line-height:1.1}
+.exec-cover p{color:#d3dce9;line-height:1.6;max-width:700px;margin:0}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1}
+.grid>*{min-width:0}.formcard{min-width:0;max-width:100%}.wrap{max-width:1180px;width:100%}
+.ufgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-size:13px}
+.ufgrid div{padding:9px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.ufgrid b{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .formcard{position:static;width:100%}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .duo,.cols,.kpis{grid-template-columns:minmax(0,1fr)}
+  .hero-stats{grid-template-columns:1fr}
+  .ufgrid{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:120px minmax(0,1fr) 92px}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  table{min-width:640px}
+  .topbar nav a{padding:8px 10px}
+}
+@media print{ .topbar nav,.modebar,.formcard,.actions{display:none!important} body{background:#fff} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">A</div><div><strong>ABLAW TAX</strong><span>ABLAW Advocacia, Planejamento Patrimonial e Tributário</span></div></div>
+  <nav><a href="#calculadora">Calculadora</a><a href="#fundamentos">Fundamentos</a><a href="#ufs">ITCMD por UF</a><a href="#passos">Passo a passo</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="pill">Ferramenta 03, Hub ABLAW Tax</span>
+    <h1>Sucessão: quanto custa transmitir o patrimônio, <em>com e sem planejamento.</em></h1>
+    <p>Simule o custo total da sucessão em quatro caminhos: morrer sem planejamento, deixar testamento, doar em vida com reserva de usufruto e estruturar uma holding familiar. Com ITCMD pela UF dos bens, custas, honorários, tempo estimado e a leitura da ABLAW para o caso.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>ITCMD de 2% a 8%</b><span>Imposto estadual sobre herança e doação. A alíquota muda por UF e, depois da Reforma Tributária, é progressiva conforme o valor transmitido.</span></div>
+      <div class="hstat"><b>Inventário custa mais que o imposto</b><span>Em muitos casos, custas e honorários de inventário judicial somam tanto quanto o ITCMD. Planejar em vida ataca as duas frentes.</span></div>
+      <div class="hstat"><b>Metade é legítima</b><span>50% do patrimônio é dos herdeiros necessários por lei. O planejamento trabalha a outra metade e, principalmente, o custo e o tempo da transmissão.</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="calculadora">
+  <div class="modebar" role="tablist" aria-label="Modo de visualização">
+    <button id="btnCalc" class="active" onclick="setMode('calc')">Calculadora completa</button>
+    <button id="btnExec" onclick="setMode('exec')">Apresentação executiva</button>
+  </div>
+
+  <div class="calc-area">
+    <div class="grid">
+      <aside class="card formcard">
+        <h2>Dados da família e do patrimônio</h2>
+        <p class="sub">Informe o patrimônio total e a UF onde estão os bens. O resultado recalcula na hora e compara os quatro caminhos.</p>
+
+        <div class="field"><label for="cliente">Cliente ou família (opcional)</label><input id="cliente" type="text" placeholder="Ex.: Família Silva" autocomplete="off"><div class="hint">Aparece no cabeçalho da apresentação executiva.</div></div>
+
+        <div class="field"><label for="uf">UF dos bens e da sucessão</label>
+          <select id="uf"></select>
+          <div class="hint" id="ufHint"></div>
+        </div>
+
+        <div class="field"><label for="patrimonio">Patrimônio total a transmitir (R$)</label><input id="patrimonio" class="mono money" type="text" inputmode="numeric" value="R$ 5.000.000,00"><div class="hint">Imóveis pelo valor de mercado, participações societárias, investimentos e demais bens somados.</div></div>
+
+        <div class="two">
+          <div class="field"><label for="dividas">Dívidas e despesas do espólio (R$)</label><input id="dividas" class="mono money" type="text" inputmode="numeric" value="R$ 0,00"><div class="hint">Dívidas comprovadas reduzem a base do ITCMD.</div></div>
+          <div class="field"><label for="herdeiros">Número de herdeiros</label>
+            <select id="herdeiros">
+              <option value="1">1 herdeiro</option>
+              <option value="2">2 herdeiros</option>
+              <option value="3" selected>3 herdeiros</option>
+              <option value="4">4 herdeiros</option>
+              <option value="5">5 herdeiros</option>
+              <option value="6">6 ou mais</option>
+            </select>
+            <div class="hint">Usado para mostrar o custo por herdeiro.</div>
+          </div>
+        </div>
+
+        <div class="field"><label for="meacao">Meação do cônjuge sobre o patrimônio (%)</label><input id="meacao" type="number" min="0" max="90" step="1" value="0"><div class="hint">Meação não é herança e não paga ITCMD. Se metade dos bens já é do cônjuge pelo regime de bens, informe 50. Se os bens são particulares ou não há cônjuge, deixe zero. A ABLAW confirma o regime de bens na análise.</div></div>
+
+        <div class="two">
+          <div class="field"><label for="aliqCM">ITCMD causa mortis (%)</label><input id="aliqCM" type="number" min="0" max="8" step="0.1" value="8"><div class="hint">Preenchido pela UF. Em UF progressiva, é a alíquota sugerida para este valor. Ajuste se a sua faixa for outra.</div></div>
+          <div class="field"><label for="aliqDoa">ITCMD doação (%)</label><input id="aliqDoa" type="number" min="0" max="8" step="0.1" value="8"><div class="hint">Algumas UFs cobram menos na doação do que na herança. Ajuste conforme a lei da sua UF.</div></div>
+        </div>
+
+        <div class="two">
+          <div class="field"><label for="honorarios">Honorários de inventário (%)</label><input id="honorarios" type="number" min="0" max="20" step="0.5" value="6"><div class="hint">Referência usual das tabelas da OAB para inventário: de 6% a 10% sobre o monte. Ajuste ao caso.</div></div>
+          <div class="field"><label for="custasJud">Custas judiciais (%)</label><input id="custasJud" type="number" min="0" max="5" step="0.1" value="1"><div class="hint">Custas do inventário judicial sobre o valor do monte, variam por tribunal e muitos estados têm teto.</div></div>
+        </div>
+
+        <div class="two">
+          <div class="field"><label for="emol">Emolumentos de cartório (%)</label><input id="emol" type="number" min="0" max="5" step="0.1" value="0.6"><div class="hint">Escrituras de doação e registros, em percentual estimado sobre o valor dos bens escriturados.</div></div>
+          <div class="field"><label for="custoTest">Custo do testamento (R$)</label><input id="custoTest" class="mono money" type="text" inputmode="numeric" value="R$ 5.000,00"><div class="hint">Elaboração, escritura pública de testamento e registro.</div></div>
+        </div>
+
+        <div class="two">
+          <div class="field"><label for="custoDoa">Estruturação da doação (R$)</label><input id="custoDoa" class="mono money" type="text" inputmode="numeric" value="R$ 10.000,00"><div class="hint">Assessoria jurídica da doação com usufruto, além dos emolumentos.</div></div>
+          <div class="field"><label for="custoHolding">Estruturação da holding (R$)</label><input id="custoHolding" class="mono money" type="text" inputmode="numeric" value="R$ 20.000,00"><div class="hint">Constituição, integralização e doação das quotas. O ITBI da integralização é calculado na Ferramenta 01.</div></div>
+        </div>
+
+        <div class="two">
+          <div class="field"><label for="manut">Manutenção anual da holding (R$)</label><input id="manut" class="mono money" type="text" inputmode="numeric" value="R$ 9.600,00"><div class="hint">Contabilidade e obrigações da empresa por ano, até a sucessão.</div></div>
+          <div class="field"><label for="horizonte">Anos até a sucessão (horizonte)</label><input id="horizonte" type="number" min="0" max="40" step="1" value="15"><div class="hint">Usado só para projetar a manutenção acumulada da holding.</div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" onclick="setMode('exec')">Ver apresentação executiva</button>
+          <button class="btn ghost" onclick="resetExemplo()">Restaurar exemplo</button>
+        </div>
+      </aside>
+
+      <div>
+        <div class="kpis">
+          <div class="card kpi highlight"><span>Custo sem planejamento</span><b id="kpiSem">R$ 0</b><p id="kpiSemLabel">Custo total do inventário judicial sem nenhum planejamento prévio.</p></div>
+          <div class="card kpi"><span>Economia potencial</span><b id="kpiEco">R$ 0</b><p id="kpiEcoLabel">Diferença entre o caminho mais caro e o mais econômico.</p></div>
+          <div class="card kpi"><span>Melhor caminho hoje</span><b id="kpiBest" style="font-size:20px">Doação com usufruto</b><p id="kpiBestLabel">Menor custo total entre os quatro cenários.</p></div>
+        </div>
+
+        <div class="card rec"><h3>Leitura da ABLAW para este caso</h3><p id="recomendacao"></p></div>
+
+        <div class="duo" id="duo"></div>
+
+        <div class="card chartcard">
+          <h3>Custo total da sucessão em cada caminho</h3>
+          <p>ITCMD, custas, honorários e custos de estruturação somados. Na holding, inclui a manutenção projetada até o horizonte informado.</p>
+          <div id="chartTotal"></div>
+          <h3 style="margin-top:18px">Só o ITCMD em cada caminho</h3>
+          <p>O imposto isolado. Nos caminhos em vida, a base cai porque a doação com reserva de usufruto tributa a nua-propriedade, em regra 2/3 do valor, conforme a UF.</p>
+          <div id="chartItcmd"></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">Tabela consolidada</h2></div>
+          <div class="tablewrap table-scroll"><table>
+            <thead><tr><th>Item</th><th>Sem planejamento</th><th>Testamento</th><th>Doação com usufruto</th><th>Holding familiar</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exec" id="execView">
+    <div class="exec-cover">
+      <span class="pill">Apresentação executiva, ABLAW Tax</span>
+      <h2 id="execTitle">Sucessão e ITCMD: o custo de cada caminho</h2>
+      <p id="execSub"></p>
+    </div>
+    <div class="kpis">
+      <div class="card kpi highlight"><span>Caminho mais econômico</span><b id="execBest" style="font-size:20px">Doação com usufruto</b><p id="execBestCost"></p></div>
+      <div class="card kpi"><span>Patrimônio transmitido</span><b id="execPat">R$ 0</b><p id="execDesc"></p></div>
+      <div class="card kpi"><span>Economia potencial</span><b id="execEco">R$ 0</b><p>Diferença entre não planejar e o caminho mais econômico.</p></div>
+    </div>
+    <div class="card rec"><h3>Recomendação</h3><p id="execRec"></p></div>
+    <div class="card">
+      <div style="padding:18px 18px 0"><h2 style="font-family:'Playfair Display',serif;margin:0">Os quatro caminhos, em uma página</h2></div>
+      <div class="tablewrap table-scroll"><table>
+        <thead><tr><th>Caminho</th><th>ITCMD</th><th>Custas e honorários</th><th>Custo total</th><th>Tempo estimado</th></tr></thead>
+        <tbody id="execBody"></tbody>
+      </table></div>
+      <div style="padding:0 18px 18px">
+        <p style="color:var(--muted);font-size:13px;line-height:1.6">Simulação com base nos valores e alíquotas informados. O ITCMD é estadual e progressivo depois da Emenda Constitucional 132/2023; a base da doação com reserva de usufruto considera a nua-propriedade em 2/3 do valor, regra comum nas UFs, sujeita à lei do seu estado, e a extinção do usufruto pode gerar novo recolhimento em algumas UFs. Custas, emolumentos e honorários são estimativas ajustáveis. A confirmação final depende do regime de bens, da composição do patrimônio e da análise dos documentos pela ABLAW.</p>
+        <div class="actions">
+          <button class="btn gold" onclick="copiarResumo()">Copiar resumo para WhatsApp</button>
+          <button class="btn primary" onclick="baixarResumo()">Baixar resumo (.txt)</button>
+          <a class="btn ghost" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW, Abi</a>
+          <button class="btn ghost" onclick="setMode('calc')">Voltar à calculadora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="fundamentos">
+    <h2>O que compõe o custo de uma sucessão</h2>
+    <p>O imposto é só a primeira linha. Quem morre sem planejamento entrega à família um inventário judicial com custas, honorários sobre o monte inteiro, bens bloqueados até a partilha e, não raro, conflito entre herdeiros. Os caminhos em vida trocam esse custo concentrado e incerto por um custo menor, pago com calma e com as regras definidas por quem construiu o patrimônio.</p>
+    <div class="cols">
+      <div class="card box"><h3>ITCMD, o imposto da transmissão</h3>
+        <p>Imposto estadual previsto no art. 155, I, da Constituição, devido na transmissão causa mortis e na doação. Cada UF define alíquotas, isenções e a forma de avaliar os bens, respeitado o teto de 8% da Resolução 9/1992 do Senado.</p>
+        <ul><li>Teto nacional: 8% sobre o valor transmitido</li><li>Base: valor de mercado dos bens, não o valor declarado antigo</li><li>Meação do cônjuge não é herança e não é tributada</li><li>Dívidas comprovadas do espólio reduzem a base</li></ul>
+        <div class="law">A Emenda Constitucional 132/2023, da Reforma Tributária, tornou a progressividade obrigatória: quanto maior o valor transmitido, maior a alíquota, dentro do teto de 8%. UFs que ainda tinham alíquota única estão se adaptando, e projetos para elevar o teto tramitam no Senado. Quem doa em vida trava a regra de hoje.</div>
+      </div>
+      <div class="card box"><h3>Legítima, meação e parte disponível</h3>
+        <p>Três conceitos decidem o que pode ser planejado. Confundir meação com herança é o erro mais comum e o mais caro, porque meação não paga ITCMD.</p>
+        <ul><li><b>Meação:</b> a metade que já é do cônjuge pelo regime de bens. Não entra no inventário como herança.</li><li><b>Legítima:</b> 50% da herança reservados aos herdeiros necessários, descendentes, ascendentes e cônjuge, art. 1.846 do Código Civil.</li><li><b>Parte disponível:</b> os outros 50%, que o titular pode destinar livremente por testamento ou doação.</li><li><b>Colação:</b> doação a herdeiro é adiantamento da legítima e volta à conta na partilha, salvo dispensa expressa.</li></ul>
+      </div>
+      <div class="card box"><h3>Por que a doação com usufruto costuma sair na frente</h3>
+        <ul>
+          <li>O ITCMD é pago em vida, com a alíquota e a avaliação de hoje</li>
+          <li>Na maioria das UFs, a base é a nua-propriedade, em regra 2/3 do valor, porque o usufruto reservado vale 1/3</li>
+          <li>O doador mantém uso, frutos e administração dos bens enquanto viver</li>
+          <li>Cláusulas de inalienabilidade, impenhorabilidade e incomunicabilidade protegem o bem no patrimônio do herdeiro</li>
+          <li>Não há inventário sobre os bens doados, e a família não fica com o patrimônio bloqueado</li>
+          <li>Ressalva: na extinção do usufruto, algumas UFs cobram ITCMD sobre o terço do usufruto. A ABLAW verifica a regra da sua UF antes de recomendar</li>
+        </ul>
+      </div>
+      <div class="card box"><h3>Quando a holding familiar entra</h3>
+        <ul>
+          <li>Patrimônio com muitos imóveis, empresas operacionais ou herdeiros com perfis muito diferentes</li>
+          <li>A sucessão vira doação de quotas com usufruto, sem inventário dos imóveis um a um</li>
+          <li>Acordo de sócios define administração, distribuição e saída, reduzindo o espaço do litígio</li>
+          <li>O custo de entrada, ITBI e ganho de capital na integralização, é calculado na Ferramenta 01 do ABLAW Tax</li>
+          <li>A manutenção anual só compensa quando o patrimônio e a economia de inventário a justificam, e a calculadora mostra esse peso no horizonte escolhido</li>
+        </ul>
+        <div class="law">Testamento, sozinho, não reduz ITCMD nem evita o inventário judicial, que passa a ser obrigatório. O valor dele é outro: direcionar a parte disponível, reconhecer situações de família e reduzir conflito. Por isso, nesta simulação, ele custa parecido com o caminho sem planejamento e ganha no tempo e na previsibilidade.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ufs">
+    <h2>ITCMD por UF, faixas de referência</h2>
+    <p>Faixas gerais das alíquotas estaduais vigentes em dezembro de 2026, para orientação. Em UF progressiva, a alíquota do seu caso depende do valor transmitido a cada herdeiro ou donatário. Ao selecionar a UF na calculadora, os campos de alíquota são preenchidos com a sugestão correspondente e podem ser ajustados. Confirme sempre a lei atual na Secretaria da Fazenda do seu estado antes de recolher.</p>
+    <div class="card"><div class="ufgrid" id="ufGrid"></div></div>
+  </section>
+
+  <section class="section" id="passos">
+    <h2>Passo a passo do planejamento sucessório</h2>
+    <p>Do levantamento do patrimônio ao instrumento assinado, na ordem em que a ABLAW conduz o caso.</p>
+    <div class="cols">
+      <div class="card box"><h3>1 a 3, diagnóstico e desenho</h3><ol><li><b>Levantamento completo:</b> matrículas, contratos sociais, investimentos, dívidas, regime de bens e composição da família, incluindo uniões e filhos de diferentes relações.</li><li><b>Simulação dos caminhos:</b> esta comparação de custos, com a UF correta e a meação separada da herança, para decidir com números.</li><li><b>Desenho da estratégia:</b> o que vai por doação, o que fica para testamento, o que entra em holding, cláusulas de proteção e tratamento da legítima e da colação.</li></ol></div>
+      <div class="card box"><h3>4 a 6, execução e revisão</h3><ol><li><b>Instrumentos:</b> escrituras de doação com reserva de usufruto, testamento, constituição da holding e doação de quotas, com os registros em cartório e na Junta Comercial.</li><li><b>Recolhimento do ITCMD:</b> guia emitida com a avaliação correta dos bens, para não gerar autuação nem pagamento a maior.</li><li><b>Revisão periódica:</b> nascimento de herdeiros, casamentos, venda ou compra de bens e mudança na lei pedem revisão do desenho. Planejamento sucessório é documento vivo.</li></ol></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Doar em vida paga menos imposto que deixar de herança?</summary><p>Em geral, sim, por três motivos somados: em várias UFs a alíquota da doação é menor que a da causa mortis; com reserva de usufruto, a base costuma ser a nua-propriedade, 2/3 do valor; e quem doa hoje usa a avaliação e a regra atuais, sem a progressividade plena e sem eventuais altas futuras. Some a isso a economia de custas e honorários de inventário sobre os bens doados.</p></details>
+    <details><summary>Se eu doar com usufruto, perco o controle dos bens?</summary><p>Não. A reserva de usufruto mantém com o doador o uso, os frutos, os aluguéis e, com a cláusula correta, a administração e o poder de revogar em situações previstas. O que muda é a nua-propriedade, que passa ao herdeiro desde já, com as cláusulas de proteção que o caso pedir.</p></details>
+    <details><summary>Inventário extrajudicial, em cartório, não é mais barato?</summary><p>É, quando todos os herdeiros são maiores, capazes e estão de acordo, e não há testamento. Nesse caso, custas de cartório substituem as judiciais e o prazo cai para semanas ou poucos meses. Mesmo assim, ITCMD e honorários sobre o monte continuam devidos, e o patrimônio fica parado até a escritura. A calculadora usa o inventário judicial como referência do caminho sem planejamento porque é o cenário de quem tem menores, divergência ou testamento, e os percentuais de custas são ajustáveis para simular o extrajudicial.</p></details>
+    <details><summary>Posso doar tudo e deixar um herdeiro de fora?</summary><p>Não além da parte disponível. Doações que ultrapassam a metade disponível podem ser reduzidas por inoficiosidade, e doação a um herdeiro conta como adiantamento da legítima, salvo dispensa de colação dentro do limite da parte disponível. O desenho correto respeita a legítima e usa a parte disponível com intenção, em vez de criar um litígio futuro.</p></details>
+    <details><summary>A Reforma Tributária muda o ITCMD?</summary><p>Muda. A Emenda Constitucional 132/2023 tornou as alíquotas obrigatoriamente progressivas conforme o valor transmitido e passou a prever a cobrança sobre bens e heranças no exterior em situações que antes escapavam. O teto continua em 8% enquanto o Senado não votar resolução nova, e há projetos para elevá-lo. Planejar em vida, com a regra conhecida de hoje, é também uma proteção contra esse movimento.</p></details>
+    <details><summary>Esta simulação substitui a análise do meu caso?</summary><p>Não. Ela organiza a decisão com as regras gerais e os valores que você informou. Regime de bens, natureza de cada bem, UF de cada imóvel, isenções estaduais, avaliações da Fazenda e a situação de cada herdeiro alteram o resultado. A ABLAW confirma todos os pontos nos documentos antes de qualquer instrumento ser assinado.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p><b>ABLAW Advocacia</b>, RioMar Trade Center, Torre A, sala 1710, Recife/PE. Responsável técnico: Dr. Anthonio Araújo Jr, OAB/PE 58.064 e OAB/SP 560.206. ABLAW Tax é o hub de ferramentas e conteúdo tributário da ABLAW para clientes e famílias empresárias. Conteúdo informativo, sem caráter de consulta jurídica individual. Valores simulados em 18 de dezembro de 2026 com as regras informadas nesta página.</p>
+  <p>Atendimento oficial no WhatsApp +55 81 99251-7866 (Abi). Em caso de divergência entre esta simulação e a guia emitida pela Fazenda estadual, prevalece a legislação vigente na data do fato gerador.</p>
+</footer>
+
+<div class="toast" id="toast">Resumo copiado</div>
+
+<script>
+var UF_DATA = {
+  AC:{nome:'Acre', cm:4, doa:2, faixa:'Causa mortis 4%, doação 2%'},
+  AL:{nome:'Alagoas', cm:4, doa:2, faixa:'Causa mortis 4%, doação 2%'},
+  AP:{nome:'Amapá', cm:4, doa:4, faixa:'Alíquota de 4%'},
+  AM:{nome:'Amazonas', cm:2, doa:2, faixa:'Alíquota de 2%'},
+  BA:{nome:'Bahia', cm:8, doa:3.5, faixa:'Causa mortis progressiva de 4% a 8%, doação 3,5%'},
+  CE:{nome:'Ceará', cm:8, doa:8, faixa:'Progressivo de 2% a 8%'},
+  DF:{nome:'Distrito Federal', cm:6, doa:6, faixa:'Progressivo de 4% a 6%'},
+  ES:{nome:'Espírito Santo', cm:4, doa:4, faixa:'Alíquota de 4%'},
+  GO:{nome:'Goiás', cm:8, doa:8, faixa:'Progressivo de 2% a 8%'},
+  MA:{nome:'Maranhão', cm:7, doa:2, faixa:'Causa mortis progressiva até 7%, doação de 1% a 2%'},
+  MG:{nome:'Minas Gerais', cm:5, doa:5, faixa:'Alíquota de 5%'},
+  MS:{nome:'Mato Grosso do Sul', cm:6, doa:3, faixa:'Causa mortis 6%, doação 3%'},
+  MT:{nome:'Mato Grosso', cm:8, doa:8, faixa:'Progressivo de 2% a 8%'},
+  PA:{nome:'Pará', cm:6, doa:4, faixa:'Progressivo de 2% a 6%'},
+  PB:{nome:'Paraíba', cm:8, doa:8, faixa:'Progressivo de 2% a 8%'},
+  PR:{nome:'Paraná', cm:4, doa:4, faixa:'Alíquota de 4%'},
+  PE:{nome:'Pernambuco', cm:8, doa:8, faixa:'Progressivo de 2% a 8% conforme o valor transmitido'},
+  PI:{nome:'Piauí', cm:6, doa:4, faixa:'Causa mortis progressiva de 2% a 6%, doação 4%'},
+  RJ:{nome:'Rio de Janeiro', cm:8, doa:8, faixa:'Progressivo de 4% a 8%'},
+  RN:{nome:'Rio Grande do Norte', cm:6, doa:6, faixa:'Progressivo de 3% a 6%'},
+  RS:{nome:'Rio Grande do Sul', cm:6, doa:4, faixa:'Causa mortis de 3% a 6%, doação de 3% a 4%'},
+  RO:{nome:'Rondônia', cm:4, doa:4, faixa:'Progressivo de 2% a 4%'},
+  RR:{nome:'Roraima', cm:4, doa:4, faixa:'Alíquota de 4%'},
+  SC:{nome:'Santa Catarina', cm:8, doa:7, faixa:'Causa mortis progressiva de 1% a 8%, doação de 1% a 7%'},
+  SP:{nome:'São Paulo', cm:4, doa:4, faixa:'Alíquota de 4%'},
+  SE:{nome:'Sergipe', cm:8, doa:8, faixa:'Causa mortis progressiva de 4% a 8%'},
+  TO:{nome:'Tocantins', cm:8, doa:8, faixa:'Progressivo de 2% a 8%'}
+};
+var fmt = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+function parseMoney(id){
+  var v = document.getElementById(id).value.replace(/[^\d]/g,'');
+  return v ? parseInt(v,10)/100 : 0;
+}
+function formatMoneyInput(el){
+  var v = el.value.replace(/[^\d]/g,'');
+  if(!v){ el.value='R$ 0,00'; return; }
+  el.value = fmt.format(parseInt(v,10)/100);
+}
+function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function pct(v){ return v.toLocaleString('pt-BR',{minimumFractionDigits:2, maximumFractionDigits:2})+'%'; }
+function getInputs(){
+  return {
+    uf: document.getElementById('uf').value,
+    patrimonio: parseMoney('patrimonio'),
+    dividas: parseMoney('dividas'),
+    herdeiros: parseInt(document.getElementById('herdeiros').value,10)||1,
+    meacao: Math.min(90, Math.max(0, num('meacao'))),
+    aliqCM: num('aliqCM'),
+    aliqDoa: num('aliqDoa'),
+    honorarios: num('honorarios'),
+    custasJud: num('custasJud'),
+    emol: num('emol'),
+    custoTest: parseMoney('custoTest'),
+    custoDoa: parseMoney('custoDoa'),
+    custoHolding: parseMoney('custoHolding'),
+    manut: parseMoney('manut'),
+    horizonte: Math.max(0, num('horizonte'))
+  };
+}
+function calc(inp){
+  var base = Math.max(0, inp.patrimonio - inp.dividas);
+  var heranca = base * (1 - inp.meacao/100);
+  var nuaPropriedade = heranca * (2/3);
+  var itcmdCM = heranca * inp.aliqCM/100;
+  var honorInv = heranca * inp.honorarios/100;
+  var custas = heranca * inp.custasJud/100;
+  var sem = { nome:'Sem planejamento', itcmd:itcmdCM, honor:honorInv, custas:custas, estrutura:0, total:itcmdCM+honorInv+custas, tempo:'2 a 5 anos, ou mais se houver litígio' };
+  var test = { nome:'Testamento', itcmd:itcmdCM, honor:honorInv, custas:custas, estrutura:inp.custoTest, total:itcmdCM+honorInv+custas+inp.custoTest, tempo:'1,5 a 4 anos, inventário judicial obrigatório' };
+  var itcmdDoa = nuaPropriedade * inp.aliqDoa/100;
+  var emolDoa = heranca * inp.emol/100;
+  var doa = { nome:'Doação com usufruto', itcmd:itcmdDoa, honor:inp.custoDoa, custas:emolDoa, estrutura:0, total:itcmdDoa+emolDoa+inp.custoDoa, tempo:'Resolvido em vida, sem inventário sobre os bens doados' };
+  var manutTotal = inp.manut * inp.horizonte;
+  var hold = { nome:'Holding familiar', itcmd:itcmdDoa, honor:inp.custoHolding, custas:emolDoa, estrutura:manutTotal, total:itcmdDoa+emolDoa+inp.custoHolding+manutTotal, tempo:'Resolvido em vida, sucessão pelas quotas já doadas' };
+  return { base:base, heranca:heranca, nua:nuaPropriedade, cenarios:[sem, test, doa, hold] };
+}
+function setMode(m){
+  document.body.classList.toggle('exec-mode', m==='exec');
+  document.getElementById('btnCalc').classList.toggle('active', m==='calc');
+  document.getElementById('btnExec').classList.toggle('active', m==='exec');
+  if(m==='exec'){ window.scrollTo({top:0,behavior:'smooth'}); }
+  render();
+}
+function onUF(){
+  var uf = document.getElementById('uf').value;
+  var d = UF_DATA[uf];
+  document.getElementById('aliqCM').value = d.cm;
+  document.getElementById('aliqDoa').value = d.doa;
+  document.getElementById('ufHint').textContent = d.nome + ': ' + d.faixa + '. As alíquotas abaixo foram preenchidas com a sugestão para esta UF e podem ser ajustadas.';
+  render();
+}
+function resetExemplo(){
+  document.getElementById('cliente').value='';
+  document.getElementById('uf').value='PE';
+  document.getElementById('patrimonio').value='R$ 5.000.000,00';
+  document.getElementById('dividas').value='R$ 0,00';
+  document.getElementById('herdeiros').value='3';
+  document.getElementById('meacao').value=0;
+  document.getElementById('honorarios').value=6;
+  document.getElementById('custasJud').value=1;
+  document.getElementById('emol').value=0.6;
+  document.getElementById('custoTest').value='R$ 5.000,00';
+  document.getElementById('custoDoa').value='R$ 10.000,00';
+  document.getElementById('custoHolding').value='R$ 20.000,00';
+  document.getElementById('manut').value='R$ 9.600,00';
+  document.getElementById('horizonte').value=15;
+  onUF();
+}
+var SCEN_META = [
+  {tag:'INVENTÁRIO JUDICIAL', desc:'Nenhum instrumento em vida. A família abre inventário judicial, com bens bloqueados até a partilha e honorários sobre o monte inteiro.'},
+  {tag:'INVENTÁRIO JUDICIAL', desc:'O testamento direciona a parte disponível e reduz conflito, mas não reduz ITCMD e torna o inventário judicial obrigatório.'},
+  {tag:'EM VIDA', desc:'Doação da nua-propriedade aos herdeiros com reserva de usufruto e cláusulas de proteção. ITCMD pago hoje, sobre 2/3 do valor, e sem inventário sobre esses bens.'},
+  {tag:'EM VIDA', desc:'Bens integralizados na holding e quotas doadas com usufruto. Sucessão sem inventário dos imóveis, com governança definida em acordo de sócios.'}
+];
+function render(){
+  var inp = getInputs();
+  var r = calc(inp);
+  var cs = r.cenarios;
+  var bestIdx = 0;
+  for(var i=1;i<cs.length;i++){ if(cs[i].total < cs[bestIdx].total) bestIdx = i; }
+  var worst = cs[0];
+  var economia = worst.total - cs[bestIdx].total;
+  var ecoPct = worst.total > 0 ? economia/worst.total*100 : 0;
+
+  document.getElementById('kpiSem').textContent = fmt.format(worst.total);
+  document.getElementById('kpiSemLabel').textContent = 'ITCMD de ' + fmt.format(worst.itcmd) + ', custas de ' + fmt.format(worst.custas) + ' e honorários de ' + fmt.format(worst.honor) + ' sobre herança de ' + fmt.format(r.heranca) + '.';
+  document.getElementById('kpiEco').textContent = fmt.format(economia);
+  document.getElementById('kpiEcoLabel').textContent = 'O caminho mais econômico custa ' + pct(ecoPct) + ' menos que o inventário sem planejamento, uma diferença de ' + fmt.format(economia) + '.';
+  document.getElementById('kpiBest').textContent = cs[bestIdx].nome;
+  document.getElementById('kpiBestLabel').textContent = 'Custo total de ' + fmt.format(cs[bestIdx].total) + ', cerca de ' + fmt.format(cs[bestIdx].total/inp.herdeiros) + ' por herdeiro.';
+
+  var ufNome = UF_DATA[inp.uf].nome;
+  var rec = '';
+  if(inp.patrimonio<=0){
+    rec = 'Informe o patrimônio total para ver a comparação. Some imóveis pelo valor de mercado, participações e investimentos, porque é sobre o valor real que o ITCMD e os honorários de inventário incidem.';
+  } else {
+    rec = 'Para um patrimônio de ' + fmt.format(inp.patrimonio) + ' em ' + ufNome + ', com herança tributável de ' + fmt.format(r.heranca) + (inp.meacao>0 ? ' já separada a meação de ' + inp.meacao + '%' : '') + ', morrer sem planejamento custa ' + fmt.format(worst.total) + ' entre ITCMD, custas e honorários, fora o tempo de inventário e o bloqueio dos bens. O caminho mais econômico nesta simulação é ' + cs[bestIdx].nome.toLowerCase() + ', com custo total de ' + fmt.format(cs[bestIdx].total) + ' e economia de ' + fmt.format(economia) + ' em relação ao inventário. ';
+    if(bestIdx===2){
+      rec += 'A vantagem vem de pagar o ITCMD em vida sobre a nua-propriedade, ' + fmt.format(r.nua) + ', e de eliminar custas e honorários de inventário sobre os bens doados, mantendo o usufruto e o controle com o doador.';
+    } else if(bestIdx===3){
+      rec += 'Mesmo com a manutenção projetada de ' + fmt.format(inp.manut*inp.horizonte) + ' em ' + inp.horizonte + ' anos, a holding vence porque elimina o inventário dos imóveis e tributa só a nua-propriedade das quotas doadas. Some a ela o custo de entrada da integralização, calculado na Ferramenta 01, antes de decidir.';
+    } else {
+      rec += 'Com os percentuais informados, os caminhos em vida não venceram o inventário nesta simulação. Vale revisar as alíquotas da sua faixa de progressão e os custos de estruturação, e lembrar que tempo, bloqueio de bens e conflito não aparecem no número, mas pesam na decisão.';
+    }
+    if(cs[3].total > cs[2].total && bestIdx===2){
+      rec += ' A holding, com custo total de ' + fmt.format(cs[3].total) + ', fica atrás da doação direta neste horizonte, e volta a fazer sentido quando há empresas, muitos imóveis ou necessidade de governança entre os herdeiros.';
+    }
+    rec += ' O testamento, com custo de ' + fmt.format(cs[1].total) + ', não é instrumento de economia de imposto: o papel dele é direcionar a parte disponível e reduzir litígio, e costuma acompanhar, e não substituir, a doação ou a holding.';
+  }
+  document.getElementById('recomendacao').textContent = rec;
+
+  var html = '';
+  cs.forEach(function(c, idx){
+    var isBest = idx===bestIdx;
+    var badgeCls = isBest ? 'best' : (idx<2 ? 'bad' : 'warn');
+    var badgeTxt = isBest ? 'MENOR CUSTO' : (idx===0 ? 'MAIS CARO E LENTO' : (idx===1 ? 'NÃO REDUZ IMPOSTO' : 'EM VIDA'));
+    var rows = '';
+    rows += '<div class="row"><span>ITCMD</span><b>- ' + fmt.format(c.itcmd) + '</b></div>';
+    if(idx<2){
+      rows += '<div class="row"><span>Honorários de inventário</span><b>- ' + fmt.format(c.honor) + '</b></div>';
+      rows += '<div class="row"><span>Custas judiciais</span><b>- ' + fmt.format(c.custas) + '</b></div>';
+      if(idx===1) rows += '<div class="row"><span>Testamento</span><b>- ' + fmt.format(c.estrutura) + '</b></div>';
+    } else {
+      rows += '<div class="row"><span>Emolumentos de cartório</span><b>- ' + fmt.format(c.custas) + '</b></div>';
+      rows += '<div class="row"><span>' + (idx===2 ? 'Estruturação da doação' : 'Estruturação da holding') + '</span><b>- ' + fmt.format(c.honor) + '</b></div>';
+      if(idx===3) rows += '<div class="row"><span>Manutenção em ' + inp.horizonte + ' anos</span><b>- ' + fmt.format(c.estrutura) + '</b></div>';
+    }
+    rows += '<div class="row"><span>Custo por herdeiro</span><b>' + fmt.format(c.total/inp.herdeiros) + '</b></div>';
+    rows += '<div class="row"><span>Tempo estimado</span><b style="font-family:inherit;font-size:12.5px">' + c.tempo + '</b></div>';
+    rows += '<div class="row total"><span>Custo total</span><b>' + fmt.format(c.total) + '</b></div>';
+    html += '<article class="card scen' + (isBest ? ' best' : '') + '">'
+      + '<div class="scen-head"><span class="scen-num">CENÁRIO ' + (idx+1) + '</span><span class="badge ' + badgeCls + '">' + badgeTxt + '</span></div>'
+      + '<h3>' + c.nome + '</h3><p class="desc">' + SCEN_META[idx].desc + '</p>'
+      + '<div class="rows">' + rows + '</div></article>';
+  });
+  document.getElementById('duo').innerHTML = html;
+
+  var maxTotal = Math.max.apply(null, cs.map(function(c){return c.total;}).concat([1]));
+  var maxIt = Math.max.apply(null, cs.map(function(c){return c.itcmd;}).concat([1]));
+  function bar(label, val, max, cls){
+    var p = Math.max(2, val/max*100);
+    return '<div class="bar-row"><span>' + label + '</span><div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + p + '%"></div></div><span class="bar-val">' + fmt.format(val) + '</span></div>';
+  }
+  document.getElementById('chartTotal').innerHTML = cs.map(function(c, idx){ return bar(c.nome, c.total, maxTotal, idx===bestIdx ? 'best' : (idx===0 ? 'worst' : '')); }).join('');
+  document.getElementById('chartItcmd').innerHTML = cs.map(function(c, idx){ return bar(c.nome, c.itcmd, maxIt, idx===bestIdx ? 'best' : (idx===0 ? 'worst' : '')); }).join('');
+
+  var tb = '';
+  tb += '<tr><th>Base de cálculo</th><td>' + fmt.format(r.heranca) + '</td><td>' + fmt.format(r.heranca) + '</td><td>' + fmt.format(r.nua) + ' (nua-propriedade)</td><td>' + fmt.format(r.nua) + ' (quotas, nua-propriedade)</td></tr>';
+  tb += '<tr><th>ITCMD</th><td>- ' + fmt.format(cs[0].itcmd) + '</td><td>- ' + fmt.format(cs[1].itcmd) + '</td><td>- ' + fmt.format(cs[2].itcmd) + '</td><td>- ' + fmt.format(cs[3].itcmd) + '</td></tr>';
+  tb += '<tr><th>Honorários e estruturação</th><td>- ' + fmt.format(cs[0].honor) + '</td><td>- ' + fmt.format(cs[1].honor) + '</td><td>- ' + fmt.format(cs[2].honor) + '</td><td>- ' + fmt.format(cs[3].honor + cs[3].estrutura) + '</td></tr>';
+  tb += '<tr><th>Custas e emolumentos</th><td>- ' + fmt.format(cs[0].custas) + '</td><td>- ' + fmt.format(cs[1].custas + cs[1].estrutura) + '</td><td>- ' + fmt.format(cs[2].custas) + '</td><td>- ' + fmt.format(cs[3].custas) + '</td></tr>';
+  tb += '<tr><th>Custo total</th><td><b>' + fmt.format(cs[0].total) + '</b></td><td><b>' + fmt.format(cs[1].total) + '</b></td><td><b>' + fmt.format(cs[2].total) + '</b></td><td><b>' + fmt.format(cs[3].total) + '</b></td></tr>';
+  tb += '<tr><th>Custo sobre o patrimônio</th><td>' + pct(inp.patrimonio>0 ? cs[0].total/inp.patrimonio*100 : 0) + '</td><td>' + pct(inp.patrimonio>0 ? cs[1].total/inp.patrimonio*100 : 0) + '</td><td>' + pct(inp.patrimonio>0 ? cs[2].total/inp.patrimonio*100 : 0) + '</td><td>' + pct(inp.patrimonio>0 ? cs[3].total/inp.patrimonio*100 : 0) + '</td></tr>';
+  tb += '<tr><th>Tempo estimado</th><td style="font-size:12.5px">' + cs[0].tempo + '</td><td style="font-size:12.5px">' + cs[1].tempo + '</td><td style="font-size:12.5px">' + cs[2].tempo + '</td><td style="font-size:12.5px">' + cs[3].tempo + '</td></tr>';
+  document.getElementById('tbody').innerHTML = tb;
+
+  var cliente = document.getElementById('cliente').value.trim();
+  document.getElementById('execTitle').textContent = cliente ? 'Sucessão e ITCMD, ' + cliente : 'Sucessão e ITCMD: o custo de cada caminho';
+  document.getElementById('execSub').textContent = 'Patrimônio de ' + fmt.format(inp.patrimonio) + ' em ' + ufNome + ', herança tributável de ' + fmt.format(r.heranca) + ' para ' + inp.herdeiros + (inp.herdeiros>1 ? ' herdeiros' : ' herdeiro') + ', ITCMD causa mortis de ' + inp.aliqCM.toLocaleString('pt-BR') + '% e de doação de ' + inp.aliqDoa.toLocaleString('pt-BR') + '%. Comparação entre inventário sem planejamento, testamento, doação com usufruto e holding familiar.';
+  document.getElementById('execBest').textContent = cs[bestIdx].nome;
+  document.getElementById('execBestCost').textContent = 'Custo total de ' + fmt.format(cs[bestIdx].total) + ', contra ' + fmt.format(worst.total) + ' do inventário sem planejamento.';
+  document.getElementById('execPat').textContent = fmt.format(inp.patrimonio);
+  document.getElementById('execDesc').textContent = 'Herança tributável de ' + fmt.format(r.heranca) + ' em ' + ufNome + (inp.meacao>0 ? ', já separada a meação.' : '.');
+  document.getElementById('execEco').textContent = fmt.format(economia);
+  document.getElementById('execRec').textContent = rec;
+  var eb = '';
+  cs.forEach(function(c){
+    eb += '<tr><th>' + c.nome + '</th><td>' + fmt.format(c.itcmd) + '</td><td>' + fmt.format(c.total - c.itcmd) + '</td><td><b>' + fmt.format(c.total) + '</b></td><td style="font-size:12.5px">' + c.tempo + '</td></tr>';
+  });
+  document.getElementById('execBody').innerHTML = eb;
+}
+function textoResumo(){
+  var inp = getInputs();
+  var r = calc(inp);
+  var cs = r.cenarios;
+  var bestIdx = 0;
+  for(var i=1;i<cs.length;i++){ if(cs[i].total < cs[bestIdx].total) bestIdx = i; }
+  var lines = [];
+  lines.push('ABLAW Tax, Sucessão e ITCMD');
+  var cl = document.getElementById('cliente').value.trim(); if(cl) lines.push('Cliente: ' + cl);
+  lines.push('UF: ' + UF_DATA[inp.uf].nome + ' (' + inp.uf + ') | Patrimônio: ' + fmt.format(inp.patrimonio) + ' | Herança tributável: ' + fmt.format(r.heranca) + ' | Herdeiros: ' + inp.herdeiros);
+  lines.push('ITCMD causa mortis: ' + inp.aliqCM.toLocaleString('pt-BR') + '% | ITCMD doação: ' + inp.aliqDoa.toLocaleString('pt-BR') + '%');
+  lines.push('');
+  cs.forEach(function(c){ lines.push(c.nome + ': ITCMD ' + fmt.format(c.itcmd) + ', custo total ' + fmt.format(c.total) + '. Tempo: ' + c.tempo + '.'); });
+  lines.push('');
+  lines.push('Caminho mais econômico: ' + cs[bestIdx].nome + ', economia de ' + fmt.format(cs[0].total - cs[bestIdx].total) + ' em relação ao inventário sem planejamento.');
+  lines.push('Recomendação: ' + document.getElementById('recomendacao').textContent);
+  lines.push('Simulação informativa ABLAW Advocacia. Confirmação depende de regime de bens, documentos e lei da UF.');
+  return lines.join('\n');
+}
+function copiarResumo(){
+  var t = textoResumo();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){ showToast('Resumo copiado'); }, function(){ fallbackCopy(t); });
+  } else { fallbackCopy(t); }
+}
+function fallbackCopy(t){
+  var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('Resumo copiado'); }catch(e){ showToast('Não foi possível copiar'); }
+  document.body.removeChild(ta);
+}
+function baixarResumo(){
+  var blob = new Blob([textoResumo()],{type:'text/plain;charset=utf-8'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ablaw-tax-sucessao-e-itcmd-resumo.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  showToast('Resumo baixado');
+}
+function showToast(msg){
+  var el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); },2200);
+}
+(function init(){
+  var sel = document.getElementById('uf');
+  var grid = document.getElementById('ufGrid');
+  var keys = Object.keys(UF_DATA);
+  var opts = '', cells = '';
+  keys.forEach(function(k){
+    opts += '<option value="' + k + '"' + (k==='PE' ? ' selected' : '') + '>' + UF_DATA[k].nome + ' (' + k + ')</option>';
+    cells += '<div><span>' + UF_DATA[k].nome + '</span><b>' + UF_DATA[k].faixa + '</b></div>';
+  });
+  sel.innerHTML = opts;
+  grid.innerHTML = cells;
+  sel.addEventListener('change', onUF);
+  document.getElementById('ufHint').textContent = UF_DATA.PE.nome + ': ' + UF_DATA.PE.faixa + '. As alíquotas abaixo foram preenchidas com a sugestão para esta UF e podem ser ajustadas.';
+  document.querySelectorAll('.money').forEach(function(el){
+    el.addEventListener('input', function(){ render(); });
+    el.addEventListener('blur', function(){ formatMoneyInput(el); render(); });
+    el.addEventListener('focus', function(){ el.select(); });
+  });
+  ['meacao','aliqCM','aliqDoa','honorarios','custasJud','emol','horizonte'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', render);
+  });
+  document.getElementById('cliente').addEventListener('input', render);
+  document.getElementById('herdeiros').addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
