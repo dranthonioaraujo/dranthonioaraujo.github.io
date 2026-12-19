@@ -330,6 +330,16 @@
       .cmd p { font-size:.84rem; color:var(--muted); }
       @media (max-width:760px){ .holdings,.cmd-grid{grid-template-columns:1fr;} .net-wrap{overflow:hidden;} .net-table th:nth-child(3),.net-table td:nth-child(3){display:none;} }
 
+      /* Ecosystem / subaccounts */
+      .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .backlog-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+      .backlog-list li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+      .backlog-list .bl-tag { flex: none; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(74, 188, 200, 0.18); color: var(--tiffany-strong); margin-top: 2px; white-space: nowrap; }
+      @media (prefers-color-scheme: dark) { .backlog-list .bl-tag { color: var(--tiffany); } }
+      .backlog-list strong { display: block; font-size: 0.92rem; }
+      .backlog-list p { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+      @media (max-width: 760px) { .eco-grid { grid-template-columns: 1fr; } }
+
       /* How it works note */
       .note {
         margin: 26px 0 40px; background: var(--surface-2); border-radius: var(--radius);
@@ -424,7 +434,7 @@
         <article class="step">
           <div class="num">03</div>
           <h3>Compra, vende e movimenta</h3>
-          <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Se preferir, transfere a cripto para outra carteira na rede blockchain.</p>
+          <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Para outro embaixador, a transferência entre subcontas é instantânea e sem taxa. Pix para fora do portal tem taxa fixa de R$ 8,50 por operação.</p>
         </article>
       </section>
 
@@ -438,7 +448,7 @@
         <div class="cadastro-grid">
           <div class="panel">
             <h3>Dados do embaixador</h3>
-            <p class="desc">Ao concluir o cadastro, o embaixador passa a ter a conta digital dele dentro do portal, já com a regra de comissão aplicada às indicações.</p>
+            <p class="desc">Ao concluir o cadastro, o embaixador passa a ter a subconta dele dentro do portal, que conversa com as subcontas dos outros embaixadores, já com a regra de comissão aplicada às indicações.</p>
             <form id="cadForm">
               <div class="form-grid">
                 <div class="field full">
@@ -508,7 +518,7 @@
             <div class="who">
               Conta digital do embaixador
               <strong id="accountName">Embaixador ABLAW Tax</strong>
-              <span>Conta nº 0001 · Programa de Embaixadores</span>
+              <span>Subconta nº 0001 · Programa de Embaixadores · cada cadastro tem a sua subconta no ecossistema</span>
               <span class="acc-rule" id="accountRule">Comissão: 10% residual por pagamento · bloqueio inicial de 15 dias</span>
             </div>
             <span class="tag">Demonstração</span>
@@ -537,7 +547,11 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
               Solicitar liberação
             </button>
-            <button class="btn btn-primary" id="openPix" type="button">
+            <button class="btn btn-primary" id="openInternal" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+              Transferir para embaixador · sem taxa
+            </button>
+            <button class="btn btn-ghost" id="openPix" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="8" y="8" width="8" height="8" rx="2" transform="rotate(45 12 12)"/></svg>
               Solicitar Pix
             </button>
@@ -574,6 +588,61 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="eco-title">
+        <div class="section-head">
+          <div>
+            <h2 id="eco-title">Subcontas: um ecossistema que se conversa</h2>
+            <p class="sub">Cada cadastro de embaixador tem a sua subconta dentro do portal. Entre subcontas, o dinheiro circula na hora e sem taxa. Para fora do ecossistema, cada operação tem o seu preço, e é assim que o portal se monetiza em cada movimento.</p>
+          </div>
+        </div>
+        <div class="eco-grid">
+          <div class="panel">
+            <h3>Como as subcontas funcionam</h3>
+            <p class="desc">A subconta é a conta real de cada embaixador dentro da conta do portal: saldo, extrato e comissões ficam separados por cadastro, e as subcontas conversam entre si.</p>
+            <ul class="backlog-list">
+              <li>
+                <span class="bl-tag">Backlog</span>
+                <div>
+                  <strong>Subconta real por cadastro</strong>
+                  <p>Ao concluir o cadastro, o embaixador recebe a subconta dele, com saldo próprio e extrato próprio. Item registrado no backlog do produto para nascer junto da camada de servidor.</p>
+                </div>
+              </li>
+              <li>
+                <span class="bl-tag">Sem taxa</span>
+                <div>
+                  <strong>Transferência de embaixador para embaixador</strong>
+                  <p>Da subconta A para a subconta B, a transferência é interna ao ecossistema: instantânea e sem taxa, porque o dinheiro não sai do portal.</p>
+                </div>
+              </li>
+              <li>
+                <span class="bl-tag">Visão</span>
+                <div>
+                  <strong>Dinheiro circulando dentro do portal</strong>
+                  <p>No roadmap do MVP: links de compra de parceiros, como Shopee e outros, com comissão dentro do portal, para o embaixador receber, gastar, transferir e investir sem sair do ecossistema. O desenho amadurece testando, etapa por etapa.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Como o portal se monetiza</h3>
+            <p class="desc">Toda taxa aparece antes de confirmar. Quem fica dentro do ecossistema não paga para movimentar; quem sai, paga a saída.</p>
+            <div class="net-wrap">
+              <table class="net-table">
+                <thead><tr><th>Operação</th><th>Taxa</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Transferência entre subcontas</strong> (embaixador para embaixador)</td><td><strong>Sem taxa</strong></td></tr>
+                  <tr><td><strong>Pix para fora do portal</strong> (conta externa)</td><td><strong>R$ 8,50</strong> por operação</td></tr>
+                  <tr><td><strong>Compra de stablecoin</strong></td><td><strong>5%</strong> da plataforma, além do custo da Binance na cotação</td></tr>
+                  <tr><td><strong>Venda de stablecoin</strong></td><td><strong>3%</strong> da plataforma, além do custo da Binance na cotação</td></tr>
+                  <tr><td><strong>Cripto para carteira externa</strong></td><td>Taxa da rede blockchain, mostrada antes de confirmar</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="crypto-note">A lógica é simples: a comissão que o portal paga ao embaixador volta a circular aqui dentro, e cada conversão ou saída remunera a plataforma. Taxas de demonstração, aplicadas neste painel para testar o fluxo.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="trade-title">
         <div class="section-head">
           <div>
@@ -585,7 +654,7 @@
           <article class="trade-card buy">
             <span class="tlabel">Comprar · em 10 segundos</span>
             <h3>Transforme reais em stablecoin</h3>
-            <p>Use o saldo disponível da sua conta de embaixador e receba USDT, USDC ou EURI na sua carteira do portal.</p>
+            <p>Use o saldo disponível da sua conta de embaixador e receba USDT, USDC ou EURI na sua carteira do portal. A plataforma cobra 5% sobre a conversão, além do custo da Binance embutido na cotação, tudo mostrado antes de confirmar.</p>
             <ul class="trade-steps">
               <li><b>1</b><span>Escolha a moeda: USDT, USDC ou EURI</span></li>
               <li><b>2</b><span>Digite o valor em reais e veja quanto recebe</span></li>
@@ -596,7 +665,7 @@
           <article class="trade-card sell">
             <span class="tlabel">Vender · volta para reais</span>
             <h3>Transforme stablecoin em saldo</h3>
-            <p>Venda o que você tem na carteira e o valor volta em reais para o seu saldo disponível, pronto para Pix ou boleto.</p>
+            <p>Venda o que você tem na carteira e o valor volta em reais para o seu saldo disponível, pronto para Pix ou boleto. A plataforma cobra 3% sobre a conversão, além do custo da Binance embutido na cotação.</p>
             <ul class="trade-steps">
               <li><b>1</b><span>Escolha a moeda que você tem na carteira</span></li>
               <li><b>2</b><span>Digite a quantidade e veja quanto recebe em R$</span></li>
@@ -727,11 +796,44 @@
       <footer>ABLAW Tax · Programa de Embaixadores · Página em ambiente de demonstração, sem movimentação real de valores.</footer>
     </main>
 
+    <!-- Internal transfer modal (subconta para subconta) -->
+    <div class="modal-backdrop" id="internalModal" role="dialog" aria-modal="true" aria-labelledby="internalTitle">
+      <div class="modal">
+        <h3 id="internalTitle">Transferir para outro embaixador</h3>
+        <p class="modal-sub">Transferência entre subcontas do portal: sai da sua subconta e cai na subconta do outro embaixador, na hora e sem taxa, porque o dinheiro continua dentro do ecossistema.</p>
+        <p class="avail">Saldo disponível: <strong id="internalAvail">R$ 4.280,50</strong></p>
+        <form id="internalForm">
+          <div class="field">
+            <label for="internalDest">Embaixador de destino (subconta)</label>
+            <select id="internalDest">
+              <option value="EMB-DEMO-0087">Embaixador parceiro · subconta EMB-DEMO-0087</option>
+              <option value="EMB-DEMO-0091">Embaixadora parceira · subconta EMB-DEMO-0091</option>
+              <option value="EMB-DEMO-0103">Embaixador parceiro · subconta EMB-DEMO-0103</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="internalAmount">Valor (R$)</label>
+            <input type="text" id="internalAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" />
+          </div>
+          <div class="fee-box" aria-live="polite">
+            <div class="frow"><span>Valor da transferência</span><span id="internalBase">R$ 0,00</span></div>
+            <div class="frow"><span>Taxa interna entre subcontas</span><span>R$ 0,00</span></div>
+            <div class="frow total"><span>Total debitado da sua subconta</span><span id="internalTotal">R$ 0,00</span></div>
+          </div>
+          <p class="form-error" id="internalError"></p>
+          <div class="modal-actions">
+            <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
+            <button class="btn btn-primary" type="submit">Confirmar transferência</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Pix modal -->
     <div class="modal-backdrop" id="pixModal" role="dialog" aria-modal="true" aria-labelledby="pixTitle">
       <div class="modal">
         <h3 id="pixTitle">Solicitar Pix</h3>
-        <p class="modal-sub">O valor sai do seu saldo disponível para a chave Pix informada.</p>
+        <p class="modal-sub">O valor sai do seu saldo disponível para a chave Pix informada, fora do portal. Pix para conta externa tem taxa fixa de R$ 8,50 por operação. Para outro embaixador, use a transferência entre subcontas: é gratuita.</p>
         <p class="avail">Saldo disponível: <strong id="pixAvail">R$ 4.280,50</strong></p>
         <form id="pixForm">
           <div class="field">
@@ -747,6 +849,11 @@
             <button type="button" data-quick="500">R$ 500</button>
             <button type="button" data-quick="1000">R$ 1.000</button>
             <button type="button" data-quick="all">Tudo</button>
+          </div>
+          <div class="fee-box" aria-live="polite">
+            <div class="frow"><span>Valor do Pix</span><span id="pixFeeBase">R$ 0,00</span></div>
+            <div class="frow"><span>Taxa do Pix para fora</span><span>R$ 8,50</span></div>
+            <div class="frow total"><span>Total debitado do saldo</span><span id="pixFeeTotal">R$ 0,00</span></div>
           </div>
           <p class="form-error" id="pixError"></p>
           <div class="modal-actions">
@@ -808,11 +915,11 @@
           </div>
           <div class="fee-box" aria-live="polite">
             <div class="frow"><span>Cotação de referência</span><span id="cryptoRate">R$ 5,42 por USDT</span></div>
-            <div class="frow"><span>Taxa da plataforma (1,5%)</span><span id="cryptoFee">R$ 0,00</span></div>
+            <div class="frow"><span>Taxa da plataforma na compra (5%)</span><span id="cryptoFee">R$ 0,00</span></div>
             <div class="frow"><span>Valor líquido convertido</span><span id="cryptoNet">R$ 0,00</span></div>
             <div class="frow total"><span>Você recebe (estimativa)</span><span id="cryptoQty">0,00 USDT</span></div>
           </div>
-          <p class="crypto-note">A taxa de 1,5% é a remuneração da plataforma pela conversão. Cotação exibida é de referência da demonstração. Na operação real, vale a cotação da Binance no momento da ordem. A compra credita a sua carteira interna: a transferência para fora é um comando separado, na seção Carteira cripto, com escolha de rede.</p>
+          <p class="crypto-note">A taxa de 5% é a remuneração da plataforma pela compra, além do custo da Binance, que entra na cotação. Cotação exibida é de referência da demonstração. Na operação real, vale a cotação da Binance no momento da ordem. A compra credita a sua carteira interna: a transferência para fora é um comando separado, na seção Carteira cripto, com escolha de rede.</p>
           <p class="form-error" id="cryptoError"></p>
           <div class="modal-actions">
             <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
@@ -850,10 +957,10 @@
           <div class="fee-box" aria-live="polite">
             <div class="frow"><span>Cotação de referência</span><span id="sellRate">R$ 5,42 por USDT</span></div>
             <div class="frow"><span>Valor bruto da venda</span><span id="sellGross">R$ 0,00</span></div>
-            <div class="frow"><span>Taxa da plataforma (1,5%)</span><span id="sellFee">R$ 0,00</span></div>
+            <div class="frow"><span>Taxa da plataforma na venda (3%)</span><span id="sellFee">R$ 0,00</span></div>
             <div class="frow total"><span>Você recebe em reais</span><span id="sellNet">R$ 0,00</span></div>
           </div>
-          <p class="crypto-note">A venda é interna ao portal, via Binance, sem rede blockchain e sem endereço. O crédito em reais cai no saldo disponível assim que você confirma. Cotação de demonstração.</p>
+          <p class="crypto-note">A venda é interna ao portal, via Binance, sem rede blockchain e sem endereço. A taxa de 3% é a remuneração da plataforma pela venda, além do custo da Binance, que entra na cotação. O crédito em reais cai no saldo disponível assim que você confirma. Cotação de demonstração.</p>
           <p class="form-error" id="sellError"></p>
           <div class="modal-actions">
             <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
@@ -984,6 +1091,8 @@
           pendingEl.textContent = state.hidden ? mask : fmt.format(state.pending);
           totalEl.textContent = state.hidden ? mask : fmt.format(state.total);
           document.getElementById("pixAvail").textContent = fmt.format(state.balance);
+          var ia = document.getElementById("internalAvail");
+          if (ia) ia.textContent = fmt.format(state.balance);
           document.getElementById("boletoAvail").textContent = fmt.format(state.balance);
           var ca = document.getElementById("cryptoAvail");
           if (ca) ca.textContent = fmt.format(state.balance);
@@ -1126,41 +1235,91 @@
           return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(/\./g, "");
         }
 
-        // Pix
+        // Transferência interna entre subcontas (sem taxa)
+        function updateInternalSummary() {
+          var amount = parseAmount(document.getElementById("internalAmount").value);
+          if (isNaN(amount) || amount < 0) amount = 0;
+          document.getElementById("internalBase").textContent = fmt.format(amount);
+          document.getElementById("internalTotal").textContent = fmt.format(amount);
+          return amount;
+        }
+        document.getElementById("openInternal").addEventListener("click", function () {
+          document.getElementById("internalError").textContent = "";
+          updateInternalSummary();
+          openModal("internalModal");
+        });
+        document.getElementById("internalAmount").addEventListener("input", updateInternalSummary);
+        document.getElementById("internalForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var amount = updateInternalSummary();
+          var destSel = document.getElementById("internalDest");
+          var destLabel = destSel.options[destSel.selectedIndex].textContent;
+          var err = document.getElementById("internalError");
+          if (isNaN(amount) || amount <= 0) { err.textContent = "Informe um valor válido."; return; }
+          if (amount > state.balance) { err.textContent = "Valor maior que o saldo disponível da sua subconta."; return; }
+          err.textContent = "";
+          state.balance = Math.round((state.balance - amount) * 100) / 100;
+          entries.unshift({
+            type: "out", title: "Transferência interna para embaixador",
+            meta: "Subconta para subconta, sem taxa · destino: " + destLabel + " · " + todayLabel(),
+            value: -amount, status: "ok", statusLabel: "Concluída na hora"
+          });
+          render();
+          closeModal(document.getElementById("internalModal"));
+          toast("Transferência interna de " + fmt.format(amount) + " concluída, sem taxa. Demonstração: nenhum valor real foi movimentado.");
+          document.getElementById("internalForm").reset();
+          updateInternalSummary();
+        });
+
+        // Pix para fora (taxa fixa de R$ 8,50)
+        var pixFee = 8.50;
+        function updatePixSummary() {
+          var amount = parseAmount(document.getElementById("pixAmount").value);
+          if (isNaN(amount) || amount < 0) amount = 0;
+          var total = amount > 0 ? Math.round((amount + pixFee) * 100) / 100 : 0;
+          document.getElementById("pixFeeBase").textContent = fmt.format(amount);
+          document.getElementById("pixFeeTotal").textContent = fmt.format(total);
+          return { amount: amount, total: total };
+        }
         document.getElementById("openPix").addEventListener("click", function () {
           document.getElementById("pixError").textContent = "";
+          updatePixSummary();
           openModal("pixModal");
         });
+        document.getElementById("pixAmount").addEventListener("input", updatePixSummary);
         document.querySelectorAll("[data-quick]").forEach(function (b) {
           b.addEventListener("click", function () {
             var v = b.getAttribute("data-quick");
             var input = document.getElementById("pixAmount");
             if (v === "all") {
-              input.value = state.balance.toFixed(2).replace(".", ",");
+              var maxPix = Math.max(state.balance - pixFee, 0);
+              input.value = maxPix.toFixed(2).replace(".", ",");
             } else {
               input.value = Number(v).toFixed(2).replace(".", ",");
             }
+            updatePixSummary();
           });
         });
         document.getElementById("pixForm").addEventListener("submit", function (ev) {
           ev.preventDefault();
           var key = document.getElementById("pixKey").value.trim();
-          var amount = parseAmount(document.getElementById("pixAmount").value);
+          var s = updatePixSummary();
           var err = document.getElementById("pixError");
           if (!key) { err.textContent = "Informe a chave Pix de destino."; return; }
-          if (isNaN(amount) || amount <= 0) { err.textContent = "Informe um valor válido."; return; }
-          if (amount > state.balance) { err.textContent = "Valor maior que o saldo disponível."; return; }
+          if (isNaN(s.amount) || s.amount <= 0) { err.textContent = "Informe um valor válido."; return; }
+          if (s.total > state.balance) { err.textContent = "O valor mais a taxa de R$ 8,50 supera o saldo disponível."; return; }
           err.textContent = "";
-          state.balance = Math.round((state.balance - amount) * 100) / 100;
+          state.balance = Math.round((state.balance - s.total) * 100) / 100;
           entries.unshift({
-            type: "out", title: "Pix solicitado",
-            meta: "Solicitação registrada na demonstração · " + todayLabel(),
-            value: -amount, status: "proc", statusLabel: "Processando"
+            type: "out", title: "Pix para conta externa",
+            meta: "Pix para fora do portal · taxa de R$ 8,50 · solicitação registrada na demonstração · " + todayLabel(),
+            value: -s.total, status: "proc", statusLabel: "Processando"
           });
           render();
           closeModal(document.getElementById("pixModal"));
-          toast("Pix de " + fmt.format(amount) + " solicitado. Demonstração: nenhum valor real foi movimentado.");
+          toast("Pix de " + fmt.format(s.amount) + " solicitado, com taxa de R$ 8,50 (total debitado: " + fmt.format(s.total) + "). Demonstração: nenhum valor real foi movimentado.");
           document.getElementById("pixForm").reset();
+          updatePixSummary();
         });
 
         // Boleto
@@ -1191,13 +1350,14 @@
 
         // Crypto: stablecoins via Binance (demonstração)
         var cryptoRates = { USDT: 5.42, USDC: 5.41, EURI: 5.88 };
-        var cryptoFeeRate = 0.015;
+        var buyFeeRate = 0.05;
+        var sellFeeRate = 0.03;
         var selectedCoin = "USDT";
         var qtyFmt = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         function updateCryptoSummary() {
           var amount = parseAmount(document.getElementById("cryptoAmount").value);
           if (isNaN(amount) || amount < 0) amount = 0;
-          var fee = Math.round(amount * cryptoFeeRate * 100) / 100;
+          var fee = Math.round(amount * buyFeeRate * 100) / 100;
           var net = Math.round((amount - fee) * 100) / 100;
           var rate = cryptoRates[selectedCoin];
           var qty = rate > 0 ? net / rate : 0;
@@ -1241,7 +1401,7 @@
           cryptoHoldings[selectedCoin] = Math.round((cryptoHoldings[selectedCoin] + s.qty) * 100) / 100;
           entries.unshift({
             type: "out", title: "Compra de stablecoin · " + selectedCoin,
-            meta: "Ordem via Binance na demonstração · creditada na carteira cripto do portal · taxa de 1,5% · " + todayLabel(),
+            meta: "Ordem via Binance na demonstração · creditada na carteira cripto do portal · taxa da plataforma de 5% na compra · " + todayLabel(),
             value: -s.amount, status: "proc", statusLabel: "Processando"
           });
           entries.unshift({
@@ -1302,7 +1462,7 @@
           if (isNaN(qty) || qty < 0) qty = 0;
           var rate = cryptoRates[sellCoin];
           var gross = Math.round(qty * rate * 100) / 100;
-          var fee = Math.round(gross * cryptoFeeRate * 100) / 100;
+          var fee = Math.round(gross * sellFeeRate * 100) / 100;
           var net = Math.round((gross - fee) * 100) / 100;
           document.getElementById("sellRate").textContent = fmt.format(rate) + " por " + sellCoin;
           document.getElementById("sellGross").textContent = fmt.format(gross);
@@ -1362,7 +1522,7 @@
           state.total = state.total;
           entries.unshift({
             type: "out", title: "Venda de stablecoin · " + sellCoin,
-            meta: "Venda via Binance na demonstração · " + qtyFmt.format(s.qty) + " " + sellCoin + " · taxa de 1,5% · " + todayLabel(),
+            meta: "Venda via Binance na demonstração · " + qtyFmt.format(s.qty) + " " + sellCoin + " · taxa da plataforma de 3% na venda · " + todayLabel(),
             value: 0, amountLabel: "− " + qtyFmt.format(s.qty) + " " + sellCoin, status: "proc", statusLabel: "Vendido"
           });
           entries.unshift({
