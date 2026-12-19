@@ -287,6 +287,26 @@
       .crypto-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
       @media (max-width: 480px) { .coin-grid { grid-template-columns: 1fr; } .coin-btn { text-align: left; padding: 12px 14px; min-height: 52px; } .coin-btn .nm { display: inline; margin-left: 6px; } }
 
+      /* Trade buy/sell simple */
+      .trade-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .trade-card { border-radius:20px; padding:24px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow); display:flex; flex-direction:column; }
+      .trade-card.buy { background: linear-gradient(145deg, #0f2a33, var(--deep)); color:#fff; border:none; }
+      .trade-card.sell { background: var(--surface); }
+      .trade-card .tlabel { font-size:.78rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; opacity:.85; }
+      .trade-card.buy .tlabel { color:var(--tiffany); }
+      .trade-card.sell .tlabel { color:var(--tiffany-strong); }
+      .trade-card h3 { font-size:1.35rem; margin:8px 0 8px; line-height:1.2; }
+      .trade-card p { font-size:.93rem; line-height:1.55; opacity:.92; }
+      .trade-card.sell p { color:var(--muted); }
+      .trade-steps { list-style:none; margin:16px 0 20px; padding:0; display:grid; gap:10px; font-size:.9rem; }
+      .trade-steps li { display:flex; gap:10px; align-items:flex-start; }
+      .trade-steps li b { width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.78rem; flex:none; margin-top:1px; }
+      .trade-card.buy .trade-steps li b { background:var(--tiffany); color:var(--ink-deep); }
+      .trade-card.sell .trade-steps li b { background:var(--surface-2); color:var(--deep); border:1px solid var(--line); }
+      .trade-card .btn { margin-top:auto; width:100%; }
+      .trade-note { margin-top:14px; font-size:.86rem; color:var(--muted); text-align:center; line-height:1.5; }
+      @media (max-width:760px){ .trade-grid{grid-template-columns:1fr;} }
+
       /* Crypto wallet / Binance */
       .wallet-status { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
       .pill { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); }
@@ -387,7 +407,7 @@
       <section class="hero">
         <p class="kicker">ABLAW Tax · Programa de Embaixadores</p>
         <h1>Sua conta de embaixador, <span class="accent">dentro do portal</span></h1>
-        <p class="lead">Quem indica clientes para os serviços do ABLAW Tax vira embaixador da ABLAW e recebe a comissão definida no cadastro dele em uma conta digital no próprio portal: a comissão entra bloqueada, ele solicita a liberação e movimenta o dinheiro sem sair daqui.</p>
+        <p class="lead">Quem indica clientes para os serviços do ABLAW Tax vira embaixador da ABLAW e recebe a comissão em uma conta digital no próprio portal: entra bloqueada, libera a pedido e movimenta sem sair daqui, Pix, boleto e compra e venda de stablecoins em poucos toques.</p>
       </section>
 
       <section class="steps" aria-label="Como funciona o programa">
@@ -403,8 +423,8 @@
         </article>
         <article class="step">
           <div class="num">03</div>
-          <h3>Recebe e movimenta</h3>
-          <p>A comissão entra bloqueada na conta. Você solicita a liberação e, com o saldo liberado, faz um Pix, paga boletos ou compra stablecoins. O saldo em cripto fica na sua carteira ligada à Binance e você pode transferir para outra carteira na rede blockchain quando quiser.</p>
+          <h3>Compra, vende e movimenta</h3>
+          <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Se preferir, transfere a cripto para outra carteira na rede blockchain.</p>
         </article>
       </section>
 
@@ -526,8 +546,12 @@
               Pagar boleto
             </button>
             <button class="btn btn-ghost" id="openCrypto" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15.2 9.2c-.6-.8-1.7-1.2-3.2-1.2-1.9 0-3.2.9-3.2 2.1 0 2.9 6.6 1.6 6.6 4.3 0 1.2-1.5 2.1-3.4 2.1-1.6 0-2.8-.5-3.4-1.4"/></svg>
-              Comprar criptomoeda
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg>
+              Comprar cripto
+            </button>
+            <button class="btn btn-ghost" id="openSellTop" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-5 5-5-5M17 17l-5-5-5 5" opacity="0"/><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6" opacity="0"/><path d="M8 12h8M12 8v8" opacity="0"/><path d="M7.5 15.5L16.5 6.5M16.5 15.5L7.5 6.5" opacity="0"/><path d="M12 6v12M15.5 8.5c-.7-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.4 0 3.2 7 1.8 7 4.7 0 1.4-1.6 2.4-3.7 2.4-1.7 0-3-.6-3.7-1.6"/></svg>
+              Vender cripto
             </button>
             <a class="btn btn-ghost" href="#extrato" style="text-decoration:none;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
@@ -550,6 +574,40 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="trade-title">
+        <div class="section-head">
+          <div>
+            <h2 id="trade-title">Comprar e vender, sem complicação</h2>
+            <p class="sub">Direto no portal, com o seu saldo. Sem abrir outro app, sem endereço complicado para comprar ou vender aqui dentro.</p>
+          </div>
+        </div>
+        <div class="trade-grid">
+          <article class="trade-card buy">
+            <span class="tlabel">Comprar · em 10 segundos</span>
+            <h3>Transforme reais em stablecoin</h3>
+            <p>Use o saldo disponível da sua conta de embaixador e receba USDT, USDC ou EURI na sua carteira do portal.</p>
+            <ul class="trade-steps">
+              <li><b>1</b><span>Escolha a moeda: USDT, USDC ou EURI</span></li>
+              <li><b>2</b><span>Digite o valor em reais e veja quanto recebe</span></li>
+              <li><b>3</b><span>Confirme. Cai na hora na sua carteira</span></li>
+            </ul>
+            <button class="btn btn-primary" type="button" id="openBuyCard">Comprar agora</button>
+          </article>
+          <article class="trade-card sell">
+            <span class="tlabel">Vender · volta para reais</span>
+            <h3>Transforme stablecoin em saldo</h3>
+            <p>Venda o que você tem na carteira e o valor volta em reais para o seu saldo disponível, pronto para Pix ou boleto.</p>
+            <ul class="trade-steps">
+              <li><b>1</b><span>Escolha a moeda que você tem na carteira</span></li>
+              <li><b>2</b><span>Digite a quantidade e veja quanto recebe em R$</span></li>
+              <li><b>3</b><span>Confirme. O saldo em reais libera na hora</span></li>
+            </ul>
+            <button class="btn btn-deep" type="button" id="openSellCard">Vender agora</button>
+          </article>
+        </div>
+        <p class="trade-note">Cotação e taxa aparecem antes de confirmar, nas duas operações. Sem taxa escondida. Comprar e vender aqui dentro não usa endereço de carteira nem rede blockchain, isso só entra quando você transfere para fora.</p>
+      </section>
+
       <section class="section" aria-labelledby="cripto-title">
         <div class="section-head">
           <div>
@@ -563,12 +621,13 @@
             <span class="pill"><span class="dot"></span> Redes blockchain: operacionais</span>
             <span class="pill warn"><span class="dot"></span> Saque real: só com aprovação e confirmação na rede</span>
           </div>
-          <p class="desc">A compra é executada via Binance a partir da conta da plataforma e o ativo cai primeiro nesta carteira interna do embaixador. Daqui ele usa os comandos abaixo para depositar, transferir ou sacar. Nada é custódia definitiva do portal: a saída para uma carteira externa é sempre uma opção.</p>
+          <p class="desc">Comprar e vender aqui dentro é direto: compra com reais do saldo e vende de volta para reais, sem endereço e sem rede. A execução é via Binance e o ativo fica nesta carteira interna. Endereço e rede só entram quando você quer depositar de fora ou transferir para outra carteira.</p>
 
           <div class="holdings" id="holdingList" aria-live="polite"></div>
 
           <div class="wallet-actions">
-            <button class="btn btn-primary" type="button" id="openCrypto2">Comprar stablecoin</button>
+            <button class="btn btn-primary" type="button" id="openCrypto2">Comprar</button>
+            <button class="btn btn-primary" type="button" id="openSellWallet" style="background:var(--deep); color:#fff;">Vender</button>
             <button class="btn btn-deep" type="button" id="openTransfer">Transferir para outra carteira</button>
             <button class="btn btn-cancel" type="button" id="openReceive" style="border:1px solid var(--line);">Receber / Gerar endereço</button>
           </div>
@@ -580,15 +639,15 @@
           </div>
 
           <h3 style="margin-top:24px; font-size:1rem;">Redes disponíveis e estabilidade</h3>
-          <p class="desc" style="margin-bottom:6px;">Stablecoin não é uma rede só. USDT, USDC e EURC <strong>não circulam na rede do Bitcoin</strong>: circulam em redes como TRON, Ethereum, BNB Chain e Solana. A rede escolhida na saída precisa ser exatamente a mesma rede do endereço de destino, senão o valor se perde. Por isso o sistema trava a lista de redes por moeda e mostra a taxa antes de confirmar.</p>
+          <p class="desc" style="margin-bottom:6px;">Stablecoin não é uma rede só. USDT, USDC e EURI <strong>não circulam na rede do Bitcoin</strong>: circulam em redes como TRON, Ethereum, BNB Chain e Solana. A rede escolhida na saída precisa ser exatamente a mesma rede do endereço de destino, senão o valor se perde. Por isso o sistema trava a lista de redes por moeda e mostra a taxa antes de confirmar.</p>
           <div class="net-wrap">
             <table class="net-table">
               <thead><tr><th>Rede</th><th>Moedas</th><th>Tempo típico</th><th>Taxa de rede (demo)</th></tr></thead>
               <tbody>
                 <tr><td><strong>TRON (TRC20)</strong></td><td>USDT</td><td>± 1 min</td><td>1,00 USDT</td></tr>
-                <tr><td><strong>Ethereum (ERC20)</strong></td><td>USDT · USDC · EURC</td><td>± 3 a 10 min</td><td>4,00 na moeda</td></tr>
+                <tr><td><strong>Ethereum (ERC20)</strong></td><td>USDT · USDC · EURI</td><td>± 3 a 10 min</td><td>4,00 na moeda</td></tr>
                 <tr><td><strong>BNB Smart Chain (BEP20)</strong></td><td>USDT · USDC</td><td>± 1 min</td><td>0,50 na moeda</td></tr>
-                <tr><td><strong>Solana</strong></td><td>USDT · USDC · EURC</td><td>± 1 min</td><td>0,30 na moeda</td></tr>
+                <tr><td><strong>Solana</strong></td><td>USDT · USDC · EURI</td><td>± 1 min</td><td>0,30 na moeda</td></tr>
               </tbody>
             </table>
           </div>
@@ -726,7 +785,7 @@
     <div class="modal-backdrop" id="cryptoModal" role="dialog" aria-modal="true" aria-labelledby="cryptoTitle">
       <div class="modal">
         <h3 id="cryptoTitle">Comprar criptomoeda</h3>
-        <p class="modal-sub">Só stablecoins, lastreadas em dólar ou euro. A ordem é executada via Binance, a partir da conta da plataforma, e o ativo cai na sua carteira cripto aqui do portal. Depois, você transfere para outra carteira pela rede que escolher.</p>
+        <p class="modal-sub">Simples: escolha a moeda, diga o valor em reais e confirme. Só stablecoins, lastreadas em dólar ou euro, via Binance. Cai na hora na sua carteira aqui do portal.</p>
         <p class="avail">Saldo disponível: <strong id="cryptoAvail">R$ 4.280,50</strong></p>
         <form id="cryptoForm">
           <div class="field">
@@ -734,7 +793,7 @@
             <div class="coin-grid" role="group" aria-label="Stablecoins disponíveis">
               <button type="button" class="coin-btn active" data-coin="USDT"><span class="sym">USDT</span><span class="nm">Tether · dólar</span></button>
               <button type="button" class="coin-btn" data-coin="USDC"><span class="sym">USDC</span><span class="nm">USD Coin · dólar</span></button>
-              <button type="button" class="coin-btn" data-coin="EURC"><span class="sym">EURC</span><span class="nm">Euro Coin · euro</span></button>
+              <button type="button" class="coin-btn" data-coin="EURI"><span class="sym">EURI</span><span class="nm">Eurite · euro</span></button>
             </div>
           </div>
           <div class="field">
@@ -763,6 +822,47 @@
       </div>
     </div>
 
+    <!-- Sell modal -->
+    <div class="modal-backdrop" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
+      <div class="modal">
+        <h3 id="sellTitle">Vender criptomoeda</h3>
+        <p class="modal-sub">Simples: escolha a moeda, diga quanto quer vender e confirme. O valor volta em reais para o seu saldo disponível, pronto para Pix.</p>
+        <form id="sellForm">
+          <div class="field">
+            <label>Escolha a stablecoin que você tem</label>
+            <div class="coin-grid" role="group" aria-label="Stablecoins para venda">
+              <button type="button" class="coin-btn s-coin active" data-scoin="USDT"><span class="sym">USDT</span><span class="nm">Tether · dólar</span></button>
+              <button type="button" class="coin-btn s-coin" data-scoin="USDC"><span class="sym">USDC</span><span class="nm">USD Coin · dólar</span></button>
+              <button type="button" class="coin-btn s-coin" data-scoin="EURI"><span class="sym">EURI</span><span class="nm">Eurite · euro</span></button>
+            </div>
+          </div>
+          <p class="avail">Você tem na carteira: <strong id="sellAvail">0,00 USDT</strong></p>
+          <div class="field">
+            <label for="sellAmount">Quantidade a vender</label>
+            <input type="text" id="sellAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" />
+          </div>
+          <div class="quick">
+            <button type="button" data-squick="25">25%</button>
+            <button type="button" data-squick="50">50%</button>
+            <button type="button" data-squick="75">75%</button>
+            <button type="button" data-squick="all">Tudo</button>
+          </div>
+          <div class="fee-box" aria-live="polite">
+            <div class="frow"><span>Cotação de referência</span><span id="sellRate">R$ 5,42 por USDT</span></div>
+            <div class="frow"><span>Valor bruto da venda</span><span id="sellGross">R$ 0,00</span></div>
+            <div class="frow"><span>Taxa da plataforma (1,5%)</span><span id="sellFee">R$ 0,00</span></div>
+            <div class="frow total"><span>Você recebe em reais</span><span id="sellNet">R$ 0,00</span></div>
+          </div>
+          <p class="crypto-note">A venda é interna ao portal, via Binance, sem rede blockchain e sem endereço. O crédito em reais cai no saldo disponível assim que você confirma. Cotação de demonstração.</p>
+          <p class="form-error" id="sellError"></p>
+          <div class="modal-actions">
+            <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
+            <button class="btn btn-primary" type="submit">Confirmar venda</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Transfer modal -->
     <div class="modal-backdrop" id="transferModal" role="dialog" aria-modal="true" aria-labelledby="transferTitle">
       <div class="modal">
@@ -774,7 +874,7 @@
             <div class="coin-grid" role="group" aria-label="Moeda da transferência">
               <button type="button" class="coin-btn t-coin active" data-tcoin="USDT"><span class="sym">USDT</span><span class="nm">Tether · dólar</span></button>
               <button type="button" class="coin-btn t-coin" data-tcoin="USDC"><span class="sym">USDC</span><span class="nm">USD Coin · dólar</span></button>
-              <button type="button" class="coin-btn t-coin" data-tcoin="EURC"><span class="sym">EURC</span><span class="nm">Euro Coin · euro</span></button>
+              <button type="button" class="coin-btn t-coin" data-tcoin="EURI"><span class="sym">EURI</span><span class="nm">Eurite · euro</span></button>
             </div>
           </div>
           <p class="avail">Saldo nesta moeda: <strong id="transferAvail">0,00 USDT</strong></p>
@@ -816,7 +916,7 @@
             <div class="coin-grid" role="group" aria-label="Moeda do depósito">
               <button type="button" class="coin-btn r-coin active" data-rcoin="USDT"><span class="sym">USDT</span><span class="nm">Tether · dólar</span></button>
               <button type="button" class="coin-btn r-coin" data-rcoin="USDC"><span class="sym">USDC</span><span class="nm">USD Coin · dólar</span></button>
-              <button type="button" class="coin-btn r-coin" data-rcoin="EURC"><span class="sym">EURC</span><span class="nm">Euro Coin · euro</span></button>
+              <button type="button" class="coin-btn r-coin" data-rcoin="EURI"><span class="sym">EURI</span><span class="nm">Eurite · euro</span></button>
             </div>
           </div>
           <div class="field">
@@ -1090,7 +1190,7 @@
         });
 
         // Crypto: stablecoins via Binance (demonstração)
-        var cryptoRates = { USDT: 5.42, USDC: 5.41, EURC: 5.88 };
+        var cryptoRates = { USDT: 5.42, USDC: 5.41, EURI: 5.88 };
         var cryptoFeeRate = 0.015;
         var selectedCoin = "USDT";
         var qtyFmt = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1160,8 +1260,8 @@
         });
 
         // Carteira cripto: saldos, redes, transferência e depósito
-        var cryptoHoldings = { USDT: 1240.50, USDC: 380.00, EURC: 150.00 };
-        var coinNames = { USDT: "Tether · dólar", USDC: "USD Coin · dólar", EURC: "Euro Coin · euro" };
+        var cryptoHoldings = { USDT: 1240.50, USDC: 380.00, EURI: 150.00 };
+        var coinNames = { USDT: "Tether · dólar", USDC: "USD Coin · dólar", EURI: "Eurite · euro" };
         var networksByCoin = {
           USDT: [
             { id: "TRC20", label: "TRON (TRC20)", fee: 1.00 },
@@ -1174,7 +1274,7 @@
             { id: "BEP20", label: "BNB Smart Chain (BEP20)", fee: 0.50 },
             { id: "SOL", label: "Solana", fee: 0.30 }
           ],
-          EURC: [
+          EURI: [
             { id: "ERC20", label: "Ethereum (ERC20)", fee: 4.00 },
             { id: "SOL", label: "Solana", fee: 0.30 }
           ]
@@ -1188,10 +1288,98 @@
             var brl = amt * cryptoRates[sym];
             var div = document.createElement("div");
             div.className = "holding";
-            div.innerHTML = '<div class="sym">' + sym + '</div><div class="nm">' + coinNames[sym] + '</div><div class="amt">' + (state.hidden ? "••••••" : qtyFmt.format(amt) + " " + sym) + '</div><div class="brl">' + (state.hidden ? "" : "≈ " + fmt.format(brl) + " pela cotação de referência") + "</div>";
+            div.innerHTML = '<div class="sym">' + sym + '</div><div class="nm">' + coinNames[sym] + '</div><div class="amt">' + (state.hidden ? "••••••" : qtyFmt.format(amt) + " " + sym) + '</div><div class="brl">' + (state.hidden ? "" : "≈ " + fmt.format(brl) + " pela cotação de referência") + '</div><button type="button" class="btn btn-deep btn-small" data-sell-holding="' + sym + '" style="margin-top:12px; width:100%;">Vender ' + sym + '</button>';
             wrap.appendChild(div);
           });
+          wrap.querySelectorAll("[data-sell-holding]").forEach(function (b) {
+            b.addEventListener("click", function () { openSell(b.getAttribute("data-sell-holding")); });
+          });
         }
+        // Venda simples: stablecoin -> reais no saldo
+        var sellCoin = "USDT";
+        function updateSellSummary() {
+          var qty = parseAmount(document.getElementById("sellAmount").value);
+          if (isNaN(qty) || qty < 0) qty = 0;
+          var rate = cryptoRates[sellCoin];
+          var gross = Math.round(qty * rate * 100) / 100;
+          var fee = Math.round(gross * cryptoFeeRate * 100) / 100;
+          var net = Math.round((gross - fee) * 100) / 100;
+          document.getElementById("sellRate").textContent = fmt.format(rate) + " por " + sellCoin;
+          document.getElementById("sellGross").textContent = fmt.format(gross);
+          document.getElementById("sellFee").textContent = fmt.format(fee);
+          document.getElementById("sellNet").textContent = fmt.format(net);
+          document.getElementById("sellAvail").textContent = qtyFmt.format(cryptoHoldings[sellCoin]) + " " + sellCoin;
+          return { qty: qty, gross: gross, fee: fee, net: net };
+        }
+        function openSell(coin) {
+          if (coin) {
+            sellCoin = coin;
+            document.querySelectorAll("[data-scoin]").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-scoin") === coin); });
+          }
+          document.getElementById("sellError").textContent = "";
+          updateSellSummary();
+          openModal("sellModal");
+        }
+        document.querySelectorAll("[data-scoin]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            document.querySelectorAll("[data-scoin]").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            sellCoin = b.getAttribute("data-scoin");
+            updateSellSummary();
+          });
+        });
+        var sellAmtEl = document.getElementById("sellAmount");
+        if (sellAmtEl) sellAmtEl.addEventListener("input", updateSellSummary);
+        document.querySelectorAll("[data-squick]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var v = b.getAttribute("data-squick");
+            var total = cryptoHoldings[sellCoin] || 0;
+            var qty = v === "all" ? total : total * (parseInt(v, 10) / 100);
+            qty = Math.round(qty * 100) / 100;
+            document.getElementById("sellAmount").value = qty.toFixed(2).replace(".", ",");
+            updateSellSummary();
+          });
+        });
+        ["openSellTop","openSellCard","openSellWallet"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener("click", function () { openSell(); });
+        });
+        var openBuyCard = document.getElementById("openBuyCard");
+        if (openBuyCard) openBuyCard.addEventListener("click", function () {
+          document.getElementById("cryptoError").textContent = "";
+          updateCryptoSummary();
+          openModal("cryptoModal");
+        });
+        document.getElementById("sellForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var s = updateSellSummary();
+          var err = document.getElementById("sellError");
+          if (isNaN(s.qty) || s.qty <= 0) { err.textContent = "Informe a quantidade que quer vender."; return; }
+          if (s.qty > cryptoHoldings[sellCoin]) { err.textContent = "Você só tem " + qtyFmt.format(cryptoHoldings[sellCoin]) + " " + sellCoin + " na carteira."; return; }
+          err.textContent = "";
+          cryptoHoldings[sellCoin] = Math.round((cryptoHoldings[sellCoin] - s.qty) * 100) / 100;
+          state.balance = Math.round((state.balance + s.net) * 100) / 100;
+          state.total = state.total;
+          entries.unshift({
+            type: "out", title: "Venda de stablecoin · " + sellCoin,
+            meta: "Venda via Binance na demonstração · " + qtyFmt.format(s.qty) + " " + sellCoin + " · taxa de 1,5% · " + todayLabel(),
+            value: 0, amountLabel: "− " + qtyFmt.format(s.qty) + " " + sellCoin, status: "proc", statusLabel: "Vendido"
+          });
+          entries.unshift({
+            type: "in", title: "Crédito da venda · " + sellCoin,
+            meta: "Valor em reais liberado no saldo disponível · " + todayLabel(),
+            value: s.net, status: "ok", statusLabel: "Disponível"
+          });
+          render();
+          renderHoldings();
+          closeModal(document.getElementById("sellModal"));
+          toast("Venda concluída: " + qtyFmt.format(s.qty) + " " + sellCoin + " viraram " + fmt.format(s.net) + " no seu saldo. Demonstração: nenhum valor real foi movimentado.");
+          document.getElementById("sellForm").reset();
+          document.querySelectorAll("[data-scoin]").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-scoin") === "USDT"); });
+          sellCoin = "USDT";
+          updateSellSummary();
+        });
+
         function fillNetworks(selectEl, coin) {
           selectEl.innerHTML = "";
           networksByCoin[coin].forEach(function (n) {
