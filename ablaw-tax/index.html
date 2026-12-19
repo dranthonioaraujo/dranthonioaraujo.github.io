@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Smart Tax, Portal</title>
+    <title>Smart Business, Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -261,6 +261,24 @@
       .nums .nval { font-family: "Spectral", Georgia, serif; font-size: 1.45rem; font-weight: 700; color: var(--brand-ink); line-height: 1.15; }
       .nums .nlab { font-size: .85rem; color: var(--ink-soft); }
 
+      /* ---------- Conceito Smart ---------- */
+      .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      @media (max-width: 980px) { .ways { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 520px) { .ways { grid-template-columns: 1fr; } }
+      .way { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--tiffany); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+      .way .k { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brand-ink); font-size: .92rem; }
+      .way h3 { margin: 0; font-size: 1.18rem; font-weight: 600; line-height: 1.3; }
+      .way p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+      .way a { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: .9rem; color: var(--brand-ink); text-underline-offset: 3px; }
+      .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 860px) { .pillars { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
+      .pillar { border-top: 2px solid var(--tiffany); padding-top: 12px; }
+      .pillar h3 { margin: 0 0 5px; font-size: 1.05rem; }
+      .pillar p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+      .notice { background: var(--surface-2); border-radius: 14px; padding: 18px 20px; font-size: .92rem; color: var(--ink-soft); margin-top: 18px; }
+      .notice strong { color: var(--ink); }
+
       /* ---------- CTA band ---------- */
       .band { margin: 56px 0 0; background: var(--deep); color: var(--on-deep); border-top: 4px solid var(--tiffany); border-radius: 20px; padding: 40px; }
       @media (max-width: 640px) { .band { padding: 28px 22px; } }
@@ -279,16 +297,16 @@
   <body>
     <header class="topbar">
       <div class="wrap topbar-in">
-        <a class="brand" href="#topo">SMART <span class="tax">Tax</span> <small>Portal</small></a>
+        <a class="brand" href="#topo">SMART <span class="tax">Business</span> <small>Portal</small></a>
         <nav class="main" aria-label="Seções do portal">
-          <a href="#ferramentas">Calculadoras</a>
-          <a href="#prateleira">Prateleira</a>
-          <a href="#benchmark">Benchmark</a>
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#trilhas">Trilhas</a>
-          <a href="#parceiros">Parceiros</a>
+          <a href="#conceito">Be Smart</a>
+          <a href="#pilares">Pilares</a>
+          <a href="#ferramentas">Smart Tax</a>
+          <a href="#prateleira">Serviços</a>
+          <a href="#investir">Investir</a>
+          <a href="#captacao">Captação</a>
+          <a href="#conta">Conta Smart</a>
           <a href="#embaixadores">Embaixadores</a>
-          <a href="#biblioteca">Biblioteca</a>
         </nav>
         <a class="btn btn-brand" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a Smart Business</a>
       </div>
@@ -297,11 +315,11 @@
     <div class="hero" id="topo">
       <div class="wrap hero-in">
         <div>
-          <h1>Planejar o patrimônio com números na mesa, <em>antes</em> de assinar qualquer papel.</h1>
-          <p class="lede">O Smart Tax reúne as calculadoras de planejamento patrimonial e tributário da Smart Business, empresa de consultoria e tecnologia. Você roda o cenário, enxerga o custo de cada caminho e chega à conversa com a estratégia desenhada.</p>
+          <h1>Be <em>Smart.</em> Um portal para todo o mundo business.</h1>
+          <p class="lede">A Smart Business reúne, em um só lugar, os serviços jurídicos e tributários da sua empresa, projetos para investir, captação para quem está construindo e uma conta para o embaixador transacionar. Ser Smart é decidir com estrutura, número e segurança jurídica.</p>
           <div class="hero-cta">
-            <a class="btn btn-brand" href="#ferramentas">Abrir as calculadoras</a>
-            <a class="btn btn-light" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Pedir um diagnóstico</a>
+            <a class="btn btn-brand" href="#conceito">Conhecer o conceito Smart</a>
+            <a class="btn btn-light" href="#investir">Ver projetos para investir</a>
           </div>
         </div>
         <div class="hero-side">
@@ -324,11 +342,77 @@
     </div>
 
     <main class="wrap">
+      <section id="conceito">
+        <div class="sec-head">
+          <h2>O conceito Smart</h2>
+        </div>
+        <p class="sec-sub">Smart não é um produto. É a forma de entrar no mundo business. Cada pessoa entra pelo caminho que faz sentido para o seu momento, e todos os caminhos se encontram dentro do mesmo portal.</p>
+        <div class="ways">
+          <article class="way">
+            <span class="k">Smart para sua empresa</span>
+            <h3>Sua empresa organizada e protegida</h3>
+            <p>Estrutura societária, contratos, tributos e dados cuidados com desenho jurídico desde o início, para a empresa crescer sem deixar risco para trás.</p>
+            <a href="#pilares">Ver os pilares</a>
+          </article>
+          <article class="way">
+            <span class="k">Smart para investimento</span>
+            <h3>Investir em projetos reais, dentro do portal</h3>
+            <p>Projetos cadastrados no portal, como startups, imóveis e obras, com as informações do projeto na tela para você avaliar antes de investir.</p>
+            <a href="#investir">Ir para Investir</a>
+          </article>
+          <article class="way">
+            <span class="k">Smart para captação</span>
+            <h3>Captar com estrutura, não no improviso</h3>
+            <p>Quem tem um projeto ou uma empresa para fazer crescer cadastra a oportunidade e estrutura a captação com suporte jurídico e financeiro.</p>
+            <a href="#captacao">Ir para Captação</a>
+          </article>
+          <article class="way">
+            <span class="k">Smart para embaixador</span>
+            <h3>Indicar, vender e transacionar na sua conta</h3>
+            <p>O embaixador vende os serviços do portal, acompanha comissões na conta digital e pode movimentar recursos e comprar cripto dentro da própria conta.</p>
+            <a href="#embaixadores">Conhecer o programa</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="pilares">
+        <div class="sec-head">
+          <h2>Pilares do mundo business</h2>
+        </div>
+        <p class="sec-sub">Quando você olha para uma empresa de verdade, são estes os pilares que sustentam o negócio. A Smart Business organiza os serviços do portal a partir deles.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Direito Societário</h3>
+            <p>Constituição e reorganização de empresas e holdings, contrato social, acordo de sócios, governança e sucessão entre sócios e gerações.</p>
+          </div>
+          <div class="pillar">
+            <h3>Direito Financeiro</h3>
+            <p>Estruturação de operações financeiras e de captação, contratos financeiros e o desenho que, no futuro do portal, se conecta à emissão de CCB e de CRI.</p>
+          </div>
+          <div class="pillar">
+            <h3>LGPD e Dados</h3>
+            <p>Adequação à Lei Geral de Proteção de Dados, contratos e políticas para empresas que tratam dados de clientes, funcionários e parceiros.</p>
+          </div>
+          <div class="pillar">
+            <h3>Tax, o pilar tributário</h3>
+            <p>Planejamento tributário, Reforma Tributária, recuperação de créditos e as calculadoras do Smart Tax, que seguem neste portal como a porta de diagnóstico.</p>
+          </div>
+          <div class="pillar">
+            <h3>Investimento e Captação</h3>
+            <p>De um lado, projetos cadastrados para investir. Do outro, empresas e empreendedores estruturando a captação desses recursos.</p>
+          </div>
+          <div class="pillar">
+            <h3>Conta e Embaixadores</h3>
+            <p>A rede que apresenta o portal ao mercado, com conta digital para acompanhar comissões, transacionar e, quando quiser, comprar criptomoeda e manter na conta.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="ferramentas">
         <div class="sec-head">
-          <h2>Calculadoras</h2>
+          <h2>Smart Tax, as calculadoras</h2>
         </div>
-        <p class="sec-sub">Quatro ferramentas de diagnóstico, as mesmas usadas nas apresentações executivas com clientes. Todas rodam no navegador, sem cadastro, e terminam em um cenário comparável lado a lado.</p>
+        <p class="sec-sub">O Smart Tax é o pilar tributário da Smart Business dentro do portal. São quatro ferramentas de diagnóstico, as mesmas usadas nas apresentações executivas com clientes. Todas rodam no navegador, sem cadastro, e terminam em um cenário comparável lado a lado.</p>
 
         <div class="filters" role="group" aria-label="Filtrar calculadoras por tema">
           <button class="chip" type="button" data-filter="todas" aria-pressed="true">Todas</button>
@@ -860,11 +944,130 @@
         </div>
       </section>
 
+      <section id="investir">
+        <div class="sec-head">
+          <h2>Smart Invest, projetos para investir</h2>
+          <span class="badge">Em estruturação</span>
+        </div>
+        <p class="sec-sub">A ideia é simples: projetos cadastrados no portal, com um botão de investimento em cada projeto. Você conhece o projeto, entende o que está sendo construído ou vendido e decide se quer participar, sem sair do portal.</p>
+        <div class="tracks">
+          <article class="track">
+            <span class="num">Tipo 01</span>
+            <h3>Startups e empresas</h3>
+            <p>Empresas em crescimento que buscam sócios e capital para acelerar, com a estrutura societária do investimento desenhada caso a caso.</p>
+            <ul>
+              <li>Projeto e empresa apresentados no portal</li>
+              <li>Condições da participação descritas no projeto</li>
+              <li>Formalização com suporte jurídico da estrutura</li>
+            </ul>
+            <div class="foot"><span class="badge">Cadastro de projetos em abertura</span></div>
+          </article>
+          <article class="track">
+            <span class="num">Tipo 02</span>
+            <h3>Imóveis e apartamentos</h3>
+            <p>Unidades e empreendimentos imobiliários cadastrados como projeto de investimento, para quem quer exposição ao mercado imobiliário com ticket definido.</p>
+            <ul>
+              <li>Imóvel ou unidade identificada no projeto</li>
+              <li>Valor de participação e prazos na página do projeto</li>
+              <li>Estrutura jurídica da operação apresentada antes da assinatura</li>
+            </ul>
+            <div class="foot"><span class="badge">Cadastro de projetos em abertura</span></div>
+          </article>
+          <article class="track">
+            <span class="num">Tipo 03</span>
+            <h3>Construção e edifícios</h3>
+            <p>Obras e edifícios em desenvolvimento, do terreno à entrega, para investir na construção com acompanhamento do projeto dentro do portal.</p>
+            <ul>
+              <li>Empreendimento e etapa da obra descritos no projeto</li>
+              <li>Valores e cronograma reunidos em um só lugar</li>
+              <li>Atualizações do projeto para quem investiu</li>
+            </ul>
+            <div class="foot"><span class="badge">Cadastro de projetos em abertura</span></div>
+          </article>
+          <article class="track">
+            <span class="num">Visão do portal</span>
+            <h3>Conectado a CCB e CRI no futuro</h3>
+            <p>No desenho do portal, os valores investidos e captados se conectam, no futuro, à emissão de CCB e de CRI, para que investimento, captação e título caminhem dentro da mesma estrutura.</p>
+            <ul>
+              <li>Investimento e captação na mesma plataforma</li>
+              <li>Emissão de CCB e CRI como etapa futura do desenho</li>
+              <li>Operação plena condicionada às autorizações jurídicas necessárias</li>
+            </ul>
+            <div class="foot"><span class="badge">Sujeito a autorizações</span></div>
+          </article>
+        </div>
+        <div class="notice"><strong>Transparência desde o início:</strong> a área de investimentos está em estruturação. O portal só opera captação e investimento de forma plena com as autorizações jurídicas necessárias, buscadas para o portal decolar com segurança. Nenhum projeto listado nesta página é uma oferta pública e nenhum retorno é prometido.</div>
+      </section>
+
+      <section id="captacao">
+        <div class="sec-head">
+          <h2>Smart Captação, para quem vai construir</h2>
+        </div>
+        <p class="sec-sub">Se você tem uma startup, um imóvel ou um edifício para tirar do papel, o outro lado do Smart Invest é a captação. O projeto entra no portal estruturado, não apenas anunciado.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n">Passo 1</span>
+            <h3>Cadastre o projeto</h3>
+            <p>Apresente o projeto, a empresa por trás dele, o valor que precisa captar e para onde o recurso vai.</p>
+          </div>
+          <div class="step">
+            <span class="n">Passo 2</span>
+            <h3>Estruture a operação</h3>
+            <p>A Smart Business desenha a estrutura societária e financeira da captação, incluindo, no futuro do portal, a conexão com CCB e CRI.</p>
+          </div>
+          <div class="step">
+            <span class="n">Passo 3</span>
+            <h3>Receba investidores pelo portal</h3>
+            <p>Com a estrutura pronta e as autorizações aplicáveis ao caso, o projeto fica visível para investidores com o botão de investimento.</p>
+          </div>
+        </div>
+        <div class="partner-band">
+          <div class="txt">
+            <h3>Tem um projeto para captar?</h3>
+            <p>Conte o que você está construindo, quanto precisa captar e em que etapa está. A equipe avalia o projeto e o caminho de estruturação.</p>
+          </div>
+          <a class="btn btn-light" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Apresentar meu projeto</a>
+        </div>
+      </section>
+
+      <section id="conta">
+        <div class="sec-head">
+          <h2>Conta Smart, a conta dentro do portal</h2>
+          <span class="badge">Em estruturação</span>
+        </div>
+        <p class="sec-sub">A conta é o que liga tudo: o embaixador recebe comissões nela, qualquer usuário cadastrado pode transferir recursos para a própria conta e, a partir dela, comprar criptomoeda e manter na conta pelo tempo que quiser.</p>
+        <div class="tools">
+          <article class="tool">
+            <span class="num">Conta 01</span>
+            <h3>Para o embaixador</h3>
+            <p>A conta digital onde a comissão de cada indicação e de cada venda é registrada, acompanhada por extrato e sacada quando liberada.</p>
+            <ul>
+              <li>Comissões dos serviços do portal creditadas na conta</li>
+              <li>Extrato por cliente e por serviço indicado</li>
+              <li>Saque e transferência a partir da própria conta</li>
+            </ul>
+            <div class="foot"><a class="btn btn-brand" href="embaixadores/">Ver a demonstração da conta</a><span class="tag">Embaixadores</span></div>
+          </article>
+          <article class="tool">
+            <span class="num">Conta 02</span>
+            <h3>Para transacionar e comprar cripto</h3>
+            <p>Mesmo quem entra só pela conta pode movimentar recursos dentro do portal e usar o saldo para comprar criptomoeda, mantendo o ativo na conta até decidir o que fazer.</p>
+            <ul>
+              <li>Transferência para dentro da sua própria conta no portal</li>
+              <li>Compra de criptomoeda a partir do saldo da conta</li>
+              <li>Manutenção do ativo na conta, sem prazo para vender ou transferir</li>
+            </ul>
+            <div class="foot"><a class="btn btn-ghost" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Avisem-me quando abrir</a><span class="tag">Em estruturação</span></div>
+          </article>
+        </div>
+        <div class="notice"><strong>Em estruturação:</strong> as funções financeiras e de cripto da Conta Smart dependem de integrações e das autorizações aplicáveis. Esta página apresenta o desenho do produto, não uma conta já aberta para movimentação.</div>
+      </section>
+
       <section id="como-funciona">
         <div class="sec-head">
           <h2>Como funciona</h2>
         </div>
-        <p class="sec-sub">A calculadora é o começo da conversa, não o fim. O desenho final passa pela equipe da Smart Business, que conhece o seu caso concreto.</p>
+        <p class="sec-sub">No Smart Tax, a calculadora é o começo da conversa, não o fim. O desenho final passa pela equipe da Smart Business, que conhece o seu caso concreto. O mesmo vale para investir e captar: o portal organiza, a equipe estrutura.</p>
         <div class="steps">
           <div class="step">
             <span class="n">Passo 1</span>
@@ -1033,10 +1236,10 @@
           <h2>Programa Embaixadores</h2>
           <span class="badge">Ambiente de demonstração</span>
         </div>
-        <p class="sec-sub">O embaixador da Smart Business indica clientes para os serviços do portal, acompanha as comissões em uma conta digital e recebe por Pix.</p>
+        <p class="sec-sub">Smart para embaixador: o embaixador da Smart Business indica clientes para os serviços do portal, vende os produtos das frentes jurídica, financeira, de LGPD e de Tax, acompanha as comissões em uma conta digital e recebe por Pix. A mesma conta serve para transacionar no portal e comprar cripto, conforme a Conta Smart for aberta.</p>
         <div class="partner-band">
           <div class="txt">
-            <h3>Indique, acompanhe e receba</h3>
+            <h3>Indique, acompanhe e receba na sua conta</h3>
             <p>Cada indicação vira comissão registrada na sua conta digital de embaixador, com extrato para acompanhar e saque por Pix. Nesta fase, o módulo roda em ambiente de demonstração, para você conhecer o fluxo antes da abertura oficial do programa.</p>
           </div>
           <a class="btn btn-light" href="embaixadores/">Conhecer o programa</a>
@@ -1073,8 +1276,8 @@
         </div>
 
         <div class="band">
-          <h2>Rodou a calculadora e o número assustou?</h2>
-          <p>É para isso que ela existe. Traga o resultado para a equipe da Smart Business e receba o desenho da estrutura no seu caso concreto, com custo, prazo e risco de cada caminho.</p>
+          <h2>Be Smart: empresa, investimento, captação e conta em um só portal.</h2>
+          <p>Rodou uma calculadora, viu um serviço da prateleira ou tem um projeto para investir ou captar? Traga para a equipe da Smart Business e receba o desenho da estrutura no seu caso concreto, com custo, prazo e risco de cada caminho.</p>
           <a class="btn btn-light" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Conversar no WhatsApp da Smart Business</a>
         </div>
       </section>
@@ -1084,7 +1287,7 @@
           <div>
             <p><strong>Smart Business</strong></p>
             <p>Consultoria e tecnologia</p>
-            <p>Smart Tax e outros serviços para empresas e patrimônio</p>
+            <p>Be Smart: serviços para sua empresa, investimento, captação, Conta Smart e embaixadores</p>
           </div>
           <div>
             <p><strong>Dr. Anthonio Araújo</strong></p>
@@ -1097,7 +1300,7 @@
             <p><a href="https://dranthonioaraujo.github.io/" target="_blank" rel="noopener">Página de links</a></p>
           </div>
         </div>
-        <p class="fineprint">As calculadoras do Smart Tax produzem simulações a partir dos dados informados e da legislação vigente na data de uso. Elas não substituem a análise do caso concreto por profissional habilitado. Nenhum conteúdo deste portal constitui promessa de resultado.</p>
+        <p class="fineprint">As calculadoras do Smart Tax produzem simulações a partir dos dados informados e da legislação vigente na data de uso. Elas não substituem a análise do caso concreto por profissional habilitado. As áreas de investimento, captação, CCB, CRI e Conta Smart com cripto estão em estruturação e dependem das autorizações jurídicas necessárias para operar. Nenhum conteúdo deste portal constitui oferta pública, promessa de retorno ou promessa de resultado.</p>
       </footer>
     </main>
 
