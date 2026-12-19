@@ -13,35 +13,37 @@
       button, [role="button"], select, summary, a.btn, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
+      /* Paleta da marca ABLAW, extraída da logo oficial:
+         azul Tiffany #4ABCC8, apoio profundo #285D76 e #15252D */
       :root {
-        --bg: #f4f5f2;
+        --bg: #eef5f6;
         --surface: #ffffff;
-        --surface-2: #eceee9;
-        --ink: #12212e;
-        --ink-soft: #44545f;
-        --line: #d7dcd4;
-        --navy: #0d1b29;
-        --navy-2: #14293d;
-        --brass: #a97e2f;
-        --brass-bright: #c49a3f;
-        --on-navy: #eef1ec;
-        --on-navy-soft: #b9c4c9;
-        --accent-soft: #e8e2d2;
-        --shadow: 0 1px 2px rgba(13,27,41,.06), 0 10px 30px rgba(13,27,41,.07);
+        --surface-2: #e0edef;
+        --ink: #15252d;
+        --ink-soft: #3e5a66;
+        --line: #c6dde0;
+        --deep: #15252d;
+        --deep-2: #285d76;
+        --tiffany: #4abcc8;
+        --tiffany-bright: #79cdd6;
+        --brand-ink: #285d76;
+        --on-deep: #eef7f8;
+        --on-deep-soft: #a9c9d1;
+        --accent-soft: #d7edef;
+        --shadow: 0 1px 2px rgba(21,37,45,.06), 0 10px 30px rgba(40,93,118,.10);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0a141f;
-          --surface: #101e2c;
-          --surface-2: #16283a;
-          --ink: #e9ede8;
-          --ink-soft: #a7b4ba;
-          --line: #26394c;
-          --navy: #08111b;
-          --navy-2: #0e1e2e;
-          --brass: #c49a3f;
-          --brass-bright: #d9b45c;
-          --accent-soft: #22303c;
+          --bg: #0c1a21;
+          --surface: #15252d;
+          --surface-2: #1e3644;
+          --ink: #e9f2f3;
+          --ink-soft: #a3bcc4;
+          --line: #285d76;
+          --deep: #081318;
+          --deep-2: #285d76;
+          --brand-ink: #4abcc8;
+          --accent-soft: #1d3a47;
           --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.35);
         }
       }
@@ -65,11 +67,11 @@
         position: sticky; top: 0; z-index: 20;
         background: color-mix(in srgb, var(--bg) 88%, transparent);
         backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
+        border-bottom: 2px solid var(--tiffany);
       }
       .topbar-in { display: flex; align-items: center; gap: 20px; min-height: 60px; }
       .brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-      .brand .tax { color: var(--brass); font-family: "Spectral", Georgia, serif; font-style: italic; font-weight: 600; }
+      .brand .tax { color: var(--brand-ink); font-family: "Spectral", Georgia, serif; font-style: italic; font-weight: 600; }
       .brand small { font-weight: 500; color: var(--ink-soft); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
       nav.main { margin-left: auto; display: flex; gap: 4px; }
       nav.main a {
@@ -81,34 +83,36 @@
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         text-decoration: none; font-weight: 600; font-size: .95rem;
         padding: 10px 18px; border-radius: 10px; border: 1px solid transparent;
-        cursor: pointer; transition: transform .12s ease, background .12s ease;
+        cursor: pointer; transition: transform .12s ease, background .12s ease, color .12s ease;
       }
       .btn:active { transform: translateY(1px); }
-      .btn-brass { background: var(--brass); color: #fff; }
-      .btn-brass:hover { background: var(--brass-bright); }
+      .btn-brand { background: var(--tiffany); color: #15252d; }
+      .btn-brand:hover { background: var(--deep-2); color: #fff; }
       .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
       .btn-ghost:hover { background: var(--surface-2); }
-      .btn-light { background: var(--on-navy); color: var(--navy); }
+      .btn-light { background: var(--on-deep); color: var(--deep); }
+      .btn-light:hover { background: var(--tiffany); color: #15252d; }
       .topbar .btn { padding: 8px 14px; font-size: .88rem; }
-      @media (max-width: 720px) { nav.main { display: none; } .topbar .btn { margin-left: auto; } }
+      @media (max-width: 860px) { nav.main { display: none; } .topbar .btn { margin-left: auto; } }
 
       /* ---------- Hero ---------- */
-      .hero { background: var(--navy); color: var(--on-navy); }
+      .hero { background: var(--deep); color: var(--on-deep); border-bottom: 4px solid var(--tiffany); }
       .hero-in { padding: 64px 0 56px; display: grid; grid-template-columns: 1.35fr .85fr; gap: 48px; align-items: end; }
       @media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; gap: 32px; padding: 44px 0 40px; } }
       .hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.12; font-weight: 600; margin: 0 0 18px; }
-      .hero h1 em { color: var(--brass-bright); font-style: italic; }
-      .hero p.lede { font-size: 1.08rem; color: var(--on-navy-soft); margin: 0 0 28px; max-width: 34rem; }
+      .hero h1 em { color: var(--tiffany); font-style: italic; }
+      .hero p.lede { font-size: 1.08rem; color: var(--on-deep-soft); margin: 0 0 28px; max-width: 34rem; }
       .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-      .hero-side { border-top: 2px solid var(--brass); padding-top: 18px; }
+      .hero-side { border-top: 2px solid var(--tiffany); padding-top: 18px; }
       .hero-side dl { margin: 0; display: grid; gap: 16px; }
-      .hero-side dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--on-navy-soft); margin-bottom: 2px; }
+      .hero-side dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--on-deep-soft); margin-bottom: 2px; }
       .hero-side dd { margin: 0; font-family: "Spectral", Georgia, serif; font-size: 1.25rem; font-weight: 600; }
 
       /* ---------- Sections ---------- */
       section { padding: 56px 0 8px; }
       .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 8px; flex-wrap: wrap; }
       .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin: 0; }
+      .sec-head h2::after { content: ""; display: block; width: 44px; height: 3px; background: var(--tiffany); margin-top: 8px; border-radius: 2px; }
       .sec-sub { color: var(--ink-soft); max-width: 44rem; margin: 6px 0 22px; }
 
       .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
@@ -117,8 +121,8 @@
         padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
         background: var(--surface); color: var(--ink-soft);
       }
-      .chip[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
-      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #10151a; } }
+      .chip[aria-pressed="true"] { background: var(--deep); color: var(--on-deep); border-color: var(--deep); }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { background: var(--tiffany); border-color: var(--tiffany); color: #15252d; } }
 
       .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
       @media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
@@ -126,26 +130,45 @@
         background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
         padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
       }
-      .tool .num { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brass); font-size: .95rem; }
+      .tool .num { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brand-ink); font-size: .95rem; }
       .tool h3 { margin: 0; font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
       .tool p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
       .tool ul { margin: 4px 0 6px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .92rem; }
       .tool ul li { padding-left: 20px; position: relative; }
-      .tool ul li::before { content: ""; position: absolute; left: 2px; top: .52em; width: 7px; height: 7px; border-radius: 2px; background: var(--brass); }
+      .tool ul li::before { content: ""; position: absolute; left: 2px; top: .52em; width: 7px; height: 7px; border-radius: 2px; background: var(--tiffany); }
       .tool .foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
       .tool .tag { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 
       /* ---------- Steps ---------- */
       .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
       @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
-      .step { border-top: 2px solid var(--brass); padding-top: 14px; }
-      .step .n { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brass); }
+      .step { border-top: 2px solid var(--tiffany); padding-top: 14px; }
+      .step .n { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brand-ink); }
       .step h3 { margin: 4px 0 6px; font-size: 1.12rem; }
       .step p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
 
-      /* ---------- Trilhas e biblioteca ---------- */
-      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-      @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+      /* ---------- Trilhas de estudo ---------- */
+      .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .tracks { grid-template-columns: 1fr; } }
+      .track {
+        background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--tiffany);
+        border-radius: 16px; padding: 26px; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .track .num { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brand-ink); font-size: .95rem; }
+      .track h3 { margin: 0; font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+      .track p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
+      .track ul { margin: 4px 0 6px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .92rem; }
+      .track ul li { padding-left: 20px; position: relative; }
+      .track ul li::before { content: ""; position: absolute; left: 2px; top: .52em; width: 7px; height: 7px; border-radius: 2px; background: var(--tiffany); }
+      .track .foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+      .badge {
+        flex: none; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        background: var(--accent-soft); color: var(--brand-ink); border-radius: 999px; padding: 4px 10px;
+      }
+      @media (prefers-color-scheme: dark) { .badge { color: var(--tiffany); } }
+
+      /* ---------- Biblioteca ---------- */
       .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; box-shadow: var(--shadow); }
       .panel h3 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 600; }
       .panel > p { margin: 0 0 16px; color: var(--ink-soft); font-size: .95rem; }
@@ -153,21 +176,41 @@
       .row-item:first-of-type { border-top: 0; }
       .row-item .t { font-weight: 600; }
       .row-item .d { color: var(--ink-soft); font-size: .9rem; }
-      .badge {
-        margin-left: auto; flex: none; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-        background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 4px 10px;
+      .row-item .badge { margin-left: auto; }
+
+      /* ---------- Parceiros e fornecedores ---------- */
+      .partners { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+      .partner {
+        grid-column: span 2; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
       }
+      .partner:nth-child(4) { grid-column: 2 / span 2; }
+      @media (max-width: 900px) { .partner, .partner:nth-child(4) { grid-column: span 3; } .partner:last-child { grid-column: 2 / span 4; } }
+      @media (max-width: 620px) { .partner, .partner:nth-child(4), .partner:last-child { grid-column: 1 / -1; } }
+      .partner .num { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brand-ink); font-size: .92rem; }
+      .partner h3 { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+      .partner p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+      .partner-band {
+        margin-top: 18px; background: var(--deep-2); color: var(--on-deep); border-radius: 20px;
+        padding: 32px 40px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+      }
+      @media (max-width: 640px) { .partner-band { padding: 26px 22px; } }
+      .partner-band .txt { flex: 1 1 320px; }
+      .partner-band h3 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 600; }
+      .partner-band p { margin: 0; color: var(--on-deep-soft); max-width: 38rem; }
 
       /* ---------- CTA band ---------- */
-      .band { margin: 56px 0 0; background: var(--navy); color: var(--on-navy); border-radius: 20px; padding: 40px; }
+      .band { margin: 56px 0 0; background: var(--deep); color: var(--on-deep); border-top: 4px solid var(--tiffany); border-radius: 20px; padding: 40px; }
       @media (max-width: 640px) { .band { padding: 28px 22px; } }
       .band h2 { margin: 0 0 10px; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; }
-      .band p { margin: 0 0 22px; color: var(--on-navy-soft); max-width: 40rem; }
+      .band p { margin: 0 0 22px; color: var(--on-deep-soft); max-width: 40rem; }
 
-      footer { padding: 40px 0 48px; color: var(--ink-soft); font-size: .88rem; }
+      footer { margin-top: 56px; padding: 36px 0 48px; color: var(--ink-soft); font-size: .88rem; border-top: 2px solid var(--tiffany); }
       footer .cols-f { display: flex; flex-wrap: wrap; gap: 24px 48px; }
-      footer strong { color: var(--ink); }
+      footer strong { color: var(--brand-ink); }
+      @media (prefers-color-scheme: dark) { footer strong { color: var(--tiffany); } }
       footer p { margin: 4px 0; }
+      footer a:hover { color: var(--brand-ink); }
       .fineprint { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .8rem; }
     </style>
   </head>
@@ -178,9 +221,11 @@
         <nav class="main" aria-label="Seções do portal">
           <a href="#ferramentas">Calculadoras</a>
           <a href="#como-funciona">Como funciona</a>
-          <a href="#conteudo">Trilhas e e-books</a>
+          <a href="#trilhas">Trilhas</a>
+          <a href="#parceiros">Parceiros</a>
+          <a href="#biblioteca">Biblioteca</a>
         </nav>
-        <a class="btn btn-brass" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW</a>
+        <a class="btn btn-brand" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW</a>
       </div>
     </header>
 
@@ -190,7 +235,7 @@
           <h1>Planejar o patrimônio com números na mesa, <em>antes</em> de assinar qualquer papel.</h1>
           <p class="lede">O ABLAW Tax reúne as calculadoras de planejamento patrimonial e tributário da ABLAW Advocacia. Você roda o cenário, enxerga o custo de cada caminho e chega à conversa com a estratégia desenhada.</p>
           <div class="hero-cta">
-            <a class="btn btn-brass" href="#ferramentas">Abrir as calculadoras</a>
+            <a class="btn btn-brand" href="#ferramentas">Abrir as calculadoras</a>
             <a class="btn btn-light" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Pedir um diagnóstico</a>
           </div>
         </div>
@@ -238,7 +283,7 @@
               <li>Modo de apresentação executiva para decidir em reunião</li>
             </ul>
             <div class="foot">
-              <a class="btn btn-brass" href="https://dranthonioaraujo.github.io/ablaw-tax/itbi/" target="_blank" rel="noopener">Abrir calculadora</a>
+              <a class="btn btn-brand" href="https://dranthonioaraujo.github.io/ablaw-tax/itbi/" target="_blank" rel="noopener">Abrir calculadora</a>
               <span class="tag">Imóveis e holding</span>
             </div>
           </article>
@@ -253,7 +298,7 @@
               <li>Diagnóstico com o ponto de virada entre PF e holding</li>
             </ul>
             <div class="foot">
-              <a class="btn btn-brass" href="https://dranthonioaraujo.github.io/ablaw-tax/locacao/" target="_blank" rel="noopener">Abrir calculadora</a>
+              <a class="btn btn-brand" href="https://dranthonioaraujo.github.io/ablaw-tax/locacao/" target="_blank" rel="noopener">Abrir calculadora</a>
               <span class="tag">Imóveis e holding</span>
             </div>
           </article>
@@ -268,7 +313,7 @@
               <li>Comparativo entre inventário, doação e estrutura em holding</li>
             </ul>
             <div class="foot">
-              <a class="btn btn-brass" href="https://dranthonioaraujo.github.io/ablaw-tax/sucessao/" target="_blank" rel="noopener">Abrir calculadora</a>
+              <a class="btn btn-brand" href="https://dranthonioaraujo.github.io/ablaw-tax/sucessao/" target="_blank" rel="noopener">Abrir calculadora</a>
               <span class="tag">Sucessão</span>
             </div>
           </article>
@@ -283,7 +328,7 @@
               <li>Impacto sobre retiradas, dividendos e pró-labore</li>
             </ul>
             <div class="foot">
-              <a class="btn btn-brass" href="https://dranthonioaraujo.github.io/ablaw-tax/irpfm/" target="_blank" rel="noopener">Abrir calculadora</a>
+              <a class="btn btn-brand" href="https://dranthonioaraujo.github.io/ablaw-tax/irpfm/" target="_blank" rel="noopener">Abrir calculadora</a>
               <span class="tag">Renda e dividendos</span>
             </div>
           </article>
@@ -314,69 +359,142 @@
         </div>
       </section>
 
-      <section id="conteudo">
+      <section id="trilhas">
         <div class="sec-head">
-          <h2>Trilhas e biblioteca ABLAW</h2>
+          <h2>Trilhas de estudo</h2>
         </div>
-        <p class="sec-sub">Conteúdo original da ABLAW, escrito a partir dos casos e das perguntas que chegam ao escritório. As trilhas estão em produção e os e-books do funil PROTEÇÃO já circulam com os clientes.</p>
-        <div class="cols">
-          <div class="panel">
-            <h3>Trilhas de estudo</h3>
-            <p>Sequências de aulas curtas para quem tem empresa, filhos e patrimônio para proteger.</p>
-            <div class="row-item">
-              <div>
-                <div class="t">Holding e planejamento sucessório</div>
-                <div class="d">Da integralização dos bens ao acordo de sócios, sem juridiquês.</div>
-              </div>
+        <p class="sec-sub">Conteúdo original da ABLAW, escrito a partir dos casos e das perguntas que chegam ao escritório. Sequências de aulas curtas para quem tem empresa, filhos e patrimônio para proteger.</p>
+        <div class="tracks">
+          <article class="track">
+            <span class="num">Trilha 01</span>
+            <h3>Holding e Planejamento Sucessório</h3>
+            <p>Da integralização dos bens ao acordo de sócios, sem juridiquês: a estrutura que organiza o patrimônio em vida e evita o inventário disputado.</p>
+            <ul>
+              <li>Integralização de imóveis e participações na holding</li>
+              <li>Contrato social, acordo de sócios e cláusulas de proteção</li>
+              <li>Doação de quotas, usufruto e o custo de ITCMD em cada desenho</li>
+            </ul>
+            <div class="foot">
               <span class="badge">Em produção</span>
             </div>
-            <div class="row-item">
-              <div>
-                <div class="t">Reforma tributária na prática</div>
-                <div class="d">O que muda entre 2025 e 2035 para quem compra, vende e aluga imóveis.</div>
-              </div>
-              <span class="badge">Em produção</span>
-            </div>
-            <div class="row-item">
-              <div>
-                <div class="t">Offshore e tributação internacional</div>
-                <div class="d">Estrutura no exterior com regra, custo e obrigação declaratória claros.</div>
-              </div>
-              <span class="badge">Em produção</span>
-            </div>
-            <div class="row-item">
-              <div>
-                <div class="t">Investimentos dentro da holding</div>
-                <div class="d">Dividendos, IRPFm e o limite de 34 por cento, com conta feita.</div>
-              </div>
-              <span class="badge">Em produção</span>
-            </div>
-          </div>
+          </article>
 
-          <div class="panel">
-            <h3>Biblioteca</h3>
-            <p>E-books da ABLAW para ler antes da primeira reunião e chegar com as perguntas certas.</p>
-            <div class="row-item">
-              <div>
-                <div class="t">Doe o imóvel. Não doe a proteção.</div>
-                <div class="d">Por que doar o bem sem a estrutura certa entrega o patrimônio e mantém o risco.</div>
-              </div>
-              <span class="badge">ABLAW</span>
+          <article class="track">
+            <span class="num">Trilha 02</span>
+            <h3>Reforma Tributária na Prática</h3>
+            <p>O que muda entre 2025 e 2035 para quem compra, vende e aluga imóveis, e o que precisa ser decidido antes de cada virada de regra.</p>
+            <ul>
+              <li>Transição do consumo: IBS, CBS e o cronograma ano a ano</li>
+              <li>Impacto em locações, incorporações e vendas de imóveis</li>
+              <li>Lei 15.270/2025 e a nova tributação de dividendos</li>
+            </ul>
+            <div class="foot">
+              <span class="badge">Em produção</span>
             </div>
-            <div class="row-item">
-              <div>
-                <div class="t">Descomplicando a reforma tributária</div>
-                <div class="d">O essencial da transição para quem tem empresa e imóvel no nome.</div>
-              </div>
-              <span class="badge">ABLAW</span>
+          </article>
+
+          <article class="track">
+            <span class="num">Trilha 03</span>
+            <h3>Offshore e Tributação</h3>
+            <p>Estrutura no exterior com regra, custo e obrigação declaratória claros, do desenho da empresa à declaração anual no Brasil.</p>
+            <ul>
+              <li>Quando a offshore faz sentido, e quando não faz</li>
+              <li>Tributação dos investimentos no exterior e regras de declaração</li>
+              <li>Governança, sucessão internacional e custos de manutenção</li>
+            </ul>
+            <div class="foot">
+              <span class="badge">Em produção</span>
             </div>
-            <div class="row-item">
-              <div>
-                <div class="t">Diagnóstico PROTEÇÃO</div>
-                <div class="d">O questionário que mede onde a sua empresa e o seu patrimônio estão expostos.</div>
-              </div>
-              <span class="badge">ABLAW</span>
+          </article>
+
+          <article class="track">
+            <span class="num">Trilha 04</span>
+            <h3>Investimentos dentro da Holding</h3>
+            <p>Dividendos, IRPFm e o limite de 34 por cento, com conta feita: como investir pela holding sem transformar economia em autuação.</p>
+            <ul>
+              <li>Aplicações financeiras na pessoa jurídica e seus custos</li>
+              <li>Retiradas, dividendos e pró-labore depois da Lei 15.270/2025</li>
+              <li>Comparativo real entre investir na PF e na holding</li>
+            </ul>
+            <div class="foot">
+              <span class="badge">Em produção</span>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="parceiros">
+        <div class="sec-head">
+          <h2>Parceiros e fornecedores</h2>
+        </div>
+        <p class="sec-sub">Abertura internacional não é um formulário, é uma cadeia de etapas em países diferentes. A ABLAW desenha a estrutura e coordena cada etapa com fornecedores especializados, indicados conforme o seu caso e a jurisdição escolhida.</p>
+        <div class="partners">
+          <article class="partner">
+            <span class="num">Etapa 01</span>
+            <h3>Constituição de offshore</h3>
+            <p>Abertura e manutenção da empresa no exterior, com a governança e os documentos desenhados pela ABLAW desde o primeiro dia.</p>
+          </article>
+
+          <article class="partner">
+            <span class="num">Etapa 02</span>
+            <h3>Câmbio</h3>
+            <p>Remessas e recebimentos internacionais ligados à estrutura, com lastro documental e registro corretos em cada operação.</p>
+          </article>
+
+          <article class="partner">
+            <span class="num">Etapa 03</span>
+            <h3>Residência no Uruguai</h3>
+            <p>Processo de residência e organização da vida fiscal para quem decide se estabelecer no Uruguai, com a transição planejada.</p>
+          </article>
+
+          <article class="partner">
+            <span class="num">Etapa 04</span>
+            <h3>Saída fiscal</h3>
+            <p>Comunicação de saída definitiva, declaração de saída e encerramento das obrigações no Brasil sem pendência para trás.</p>
+          </article>
+
+          <article class="partner">
+            <span class="num">Etapa 05</span>
+            <h3>Backoffice contábil internacional</h3>
+            <p>Contabilidade, declarações e a rotina anual da estrutura no exterior, para a offshore continuar regular ano após ano.</p>
+          </article>
+        </div>
+
+        <div class="partner-band">
+          <div class="txt">
+            <h3>Quer abrir a sua estrutura internacional?</h3>
+            <p>Conte o seu momento para a ABLAW. A equipe desenha o caminho, define a jurisdição e apresenta os parceiros de cada etapa antes de qualquer assinatura.</p>
+          </div>
+          <a class="btn btn-light" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW no WhatsApp</a>
+        </div>
+      </section>
+
+      <section id="biblioteca">
+        <div class="sec-head">
+          <h2>Biblioteca ABLAW</h2>
+        </div>
+        <p class="sec-sub">E-books do funil PROTEÇÃO, que já circulam com os clientes, para ler antes da primeira reunião e chegar com as perguntas certas.</p>
+        <div class="panel">
+          <div class="row-item">
+            <div>
+              <div class="t">Doe o imóvel. Não doe a proteção.</div>
+              <div class="d">Por que doar o bem sem a estrutura certa entrega o patrimônio e mantém o risco.</div>
+            </div>
+            <span class="badge">ABLAW</span>
+          </div>
+          <div class="row-item">
+            <div>
+              <div class="t">Descomplicando a reforma tributária</div>
+              <div class="d">O essencial da transição para quem tem empresa e imóvel no nome.</div>
+            </div>
+            <span class="badge">ABLAW</span>
+          </div>
+          <div class="row-item">
+            <div>
+              <div class="t">Diagnóstico PROTEÇÃO</div>
+              <div class="d">O questionário que mede onde a sua empresa e o seu patrimônio estão expostos.</div>
+            </div>
+            <span class="badge">ABLAW</span>
           </div>
         </div>
 
