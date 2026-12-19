@@ -203,6 +203,64 @@
       .partner-band h3 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 600; }
       .partner-band p { margin: 0; color: var(--on-deep-soft); max-width: 38rem; }
 
+      /* ---------- Prateleira Smart (benchmark Tax Group) ---------- */
+      .filter-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink); margin: 0 0 8px; }
+      .filter-block { margin-bottom: 14px; }
+      .filter-block .filters { margin-bottom: 8px; }
+      .pchip {
+        font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+        padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .pchip[aria-pressed="true"] { background: var(--deep); color: var(--on-deep); border-color: var(--deep); }
+      @media (prefers-color-scheme: dark) { .pchip[aria-pressed="true"] { background: var(--tiffany); border-color: var(--tiffany); color: #15252d; } }
+      .fronts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 26px; }
+      @media (max-width: 980px) { .fronts { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .fronts { grid-template-columns: 1fr; } }
+      .front { border-top: 3px solid var(--tiffany); padding-top: 12px; }
+      .front .count { font-family: "Spectral", Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--brand-ink); line-height: 1; }
+      .front .count small { font-size: .85rem; font-weight: 600; }
+      .front h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+      .front p { margin: 0; color: var(--ink-soft); font-size: .88rem; }
+      .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .shelf { grid-template-columns: 1fr; } }
+      .prod {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px;
+      }
+      .prod .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .prod .ref { font-size: .8rem; color: var(--ink-soft); }
+      .prod .ref strong { color: var(--ink); }
+      .prod h3 { margin: 0; font-size: 1.28rem; font-weight: 600; line-height: 1.25; }
+      .prod p { margin: 0; color: var(--ink-soft); font-size: .94rem; }
+      .prod ul { margin: 2px 0 2px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .9rem; }
+      .prod ul li { padding-left: 20px; position: relative; }
+      .prod ul li::before { content: ""; position: absolute; left: 2px; top: .52em; width: 7px; height: 7px; border-radius: 2px; background: var(--tiffany); }
+      .prod ul li strong { font-weight: 600; }
+      .prod .src { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: .78rem; color: var(--ink-soft); }
+      .prod .src a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+      .badge-fit { background: var(--deep); color: var(--on-deep); }
+      @media (prefers-color-scheme: dark) { .badge-fit { background: var(--tiffany); color: #15252d; } }
+      .badge-warn { background: transparent; border: 1px solid var(--brand-ink); color: var(--brand-ink); }
+      .count-line { font-size: .9rem; color: var(--ink-soft); margin: 0 0 16px; }
+      .count-line strong { color: var(--ink); }
+      .stack { display: grid; gap: 18px; }
+      .stack .panel ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: .94rem; color: var(--ink-soft); }
+      .stack .panel ul li strong { color: var(--ink); }
+      .stack .panel .src { margin-top: 14px; font-size: .78rem; color: var(--ink-soft); }
+      .stack .panel .src a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+      .price-row { display: grid; grid-template-columns: 220px 1fr; gap: 6px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+      .price-row:first-of-type { border-top: 0; }
+      @media (max-width: 640px) { .price-row { grid-template-columns: 1fr; } }
+      .price-row .t { font-weight: 700; }
+      .price-row .d { color: var(--ink-soft); font-size: .92rem; }
+      .price-row .d a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+      .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 22px; }
+      @media (max-width: 760px) { .nums { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 480px) { .nums { grid-template-columns: 1fr; } }
+      .nums .nval { font-family: "Spectral", Georgia, serif; font-size: 1.45rem; font-weight: 700; color: var(--brand-ink); line-height: 1.15; }
+      .nums .nlab { font-size: .85rem; color: var(--ink-soft); }
+
       /* ---------- CTA band ---------- */
       .band { margin: 56px 0 0; background: var(--deep); color: var(--on-deep); border-top: 4px solid var(--tiffany); border-radius: 20px; padding: 40px; }
       @media (max-width: 640px) { .band { padding: 28px 22px; } }
@@ -224,6 +282,8 @@
         <a class="brand" href="#topo">SMART <span class="tax">Tax</span> <small>Portal</small></a>
         <nav class="main" aria-label="Seções do portal">
           <a href="#ferramentas">Calculadoras</a>
+          <a href="#prateleira">Prateleira</a>
+          <a href="#benchmark">Benchmark</a>
           <a href="#como-funciona">Como funciona</a>
           <a href="#trilhas">Trilhas</a>
           <a href="#parceiros">Parceiros</a>
@@ -337,6 +397,466 @@
               <span class="tag">Renda e dividendos</span>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section id="prateleira">
+        <div class="sec-head">
+          <h2>Prateleira Smart Business</h2>
+          <span class="badge">Benchmark Tax Group, pesquisa de 19/12/2026</span>
+        </div>
+        <p class="sec-sub">Além das calculadoras Smart Tax, a Smart Business passa a organizar os serviços que o benchmark do Tax Group (ecossistema Tax.Co) ajudou a mapear. São 23 produtos propostos com nomes próprios da Smart, textos originais e a frente de cada um no portal. A frente de Contabilidade do benchmark ficou fora desta prateleira. Cada cartão mostra a referência pesquisada, como o serviço é entregue e a adequação à venda por embaixadores: Entrada vende por indicação ou calculadora, Indicação vende bem pelo embaixador com especialista fechando, e Especialista exige especialista desde o início.</p>
+
+        <div class="fronts" aria-label="Cinco frentes do benchmark">
+          <div class="front">
+            <div class="count">14 <small>soluções anunciadas</small></div>
+            <h3>Tributário</h3>
+            <p>Revisar tributos, créditos e obrigações para devolver ao caixa o que já é da empresa. Na página oficial, imposto pago a mais é caixa parado.</p>
+          </div>
+          <div class="front">
+            <div class="count">22 <small>soluções anunciadas</small></div>
+            <h3>Consultoria</h3>
+            <p>Estratégia tributária, regimes e incentivos desenhados para a transição da Reforma Tributária.</p>
+          </div>
+          <div class="front">
+            <div class="count">14 <small>soluções anunciadas</small></div>
+            <h3>Compliance</h3>
+            <p>Controles, cálculos e tecnologia em apoio a departamentos jurídicos e de compliance, da prevenção de riscos aos casos estratégicos, com natureza técnica, pericial, contábil e tecnológica. A própria página avisa que o Tax Group não é sociedade de advogados e não presta serviços jurídicos.</p>
+          </div>
+          <div class="front">
+            <div class="count">18 <small>soluções anunciadas</small></div>
+            <h3>Societário</h3>
+            <p>Estrutura societária, sucessão e governança para proteger o patrimônio entre sócios e gerações.</p>
+          </div>
+          <div class="front">
+            <div class="count">16 <small>soluções anunciadas</small></div>
+            <h3>Capital</h3>
+            <p>Captação, mercado de capitais e reestruturação de dívidas pelo menor custo real. Na página oficial, dívida cara consome a margem.</p>
+          </div>
+        </div>
+        <p class="count-line">Contagens e posicionamentos da página oficial Big Five, verificada ao vivo na pesquisa. <strong>Limite da fonte:</strong> essa página não publica a lista nomeada das soluções de cada frente. Os nomes abaixo foram reconstruídos de páginas oficiais ainda indexadas, do site taxhub.pro, que reproduz o portfólio antigo, e de sites de sócios, e cada cartão indica o nível da fonte. Fonte: <a href="https://www.taxgroup.com.br/bigfive/" target="_blank" rel="noopener">taxgroup.com.br/bigfive</a></p>
+
+        <div class="panel" style="margin-bottom:26px">
+          <h3>Números públicos anunciados pelo benchmark</h3>
+          <p>Valores que o Tax Group anuncia nas próprias páginas. Oportunidades identificadas não são valores recuperados.</p>
+          <div class="nums">
+            <div><div class="nval">+15 anos</div><div class="nlab">de mercado</div></div>
+            <div><div class="nval">+1.785</div><div class="nlab">profissionais especializados</div></div>
+            <div><div class="nval">+350 escritórios</div><div class="nlab">no Brasil, mais 1 em Nova York, em 75 cidades, 23 estados e DF</div></div>
+            <div><div class="nval">+9 mil</div><div class="nlab">empresas atendidas</div></div>
+            <div><div class="nval">+R$ 16 bilhões</div><div class="nlab">em oportunidades identificadas</div></div>
+            <div><div class="nval">+10.026</div><div class="nlab">projetos entregues, número da página oficial de sócios</div></div>
+          </div>
+          <p class="src" style="margin-top:14px;font-size:.78rem;color:var(--ink-soft)">Fontes: <a href="https://www.taxgroup.com.br/bigfive/" target="_blank" rel="noopener">taxgroup.com.br/bigfive</a> e <a href="https://socio.taxgroup.com.br/" target="_blank" rel="noopener">socio.taxgroup.com.br</a>. Números antigos não foram misturados: em maio de 2025 a página oficial falava em 14 anos, mais de R$ 12 bilhões recuperados, mais de 1.100 profissionais e mais de 240 unidades.</p>
+        </div>
+
+        <div class="filter-block">
+          <p class="filter-label" id="lbl-frente">Filtrar por frente</p>
+          <div class="filters" role="group" aria-labelledby="lbl-frente">
+            <button class="pchip" type="button" data-pfrente="todas" aria-pressed="true">Todas</button>
+            <button class="pchip" type="button" data-pfrente="tributario" aria-pressed="false">Tributário</button>
+            <button class="pchip" type="button" data-pfrente="consultoria" aria-pressed="false">Consultoria</button>
+            <button class="pchip" type="button" data-pfrente="compliance" aria-pressed="false">Compliance</button>
+            <button class="pchip" type="button" data-pfrente="societario" aria-pressed="false">Societário</button>
+            <button class="pchip" type="button" data-pfrente="capital" aria-pressed="false">Capital</button>
+            <button class="pchip" type="button" data-pfrente="transversal" aria-pressed="false">Transversal</button>
+          </div>
+        </div>
+        <div class="filter-block">
+          <p class="filter-label" id="lbl-fit">Filtrar por adequação ao embaixador</p>
+          <div class="filters" role="group" aria-labelledby="lbl-fit">
+            <button class="pchip" type="button" data-pfit="todas" aria-pressed="true">Todas</button>
+            <button class="pchip" type="button" data-pfit="entrada" aria-pressed="false">Entrada</button>
+            <button class="pchip" type="button" data-pfit="indicacao" aria-pressed="false">Indicação</button>
+            <button class="pchip" type="button" data-pfit="especialista" aria-pressed="false">Especialista</button>
+          </div>
+        </div>
+        <p class="count-line" id="shelf-count" aria-live="polite"><strong>23 produtos</strong> na prateleira proposta.</p>
+
+        <div class="shelf" id="shelf">
+          <article class="prod" data-frentes="tributario" data-fit="entrada">
+            <div class="meta"><span class="badge">Tributário</span><span class="badge badge-fit">Entrada</span></div>
+            <h3>Smart Raio-X Fiscal 5 Anos</h3>
+            <p>Auditoria digital dos últimos 5 anos, linha a linha e sem amostragem, cruzando a escrituração para encontrar créditos a recuperar e passivos escondidos na esfera administrativa. É a porta da prateleira: o diagnóstico que gera os demais produtos.</p>
+            <ul>
+              <li><strong>Referência:</strong> AFD, Análise Fiscal Digital, para Lucro Real e Presumido na tabela reproduzida por sócio</li>
+              <li><strong>Entrega:</strong> híbrida, algoritmo e Big Data cruzam os dados e especialistas validam o relatório de ativos e passivos</li>
+              <li><strong>Prazo público:</strong> média de até 60 dias corridos segundo sócio, prazo não confirmado no site oficial atual</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://taxhub.pro/" target="_blank" rel="noopener">taxhub.pro</a> e <a href="https://crcompliance.com.br/taxgroup/" target="_blank" rel="noopener">crcompliance.com.br/taxgroup</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario consultoria" data-fit="indicacao">
+            <div class="meta"><span class="badge">Tributário · Consultoria</span><span class="badge badge-fit">Indicação</span></div>
+            <h3>Smart Transição Reforma</h3>
+            <p>Preparação completa para a Reforma Tributária: análise das operações, Mapa de Entradas e Saídas, recuperação de créditos e projeção de cenários nas três fases, antes da Reforma, no sistema misto de 2026 a 2032 e no novo sistema a partir de 2033.</p>
+            <ul>
+              <li><strong>Referência:</strong> RTI, Reforma Tributária Inteligente, com página oficial própria detalhada</li>
+              <li><strong>Entrega:</strong> híbrida, sistema analisa SPEDs e balancetes e consultores projetam e apresentam os cenários</li>
+              <li><strong>Entregável e prazo:</strong> relatório de análise das bases, relatório de oportunidades de créditos e projeção de cenários, em até 90 dias úteis, para Lucro Real</li>
+            </ul>
+            <p class="src">Fonte oficial: <a href="https://www.taxgroup.com.br/servicos-tax/reforma-tributaria-inteligente/" target="_blank" rel="noopener">taxgroup.com.br/servicos-tax/reforma-tributaria-inteligente</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario" data-fit="entrada indicacao">
+            <div class="meta"><span class="badge">Tributário</span><span class="badge badge-fit">Entrada · Indicação</span></div>
+            <h3>Smart Folha Limpa</h3>
+            <p>Revisão da folha de pagamento para recuperar contribuições pagas a maior nos últimos 5 anos: verbas indenizatórias, RAT e SAT, FAP e CPRB na desoneração. Dor universal de quem tem folha relevante.</p>
+            <ul>
+              <li><strong>Referência:</strong> REP, Revisão de Encargos Previdenciários</li>
+              <li><strong>Entrega:</strong> híbrida, reprocessamento por sistema com revisão técnica humana</li>
+              <li><strong>Entregável:</strong> relatório de ativos e de passivos, segundo página de sócio</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://taxhub.pro/" target="_blank" rel="noopener">taxhub.pro</a> e <a href="https://www.solucoesr2.com.br/tax/rep/" target="_blank" rel="noopener">solucoesr2.com.br/tax/rep</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario consultoria" data-fit="indicacao">
+            <div class="meta"><span class="badge">Tributário · Consultoria</span><span class="badge badge-fit">Indicação</span></div>
+            <h3>Smart Mapa de Economia Fiscal</h3>
+            <p>Mapeamento das alternativas de redução de carga nas esferas estadual, federal e previdenciária, ordenadas por probabilidade de sucesso para priorizar a conversa de venda e de estratégia.</p>
+            <ul>
+              <li><strong>Referência:</strong> ROT, Ranking de Oportunidades Tributárias, sobre rubricas dos últimos 5 anos, para Lucro Real e Presumido</li>
+              <li><strong>Entrega:</strong> híbrida, sistema compara rubricas a repositório de decisões e julgados e especialistas fundamentam o ranking</li>
+              <li><strong>Classificação reproduzida por sócio:</strong> Provável acima de 71%, Possível de 41% a 70%, Remota de 21% a 40% e Remotíssima abaixo de 20%</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://www.siriusempresarial.com.br/solucoes" target="_blank" rel="noopener">siriusempresarial.com.br/solucoes</a> e blog oficial em <a href="https://www.taxgroup.com.br/solutions/incentivos-fiscais-o-que-sao-quais-os-beneficios-e-como-aproveita-los/" target="_blank" rel="noopener">taxgroup.com.br/solutions/incentivos-fiscais</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario" data-fit="indicacao">
+            <div class="meta"><span class="badge">Tributário</span><span class="badge badge-fit">Indicação</span></div>
+            <h3>Smart Cadastro Certo (NCM)</h3>
+            <p>Saneamento do cadastro de produtos com NCM e regra tributária correta por item, a partir da TIPI, de pareceres e de soluções de consulta da Receita, trabalhando nos layouts do SPED. Indicado para varejo, atacado, indústria e distribuidoras com muitos itens.</p>
+            <ul>
+              <li><strong>Referência:</strong> TCF, Tratamento de Cadastro Fiscal</li>
+              <li><strong>Entrega:</strong> híbrida, especialistas de classificação fiscal com base de regras e produtos</li>
+              <li><strong>Cases públicos citados:</strong> cadastros de 1,5 milhão, 100 mil e 40 mil itens corrigidos, devolvidos reparametrizados</li>
+            </ul>
+            <p class="src">Fonte: <a href="https://www.taxgroup.com.br/intelligence/ncm-irregularidades-na-hora-de-classificar-produtos/" target="_blank" rel="noopener">taxgroup.com.br/intelligence/ncm-irregularidades</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario" data-fit="especialista">
+            <div class="meta"><span class="badge">Tributário</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Compensa Já</h3>
+            <p>A etapa de execução depois do diagnóstico: retificar obrigações acessórias, SPEDs e declarações, para habilitar os créditos encontrados e fazer a compensação ou a restituição andar.</p>
+            <ul>
+              <li><strong>Referência:</strong> RPC, Retificações e Procedimentos de Compensação, para Lucro Real e Presumido</li>
+              <li><strong>Entrega:</strong> manual e consultiva, trabalho técnico humano sobre os arquivos, sem software de cliente anunciado para este produto</li>
+              <li><strong>Ressalva:</strong> o detalhamento público deste produto está só em fontes de terceiros</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://taxhub.pro/" target="_blank" rel="noopener">taxhub.pro</a> e <a href="https://www.siriusempresarial.com.br/solucoes" target="_blank" rel="noopener">siriusempresarial.com.br/solucoes</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario consultoria" data-fit="especialista">
+            <div class="meta"><span class="badge">Tributário · Consultoria</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Preço com Margem</h3>
+            <p>Recálculo do gross-up de ICMS, PIS e Cofins na formação de preços para preservar a margem e a receita líquida. Precificação é conversa de dono e de CFO, por isso o especialista conduz desde o início.</p>
+            <ul>
+              <li><strong>Referência:</strong> EGT, Estratégia de Gross-up Tributário, com página oficial própria, para Lucro Real e Presumido</li>
+              <li><strong>Entrega:</strong> consultiva com apoio de sistema. O cliente recebe o recálculo e ajusta o ERP, não opera uma ferramenta</li>
+              <li><strong>Entregável e prazo:</strong> memorando técnico, laudo do recálculo e pacote de revisão do ERP, em até 60 dias úteis</li>
+            </ul>
+            <p class="src">Fonte oficial: <a href="https://www.taxgroup.com.br/servicos-tax/estrategia-de-gross-up-triburario/" target="_blank" rel="noopener">taxgroup.com.br/servicos-tax/estrategia-de-gross-up-triburario</a></p>
+          </article>
+
+          <article class="prod" data-frentes="compliance" data-fit="especialista">
+            <div class="meta"><span class="badge">Compliance</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Raio-X do Passivo</h3>
+            <p>Perícia sobre o passivo que o Fisco constituiu: verificar erros materiais e formais em autos de infração, NFLD, LDC, dívida ativa e parcelamentos para reduzir o débito de quem já foi autuado ou está endividado.</p>
+            <ul>
+              <li><strong>Referência:</strong> PPT, Perícia do Passivo Tributário, nas esferas federal, estadual e previdenciária</li>
+              <li><strong>Entrega:</strong> manual e pericial, feita por especialistas sobre o lançamento do Fisco</li>
+              <li><strong>Entregável e prazo:</strong> laudo pericial da dívida tributária, em até 60 dias úteis segundo sócio, que indica o serviço para Lucro Real, Presumido e Simples</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://taxhub.pro/" target="_blank" rel="noopener">taxhub.pro</a> e <a href="https://alievi.adv.br/servicos/ppt-pericia-do-passivo-tributario/" target="_blank" rel="noopener">alievi.adv.br/servicos/ppt-pericia-do-passivo-tributario</a></p>
+          </article>
+          <article class="prod" data-frentes="compliance" data-fit="indicacao">
+            <div class="meta"><span class="badge">Compliance</span><span class="badge badge-fit">Indicação</span><span class="badge badge-warn">Criação própria</span></div>
+            <h3>Smart Escudo Fiscal Digital</h3>
+            <p>Compliance fiscal digital como produto próprio da Smart Business: controles e monitoramento contínuo para prevenir risco antes que ele vire autuação.</p>
+            <ul>
+              <li><strong>Referência:</strong> CFD, Compliance Fiscal Digital</li>
+              <li><strong>Entrega:</strong> híbrida presumida, sem descrição oficial pública que permita classificar além disso</li>
+              <li><strong>Ressalva aberta:</strong> o nome CFD aparece só em lista de representante, sem página oficial e sem escopo público detalhado do Tax Group. As descrições detalhadas de CFD encontradas na web são de outra empresa, a QS Consultoria, e não foram atribuídas ao benchmark. Este produto entra como criação própria, não como cópia</li>
+            </ul>
+            <p class="src">Fonte da lista de representante: <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="compliance" data-fit="entrada">
+            <div class="meta"><span class="badge">Compliance</span><span class="badge badge-fit">Entrada</span><span class="badge badge-warn">Sem correspondente confirmado</span></div>
+            <h3>Smart Dados Protegidos (LGPD)</h3>
+            <p>Adequação à LGPD e proteção de dados como produto próprio da Smart Business, para empresas que tratam dados de clientes, funcionários e parceiros.</p>
+            <ul>
+              <li><strong>Referência:</strong> nenhuma. A pesquisa não encontrou produto de LGPD à venda no benchmark</li>
+              <li><strong>Entrega:</strong> consultiva</li>
+              <li><strong>O que existe no benchmark:</strong> certificação ISO/IEC 27001 anunciada na página Big Five e a Política de Privacidade do próprio site, nenhum dos dois é um produto de LGPD. Na Dr. Fiscal, a menção à LGPD trata de sigilo de cases, não de produto</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://www.taxgroup.com.br/bigfive/" target="_blank" rel="noopener">taxgroup.com.br/bigfive</a> e <a href="https://connect.drfiscal.com.br/lp/dr309" target="_blank" rel="noopener">connect.drfiscal.com.br/lp/dr309</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario compliance" data-fit="indicacao">
+            <div class="meta"><span class="badge">Tributário · Compliance</span><span class="badge badge-fit">Indicação</span></div>
+            <h3>Smart Painel Fiscal (plataforma)</h3>
+            <p>Plataforma de dados fiscais em tempo real para gestão de documentos e SPEDs, gestão de produtos e relatórios de decisão, com recorrência. O embaixador abre a conta e o especialista implanta.</p>
+            <ul>
+              <li><strong>Referência:</strong> TAXFY, plataforma e Big Data fiscal criada pelo Tax Group com a KeepTrue, hub de IA e automação, lançada em 2020</li>
+              <li><strong>Entrega:</strong> software e plataforma com camada de serviço. Não há cadastro self-service, trial, login aberto, manual ou central de ajuda públicos localizados: o acesso é mediado pela contratação via especialista ou sócio, e a implantação pública não é descrita</li>
+              <li><strong>Base anunciada:</strong> no lançamento, 5,5 milhões de regras fiscais e 32 milhões de produtos. Falas recentes de sócios citam 37 milhões de produtos e 6 milhões de regras. Há variação entre as fontes, então os números valem como ordem de grandeza</li>
+              <li><strong>Preço:</strong> só o plano mínimo de R$ 700 do lançamento em 2020. Não é preço atual confirmado, ver a seção de preços</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://www.siriusempresarial.com.br/taxfy" target="_blank" rel="noopener">siriusempresarial.com.br/taxfy</a>, <a href="https://taxhub.pro/" target="_blank" rel="noopener">taxhub.pro</a> e <a href="https://itforum.com.br/tax-group-e-keeptrue-lancam-no-brasil-primeiro-big-data-focado-em-solucoes-fiscais/" target="_blank" rel="noopener">itforum.com.br</a></p>
+          </article>
+
+          <article class="prod" data-frentes="consultoria" data-fit="especialista">
+            <div class="meta"><span class="badge">Consultoria</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Plano Fiscal Anual</h3>
+            <p>Planejamento tributário estruturado com diagnóstico inicial que ordena as prioridades do ano, em vez de projetos soltos sem sequência.</p>
+            <ul>
+              <li><strong>Referências:</strong> STP, Smart Tax Planning, e DIT, Diagnóstico de Inteligência Tributária</li>
+              <li><strong>Entrega:</strong> consultiva, serviço de especialista</li>
+              <li><strong>Ressalva:</strong> os dois nomes constam de lista de representante, fonte de terceiro, sem página oficial atual localizada</li>
+            </ul>
+            <p class="src">Fonte de terceiro: <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="consultoria" data-fit="especialista">
+            <div class="meta"><span class="badge">Consultoria</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Incentivos &amp; Regimes</h3>
+            <p>Obtenção e uso de regimes especiais e incentivos fiscais estaduais e federais, incluindo incentivos à inovação da Lei do Bem ligados a pesquisa e desenvolvimento. Produto setorial, forte em indústria, agro e importação.</p>
+            <ul>
+              <li><strong>Referências:</strong> RET, Regimes Especiais Tributários, e os incentivos à inovação citados como FIN em matéria oficial</li>
+              <li><strong>Entrega:</strong> consultiva</li>
+              <li><strong>Ressalva:</strong> RET consta de lista de representante. A matéria oficial de Nova York cita o apoio a incentivos fiscais à inovação e à captação ligada a P e D</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://www.taxgroup.com.br/institutional/tax-group-faz-lancamento-internacional-com-inauguracao-de-unidade-em-nova-york-e-consolida-presenca-global/" target="_blank" rel="noopener">taxgroup.com.br, matéria oficial de Nova York</a> e <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="consultoria compliance" data-fit="especialista">
+            <div class="meta"><span class="badge">Consultoria · Compliance</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Governança Fiscal</h3>
+            <p>Governança corporativa tributária para grandes contas: compliance e melhoria das práticas fiscais, aderência nacional e internacional e mitigação de riscos.</p>
+            <ul>
+              <li><strong>Referência:</strong> GCT, Governança Corporativa Tributária, citada em matéria oficial</li>
+              <li><strong>Entrega:</strong> consultiva</li>
+            </ul>
+            <p class="src">Fonte oficial: <a href="https://www.taxgroup.com.br/institutional/tax-group-faz-lancamento-internacional-com-inauguracao-de-unidade-em-nova-york-e-consolida-presenca-global/" target="_blank" rel="noopener">taxgroup.com.br, matéria oficial de Nova York</a></p>
+          </article>
+
+          <article class="prod" data-frentes="consultoria" data-fit="indicacao">
+            <div class="meta"><span class="badge">Consultoria</span><span class="badge badge-fit">Indicação</span></div>
+            <h3>Smart Mesa Fiscal (suporte contínuo)</h3>
+            <p>Mesa de suporte tributário contínuo para consultas recorrentes, o produto de recorrência que mantém a relação depois do projeto inicial.</p>
+            <ul>
+              <li><strong>Referência:</strong> SDT, Service Desk Tributário</li>
+              <li><strong>Entrega:</strong> consultiva recorrente</li>
+              <li><strong>Ressalva:</strong> nome localizado só em lista de representante, fonte de terceiro</li>
+            </ul>
+            <p class="src">Fonte de terceiro: <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="societario" data-fit="indicacao">
+            <div class="meta"><span class="badge">Societário</span><span class="badge badge-fit">Indicação</span></div>
+            <h3>Smart Patrimônio Protegido</h3>
+            <p>Estruturação patrimonial, sucessória e societária para proteger ativos e organizar a passagem entre gerações. Aqui o ativo de venda é a relação de confiança do embaixador.</p>
+            <ul>
+              <li><strong>Referências:</strong> PPS, Proteção e Planejamento Patrimonial, Sucessório e Societário, oficial, e PSF, Planejamento Sucessório e Familiar, de terceiro</li>
+              <li><strong>Entrega:</strong> consultiva. O desenho e os instrumentos societários passam pelo advogado do cliente, pois o benchmark declara não prestar serviços jurídicos</li>
+            </ul>
+            <p class="src">Fonte oficial: <a href="https://www.taxgroup.com.br/institutional/tax-group-faz-lancamento-internacional-com-inauguracao-de-unidade-em-nova-york-e-consolida-presenca-global/" target="_blank" rel="noopener">taxgroup.com.br, matéria oficial de Nova York</a></p>
+          </article>
+          <article class="prod" data-frentes="societario" data-fit="especialista">
+            <div class="meta"><span class="badge">Societário</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Holding &amp; Exterior</h3>
+            <p>Holdings e planejamento de patrimônio no exterior, com internacionalização de negócios e empresas e planejamento societário e tributário internacional.</p>
+            <ul>
+              <li><strong>Referências:</strong> HOL, Holdings e Estate Planning no Exterior, INT, Internacionalização de Negócios e Empresas, e PST, Planejamento Societário e Tributário Internacional</li>
+              <li><strong>Entrega:</strong> consultiva</li>
+              <li><strong>Ressalva:</strong> os três nomes constam de lista de representante, fonte de terceiro</li>
+            </ul>
+            <p class="src">Fonte de terceiro: <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="societario capital" data-fit="especialista">
+            <div class="meta"><span class="badge">Societário · Capital</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Compra &amp; Venda de Empresas</h3>
+            <p>Suporte técnico a fusão, aquisição, venda ou reorganização de empresas, com análise de impacto fiscal e due diligence contábil, fiscal, financeira e trabalhista. Ticket alto e ciclo longo.</p>
+            <ul>
+              <li><strong>Referências:</strong> M&amp;A, Fusões e Aquisições, oficial, e DUE, Due Diligence, de terceiro e também citada no contexto oficial de M&amp;A</li>
+              <li><strong>Entrega:</strong> consultiva, advisory humano</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://www.taxgroup.com.br/institutional/tax-group-faz-lancamento-internacional-com-inauguracao-de-unidade-em-nova-york-e-consolida-presenca-global/" target="_blank" rel="noopener">taxgroup.com.br, matéria oficial de Nova York</a> e <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="capital" data-fit="especialista">
+            <div class="meta"><span class="badge">Capital</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Capital Inteligente</h3>
+            <p>Captação de recursos e estruturação de operações financeiras nacionais e internacionais, com advisory de investimento e capital.</p>
+            <ul>
+              <li><strong>Referências:</strong> FIN, Financiamento e Inovação, oficial, e ICA, Investment and Capital Advisory, de terceiro</li>
+              <li><strong>Entrega:</strong> consultiva</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://www.taxgroup.com.br/institutional/tax-group-faz-lancamento-internacional-com-inauguracao-de-unidade-em-nova-york-e-consolida-presenca-global/" target="_blank" rel="noopener">taxgroup.com.br, matéria oficial de Nova York</a> e <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="capital" data-fit="entrada indicacao">
+            <div class="meta"><span class="badge">Capital</span><span class="badge badge-fit">Entrada · Indicação</span></div>
+            <h3>Smart Quanto Vale Minha Empresa</h3>
+            <p>Valuation de negócios e empresas. É a pergunta que todo dono faz em algum momento, e por isso funciona como gancho de entrada para a frente de Capital.</p>
+            <ul>
+              <li><strong>Referência:</strong> VAL, Valuation de Negócios e Empresas</li>
+              <li><strong>Entrega:</strong> consultiva</li>
+              <li><strong>Ressalva:</strong> nome localizado em lista de representante, fonte de terceiro</li>
+            </ul>
+            <p class="src">Fonte de terceiro: <a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a></p>
+          </article>
+
+          <article class="prod" data-frentes="capital" data-fit="especialista">
+            <div class="meta"><span class="badge">Capital</span><span class="badge badge-fit">Especialista</span></div>
+            <h3>Smart Ativos &amp; Precatórios</h3>
+            <p>Intermediação de ativos fiscais e precatórios para quitar débitos e gerar liquidez, a prateleira de Capital mais visível do ecossistema pesquisado. Nunca vender como desconto garantido.</p>
+            <ul>
+              <li><strong>Referência:</strong> Banco Fiscal, marca irmã apresentada como primeiro banco de intermediações e ativos fiscais do Brasil</li>
+              <li><strong>Entrega:</strong> híbrida, mesa de operações com auditoria processual humana em quatro etapas: auditoria e certidão de objeto e pé, validação sem cobrança prévia, escritura pública e pagamento em até 24 horas após a cessão</li>
+              <li><strong>Deságio não é comissão:</strong> o deságio de precatório fica em torno de 20% a 30%, com rentabilidade de 25% a 30%, na fala do sócio-líder Pedro Schuch no site oficial do Banco Fiscal. Exemplo ilustrativo de deságio de 15% a 25% em precatório federal aparece em transação com a PGFN. A comissão de intermediação não tem valor público localizado</li>
+            </ul>
+            <p class="src">Fontes oficiais: <a href="https://www.bancofiscal.com.br/sobre-nos" target="_blank" rel="noopener">bancofiscal.com.br/sobre-nos</a>, <a href="https://www.bancofiscal.com.br/blog/mercado-de-ativo/precatorio-federal-investimento" target="_blank" rel="noopener">bancofiscal.com.br, precatório federal</a> e <a href="https://www.bancofiscal.com.br/blog/mercado-de-ativo/venda-de-precatorio" target="_blank" rel="noopener">bancofiscal.com.br, venda de precatório</a></p>
+          </article>
+
+          <article class="prod" data-frentes="tributario" data-fit="entrada">
+            <div class="meta"><span class="badge">Tributário</span><span class="badge badge-fit">Entrada</span></div>
+            <h3>Smart Fiscal PME</h3>
+            <p>Versão da prateleira para pequenas e médias empresas, incluindo o Simples Nacional: diagnóstico, planejamento e mapa fiscal para cuidar da saúde tributária de quem está fora do Lucro Real.</p>
+            <ul>
+              <li><strong>Referência:</strong> Dr. Fiscal, marca irmã de franquia contábil e tributária com mais de 320 unidades e IA própria para a Reforma, atendendo Simples, Presumido e Real</li>
+              <li><strong>Entrega:</strong> híbrida, com divisão de trabalho explícita. A franqueadora processa os dados, faz a auditoria, apresenta o relatório e conduz a compensação. O franqueado visita, fecha o contrato e coleta os documentos. É o modelo pesquisado mais próximo do embaixador Smart</li>
+              <li><strong>Números da marca:</strong> mais de 320 unidades, R$ 2,1 bilhões recuperados e média de R$ 582 mil por projeto em 2024, segundo as páginas da marca</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://franquia.drfiscal.com.br/" target="_blank" rel="noopener">franquia.drfiscal.com.br</a>, <a href="https://drfiscal.com.br/sobre/" target="_blank" rel="noopener">drfiscal.com.br/sobre</a> e <a href="https://guiafranquiasdesucesso.com/wp-content/uploads/2022/03/Guia-Pr%C3%A1tico-Franquias-de-neg%C3%B3cios-e-finan%C3%A7as-Edi%C3%A7%C3%A3o-41.pdf" target="_blank" rel="noopener">guia prático de franquias, edição 41, 2022</a></p>
+          </article>
+
+          <article class="prod" data-frentes="transversal" data-fit="entrada">
+            <div class="meta"><span class="badge">Transversal</span><span class="badge badge-fit">Entrada</span></div>
+            <h3>Smart Academy</h3>
+            <p>A infraestrutura de treinamento de embaixadores e clientes da Smart Business, desenhada a partir do benchmark de educação do ecossistema. O detalhamento do modelo pesquisado está na seção Benchmark, em Treinamento.</p>
+            <ul>
+              <li><strong>Referência:</strong> NX Business School, também citada como NX Educação, braço de educação do ecossistema Tax.Co</li>
+              <li><strong>Entrega:</strong> plataforma de aprendizagem com conteúdos digitais, encontros ao vivo e mentorias</li>
+              <li><strong>Leitura do benchmark:</strong> a NX não ensina tributário, ensina vender e gerir. Quem forma o canal em produto é o treinamento interno da rede. Ver a seção Benchmark</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://taxco.gupy.io/" target="_blank" rel="noopener">taxco.gupy.io</a> e <a href="https://www.conteudo.nxeducacao.com.br/imersao-mestre-em-vendas" target="_blank" rel="noopener">conteudo.nxeducacao.com.br/imersao-mestre-em-vendas</a></p>
+          </article>
+
+        </div>
+        <p class="count-line" style="margin-top:18px"><strong>Nota de confirmação:</strong> BIT, Benchmarking de Iniciativas Tributárias, e CFD, Compliance Fiscal Digital, não foram confirmados no site oficial atual. Os dois aparecem só em lista de representante (<a href="https://www.linkedin.com/company/tagfields" target="_blank" rel="noopener">linkedin.com/company/tagfields</a>), e o BIT também em agrupamento chamado Tax Opportunities em matéria de franquias. O CFD entrou nesta prateleira apenas como criação própria da Smart, no cartão Smart Escudo Fiscal Digital. O BIT não virou produto proposto. As demais soluções até completar os totais anunciados por frente não são nomeadas em fonte pública localizada, e por isso não viraram cartões.</p>
+      </section>
+
+      <section id="benchmark">
+        <div class="sec-head">
+          <h2>Benchmark: entrega, sócios, preços e treinamento</h2>
+        </div>
+        <p class="sec-sub">O que a pesquisa pública sobre o Tax Group e o ecossistema Tax.Co mostra sobre como os serviços são entregues, como a rede de sócios funciona, quais valores são públicos e como o treinamento é organizado. Cada bloco carrega a fonte e a ressalva que a pesquisa anexou ao dado.</p>
+        <div class="stack">
+          <div class="panel">
+            <h3>Como cada serviço é entregue</h3>
+            <p>O padrão que emerge do material público é híbrido. Quase nada é software puro vendido direto ao cliente final.</p>
+            <ul>
+              <li><strong>Híbrido é o modelo dominante:</strong> plataforma de dados, com Big Data tributário e robótica de regras, operada por especialistas humanos. A execução fica centralizada na matriz, e o sócio ou franqueado cuida de prospecção, relacionamento e coleta.</li>
+              <li><strong>Manual e consultivo:</strong> retificações e compensações, gross-up, perícia do passivo, planejamento, regimes, governança, mesa de suporte, estruturação patrimonial e societária, due diligence, valuation e captação são serviços de especialista. Os entregáveis são documentos e desenhos, como memorando técnico, laudo do recálculo, laudo pericial e instrumentos societários.</li>
+              <li><strong>Software e plataforma:</strong> a exceção parcial é a plataforma de dados fiscais. Mesmo nela, o acesso público self-service não foi localizado: sem trial, login aberto, manual, central de ajuda ou descrição pública de implantação e de requisitos de ERP. A integração com ERP aparece como entregável de outro produto, o pacote de revisão do ERP no gross-up.</li>
+              <li><strong>Leitura para a Smart:</strong> a tecnologia fica nos bastidores da matriz. O cliente compra relatório, laudo e resultado, e o embaixador compra método, marca e back-office.</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://www.taxgroup.com.br/servicos-tax/reforma-tributaria-inteligente/" target="_blank" rel="noopener">taxgroup.com.br, RTI</a>, <a href="https://www.taxgroup.com.br/servicos-tax/estrategia-de-gross-up-triburario/" target="_blank" rel="noopener">taxgroup.com.br, EGT</a>, <a href="https://www.siriusempresarial.com.br/taxfy" target="_blank" rel="noopener">siriusempresarial.com.br/taxfy</a> e <a href="https://alievi.adv.br/servicos/ppt-pericia-do-passivo-tributario/" target="_blank" rel="noopener">alievi.adv.br, PPT</a></p>
+          </div>
+
+          <div class="panel">
+            <h3>Modelo de sócios, o benchmark dos embaixadores</h3>
+            <p>Página oficial de sócios, verificada ao vivo na pesquisa.</p>
+            <ul>
+              <li><strong>Quem pode:</strong> o perfil recomendado é gestor, contador, advogado, executivo ou consultor, quem tem acesso à pauta tributária das empresas. CNPJ é recomendado e não exigido, ponto comercial não é exigido, com projeto arquitetônico opcional, e dedicação exclusiva não é exigida: algumas horas por semana bastam, e é possível contratar um executivo.</li>
+              <li><strong>O que o sócio vende:</strong> a gama de serviços tributários para empresas de Lucro Presumido e Lucro Real. Os clientes continuam sendo do sócio, que também pode oferecer serviços próprios.</li>
+              <li><strong>Proteção de carteira:</strong> há sistema de registro de clientes que protege o cliente registrado de outro sócio prospectando o mesmo cliente. Na leitura da pesquisa, este é o mecanismo central a copiar para os embaixadores.</li>
+              <li><strong>Entrada em quatro etapas:</strong> triagem de perfil, interesse e conhecimento, apresentação do modelo, resultados e rentabilidade, e negociação e contrato.</li>
+              <li><strong>Contrato:</strong> 5 anos, prorrogável por mais 5. No encerramento, paga-se a manutenção pendente até a data, sem devolução do valor do treinamento.</li>
+              <li><strong>Custos, existência sem cifra oficial:</strong> valor inicial que inclui o treinamento técnico e operacional, mais valor de manutenção nos meses seguintes, com pagamento por cartão, Pix ou transferência após proposta personalizada. Os valores estão na seção de preços abaixo.</li>
+              <li><strong>Suporte:</strong> rede exclusiva com suporte em negócios, marketing, treinamentos e acompanhamento, especialista de performance e estrutura operacional da matriz executando as demandas complexas. Segundo o FAQ oficial, todos os serviços têm apólice de seguro, nunca acionada.</li>
+              <li><strong>Território:</strong> prospecção livre em todo o Brasil, sem exclusividade regional declarada. Na modalidade associação citada em matéria de 2020, sócios atuam a partir de uma plataforma white label.</li>
+            </ul>
+            <p class="src">Fontes: <a href="https://socio.taxgroup.com.br/" target="_blank" rel="noopener">socio.taxgroup.com.br</a> e <a href="https://guiafranquiasdesucesso.com/noticias/franquia-tributaria-tax-group/" target="_blank" rel="noopener">guiafranquiasdesucesso.com, franquia tributária, 2020</a></p>
+          </div>
+
+          <div class="panel">
+            <h3>Preços públicos: o que existe e o que não existe</h3>
+            <p>Regra geral do benchmark: a venda é por proposta. Onde há número, ele é antigo, de terceiro ou divergente entre fontes, e está marcado como tal.</p>
+            <div class="price-row">
+              <div class="t">Preço oficial atual</div>
+              <div class="d"><strong>Nenhum.</strong> Nenhum preço, percentual, taxa ou condição comercial numérica aparece na página Big Five nem na página oficial de sócios, que confirma a existência de valor inicial e de manutenção sem divulgar cifras. A venda é por proposta, com chamada para solicitar uma proposta. Fontes: <a href="https://www.taxgroup.com.br/bigfive/" target="_blank" rel="noopener">taxgroup.com.br/bigfive</a> e <a href="https://socio.taxgroup.com.br/" target="_blank" rel="noopener">socio.taxgroup.com.br</a></div>
+            </div>
+            <div class="price-row">
+              <div class="t">Adesão de sócio, dado de 2020</div>
+              <div class="d"><strong>R$ 75.000 de investimento total</strong>, com payback de 3 a 18 meses, sem capital de giro e sem ponto comercial, nos dois modelos citados na época, franquia e associação white label. Fonte de terceiro de 2020, <strong>desatualizada</strong>: <a href="https://guiafranquiasdesucesso.com/noticias/tax-group-lanca-big-data-fiscal/" target="_blank" rel="noopener">guiafranquiasdesucesso.com, Tax Group lança Big Data Fiscal</a>, republicado sem atualização em <a href="https://www.idinheiro.com.br/negocios/franquias/franquias-de-sucesso/" target="_blank" rel="noopener">idinheiro.com.br/franquias</a>. Portais atuais de franquia registram investimento, taxa e royalties do Tax Group como não informados: <a href="https://www.qualfranquia.com.br/franquias/tax-group" target="_blank" rel="noopener">qualfranquia.com.br/franquias/tax-group</a>. Valor atual: <strong>não público</strong>.</div>
+            </div>
+            <div class="price-row">
+              <div class="t">Franquia Dr. Fiscal, faixas divergentes</div>
+              <div class="d">Não há um preço único e atual público. As fontes divergem por época: investimento de <strong>R$ 18.000 a R$ 35.000</strong>, faturamento médio de R$ 35.000 por mês e retorno de 3 a 18 meses, em republicação com dados atribuídos à ABF em <a href="https://www.idinheiro.com.br/negocios/franquias/franquias-baratas/" target="_blank" rel="noopener">idinheiro.com.br/franquias-baratas</a>. Investimento inicial <strong>a partir de R$ 25.000</strong> incluindo a taxa, royalties de 30% de 1 salário mínimo, propaganda não cobrada, retorno de 1 a 12 meses e contrato de 5 anos, em <a href="https://noticiasconcursos.com.br/franquias-com-custo-baixo-para-iniciar/" target="_blank" rel="noopener">noticiasconcursos.com.br</a> reproduzindo dados da ABF. Taxa de franquia de <strong>R$ 25.000</strong>, royalties de 0,30 salário mínimo, capital de giro de R$ 5.000, faturamento médio de R$ 29.000 e retorno de 6 a 12 meses, em <a href="https://mapadasfranquias.com.br/franquia/dr-fiscal/" target="_blank" rel="noopener">mapadasfranquias.com.br/franquia/dr-fiscal</a>. Guia prático de 2022 com investimento total de R$ 25.000, taxa de R$ 20.000, retorno de 12 meses e taxa de lucro de R$ 25 mil por trabalho: <a href="https://guiafranquiasdesucesso.com/wp-content/uploads/2022/03/Guia-Pr%C3%A1tico-Franquias-de-neg%C3%B3cios-e-finan%C3%A7as-Edi%C3%A7%C3%A3o-41.pdf" target="_blank" rel="noopener">guia prático de franquias, edição 41</a>. Matéria mais antiga fala em R$ 3.000 a R$ 5.000 mais taxa de franquia no modelo home based. Um blog não oficial com royalties de 10% do faturamento mais 2% de marketing diverge de todas as fontes da ABF e <strong>não foi usado como fato</strong>.</div>
+            </div>
+            <div class="price-row">
+              <div class="t">Êxito em recuperação de créditos</div>
+              <div class="d"><strong>O modelo existe, o percentual não é público em nenhuma fonte localizada</strong>, nem oficial, nem de sócios, nem de franquias, nem da imprensa, nem do Reclame Aqui. Sócio da rede afirma que AFD, REP, ROT e RTI são cobrados no êxito, com remuneração sobre o valor efetivamente recuperado ou compensado, sem percentual: <a href="https://www.solucoesr2.com.br/tax/" target="_blank" rel="noopener">solucoesr2.com.br/tax</a>. Página de franqueado da Dr. Fiscal fala em triagem e diagnóstico gratuitos, sem mensalidade e sem custo de adesão, com o cliente pagando só sobre o crédito identificado, sem percentual: <a href="https://connect.drfiscal.com.br/lp/dr309" target="_blank" rel="noopener">connect.drfiscal.com.br/lp/dr309</a>. Parceiras citam honorários apenas no êxito, também sem percentual, e uma delas declara expressamente não prometer percentual de recuperação antes da perícia, com avaliação inicial sem custo: <a href="https://www.salespartner.group/inteligencia-tributaria" target="_blank" rel="noopener">salespartner.group/inteligencia-tributaria</a>. Quem prometer um percentual padrão do benchmark estará inventando.</div>
+            </div>
+            <div class="price-row">
+              <div class="t">Honorários de serviços</div>
+              <div class="d"><strong>Nenhuma faixa pública localizada</strong> para consultoria, societário, capital ou compliance, nem no site oficial, nem em sócios. Tudo é sob proposta. O único número de serviço ao cliente final localizado em todo o ecossistema é o <strong>plano mínimo de R$ 700 da plataforma, em 2020, no lançamento</strong>, em matéria do IT Forum sobre a projeção de faturamento de 2021. <strong>Não é preço atual confirmado.</strong> Fonte: <a href="https://itforum.com.br/tax-group-e-keeptrue-lancam-no-brasil-primeiro-big-data-focado-em-solucoes-fiscais/" target="_blank" rel="noopener">itforum.com.br</a></div>
+            </div>
+            <div class="price-row">
+              <div class="t">Comissões e Banco Fiscal</div>
+              <div class="d"><strong>Comissão ou participação do sócio: nenhum percentual público.</strong> O FAQ oficial só diz que a etapa 3 da seleção apresenta resultados e rentabilidade: <a href="https://socio.taxgroup.com.br/" target="_blank" rel="noopener">socio.taxgroup.com.br</a>. <strong>Comissão de intermediação do Banco Fiscal: nenhum valor público localizado.</strong> O que é público é o deságio do ativo, que não é comissão, detalhado no cartão Smart Ativos e Precatórios, além da garantia de nenhuma taxa antecipada ao credor: <a href="https://www.bancofiscal.com.br/blog/mercado-de-ativo/venda-de-precatorio" target="_blank" rel="noopener">bancofiscal.com.br, venda de precatório</a>. A busca no Reclame Aqui não localizou reclamação contra o Tax Group com valor ou percentual de honorários. O resultado com honorários de êxito de cerca de R$ 140 mil é de outro grupo e foi descartado do benchmark.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Treinamento, o benchmark da área de treinamento dos embaixadores</h3>
+            <p>Duas trilhas diferentes convivem no ecossistema: o treinamento interno forma o canal em produto, e a escola de negócios vende educação de vendas e gestão ao mercado.</p>
+            <ul>
+              <li><strong>Treinamento de sócios, incluído na adesão:</strong> o valor inicial abrange o treinamento sobre as áreas técnica e operacional, com treinamentos técnicos, suporte comercial contínuo, eventos, seminários e conferências.</li>
+              <li><strong>Imersão inicial de 3 dias:</strong> preparar o sócio para representar a marca com venda consultiva, entendendo dores, desenhando solução e pensando o futuro do cliente e a Reforma, em depoimento público do sócio-diretor Fábio Baumgratz: <a href="https://www.instagram.com/reel/DbJiG8nEpqK/" target="_blank" rel="noopener">instagram.com/reel/DbJiG8nEpqK</a></li>
+              <li><strong>Trilha em módulos:</strong> Módulo 1, imersão de novos sócios com cultura, modelo de negócio, soluções e troca com sócios experientes. Módulo 2, avançado, para sócios estabelecidos, com estratégia, estruturação de crescimento, prospecção, organização do trabalho e avaliação interna da unidade: <a href="https://www.instagram.com/reel/DdmpW_piW-4/" target="_blank" rel="noopener">instagram.com/reel/DdmpW_piW-4</a></li>
+              <li><strong>Mentoria inicial com o CEO Luis Wulff:</strong> quatro pilares do sucesso do sócio, vendas, financeiro, processos e pessoas, com o sócio no papel de prisma de soluções: <a href="https://www.instagram.com/p/DLSm_66zU0b/" target="_blank" rel="noopener">instagram.com/p/DLSm_66zU0b</a></li>
+              <li><strong>Formação contínua da rede:</strong> National Meeting, encontro anual de toda a rede, Tax Experience, imersão com lideranças do setor tributário, consultores regionalizados, imersões intensivas de até 4 dias, capacitações dinâmicas e simulações práticas, manual pré-operacional e kit de boas-vindas com materiais comerciais no modelo franquia: <a href="https://guiafranquiasdesucesso.com/noticias/tax-group-suporte-proximo-networking/" target="_blank" rel="noopener">guiafranquiasdesucesso.com, suporte e networking</a></li>
+              <li><strong>Franqueados Dr. Fiscal:</strong> treinamentos pré-operacional e operacional, com transmissão de metodologia comercial e know-how, e a divisão de trabalho descrita no cartão Smart Fiscal PME.</li>
+              <li><strong>NX Educação, origem:</strong> nasce da aquisição da RD Educação, com o fundador Regis Dantas como cofundador, modelo validado, plataforma estruturada e metodologia testada, e expectativa divulgada de R$ 30 milhões em 3 anos: <a href="https://noticias.lide.com.br/noticias-lide/revista-lide-conteudo-exclusivo/tax-group-entra-em-educacao-corporativa-e-aposta-na-execucao-como-motor-de-crescimento" target="_blank" rel="noopener">noticias.lide.com.br, Tax Group entra em educação corporativa</a></li>
+              <li><strong>Formato NX:</strong> plataforma de aprendizagem aplicada e híbrida, com conteúdos digitais, encontros ao vivo e mentorias, microlearning, IA e trilhas personalizadas, com métricas de desempenho e evolução. Focos em vendas, liderança, gestão e estratégia para PMEs em expansão e profissionais, fonte <a href="https://taxco.gupy.io/" target="_blank" rel="noopener">taxco.gupy.io</a>.</li>
+              <li><strong>Imersão Mestre em Vendas Complexas:</strong> imersão presencial de 2 a 3 dias em São Paulo e Porto Alegre, com mentores Regis Dantas e Luis Wulff. A página do produto divulga imersão presencial, 1 ano de acesso à plataforma NX com mais de 100 horas de conteúdo de vendas, 3 meses de treinamento online ao vivo e 3 meses de suporte estratégico em grupo. Há registro público de participante recebendo certificado ao concluir, certificado de participação do programa, sem acreditação formal declarada. <strong>Preço não público</strong> nas páginas abertas: <a href="https://www.conteudo.nxeducacao.com.br/imersao-mestre-em-vendas" target="_blank" rel="noopener">conteudo.nxeducacao.com.br/imersao-mestre-em-vendas</a></li>
+              <li><strong>The Making Of Project:</strong> mentoria exclusiva para apenas 12 empresas, imersão de 3 dias, de 20 a 22 de maio no ano da matéria, com Luis Wulff, nos pilares de Alta Gestão de Processo, Pessoas e Cultura, Governança e Resultado e Tração Comercial. Preço não público: <a href="https://mundorh.com.br/nx-educacao-lanca-mentoria-exclusiva-para-empresarios-com-acesso-aos-bastidores-reais-da-construcao-de-negocios-de-alto-valor/" target="_blank" rel="noopener">mundorh.com.br, mentoria NX</a></li>
+              <li><strong>Imersão Negócios Exponenciais:</strong> 2 dias presenciais, com turmas pequenas, 16 vagas divulgadas em Recife, em 9 e 10 de julho, sobre gestão, vendas, posicionamento e desenvolvimento pessoal: <a href="https://redepress.com.br/noticias/2026/07/empresarios-de-recife-recebem-imersao-exclusiva-sobre-gestao-vendas-e-crescimento-acelerado/" target="_blank" rel="noopener">redepress.com.br, imersão em Recife</a></li>
+              <li><strong>Certificação formal: não localizada.</strong> Não foi encontrada certificação com selo, exame ou acreditação externa para sócios ou clientes no ecossistema. O que existe é imersão, mentoria, eventos e, na NX, certificado de participação.</li>
+              <li><strong>Leitura para a Smart:</strong> o desenho equivalente tem três peças, trilha de produto Smart Tax para embaixadores com imersão curta e módulos, trilha comercial e de gestão vendável a clientes, e encontro anual da rede com mentoria do fundador como ritual de pertencimento.</li>
+            </ul>
+            <p class="src">Fonte oficial do treinamento de sócios: <a href="https://socio.taxgroup.com.br/" target="_blank" rel="noopener">socio.taxgroup.com.br</a></p>
+          </div>
+
+          <div class="panel">
+            <h3>Marcas irmãs do ecossistema Tax.Co</h3>
+            <p>Quatro marcas na página oficial de carreiras da Tax.Co. O Tax Group é a própria marca de inteligência tributária e corporativa deste benchmark.</p>
+            <ul>
+              <li><strong>Banco Fiscal:</strong> apresentado como primeiro banco de intermediações e ativos fiscais do Brasil, interliga financeiro e tributário, com precatórios e créditos para quitar débitos e gerar liquidez: <a href="https://www.bancofiscal.com.br/sobre-nos" target="_blank" rel="noopener">bancofiscal.com.br/sobre-nos</a></li>
+              <li><strong>Dr. Fiscal:</strong> apresentada como maior franquia contábil e tributária do Brasil, com mais de 320 unidades e IA própria para a Reforma, cuidando da saúde tributária de PMEs do Simples, Presumido e Real, com diagnóstico, planejamento e mapa fiscal: <a href="https://franquia.drfiscal.com.br/" target="_blank" rel="noopener">franquia.drfiscal.com.br</a></li>
+              <li><strong>NX Business School, ou NX Educação:</strong> braço de educação, escola de negócios do empreendedor moderno, com processos comerciais, liderança, gestão estratégica e aprendizado técnico contínuo.</li>
+            </ul>
+            <p class="src">Fonte do ecossistema: <a href="https://taxco.gupy.io/" target="_blank" rel="noopener">taxco.gupy.io</a></p>
+          </div>
+
+          <div class="panel">
+            <h3>O que ficou em aberto na pesquisa</h3>
+            <p>Perguntas que a pesquisa pública, oficial, de sócios, de franquias, da imprensa e do Reclame Aqui, não respondeu. Elas ficam marcadas aqui até a Smart Business definir ou confirmar cada ponto.</p>
+            <ul>
+              <li><strong>Listas nomeadas completas das frentes:</strong> a página oficial atual só divulga os totais de 14, 22, 14, 18 e 16 soluções. Itens além dos cartões desta prateleira são não confirmados.</li>
+              <li><strong>BIT e CFD como produtos vigentes:</strong> só aparecem em fontes de terceiros.</li>
+              <li><strong>Produto de LGPD:</strong> não encontrado. Não é falta de busca: buscas dirigidas no site oficial e no ecossistema não retornaram produto nomeado.</li>
+              <li><strong>Percentual de êxito, comissão de sócio, royalties atuais do Tax Group, preço atual da plataforma e preços da NX:</strong> não públicos nas fontes varridas.</li>
+              <li><strong>Acesso self-service, manual, trial ou onboarding público da plataforma:</strong> não localizado.</li>
+              <li><strong>Certificação formal ou acreditada no ecossistema:</strong> não localizada. Há certificado de participação na imersão da NX.</li>
+              <li><strong>Reconhecimentos citados pelo benchmark:</strong> Leaders League com avaliação Excelente em Consultivo Tributário, nas edições citadas de 2025 e 2026 e de 2027, e ISO/IEC 27001, segundo a página Big Five: <a href="https://www.taxgroup.com.br/bigfive/" target="_blank" rel="noopener">taxgroup.com.br/bigfive</a></li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -582,6 +1102,45 @@
     </main>
 
     <script>
+      (function () {
+        var fchips = Array.prototype.slice.call(document.querySelectorAll(".pchip[data-pfrente]"));
+        var achips = Array.prototype.slice.call(document.querySelectorAll(".pchip[data-pfit]"));
+        var prods = Array.prototype.slice.call(document.querySelectorAll(".prod"));
+        var shelfCount = document.getElementById("shelf-count");
+        var frenteAtual = "todas";
+        var fitAtual = "todas";
+        function aplicarPrateleira() {
+          var visiveis = 0;
+          prods.forEach(function (p) {
+            var frentes = (p.getAttribute("data-frentes") || "").split(" ");
+            var fits = (p.getAttribute("data-fit") || "").split(" ");
+            var okF = frenteAtual === "todas" || frentes.indexOf(frenteAtual) !== -1;
+            var okA = fitAtual === "todas" || fits.indexOf(fitAtual) !== -1;
+            var show = okF && okA;
+            p.style.display = show ? "" : "none";
+            if (show) { visiveis++; }
+          });
+          if (shelfCount) {
+            shelfCount.innerHTML = "<strong>" + visiveis + (visiveis === 1 ? " produto" : " produtos") + "</strong> na prateleira proposta" + (frenteAtual === "todas" && fitAtual === "todas" ? "." : " com os filtros escolhidos.");
+          }
+        }
+        fchips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            fchips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", "true");
+            frenteAtual = chip.getAttribute("data-pfrente");
+            aplicarPrateleira();
+          });
+        });
+        achips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            achips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", "true");
+            fitAtual = chip.getAttribute("data-pfit");
+            aplicarPrateleira();
+          });
+        });
+      })();
       (function () {
         var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
         var tools = Array.prototype.slice.call(document.querySelectorAll(".tool"));
