@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ABLAW Tax, Embaixadores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --tiffany: #4ABCC8;
+        --tiffany-strong: #2E9DAB;
+        --deep: #285D76;
+        --ink-deep: #15252D;
+        --bg: #F2F7F8;
+        --surface: #FFFFFF;
+        --surface-2: #EAF2F4;
+        --ink: #15252D;
+        --muted: #54707E;
+        --line: #D7E4E8;
+        --positive: #1E8A5A;
+        --warning: #B97A12;
+        --danger: #B3372F;
+        --on-deep: #EAF6F8;
+        --on-deep-muted: #A9C9D2;
+        --shadow: 0 10px 30px rgba(21, 37, 45, 0.08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0C181E;
+          --surface: #15252D;
+          --surface-2: #1B313C;
+          --ink: #EAF6F8;
+          --muted: #9DBBC4;
+          --line: #27414D;
+          --positive: #4CC38A;
+          --warning: #E0A93E;
+          --danger: #E07A70;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Sora", "Manrope", sans-serif; margin: 0; line-height: 1.2; }
+      p { margin: 0; }
+      button { font-family: inherit; cursor: pointer; }
+      input, select { font-family: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* Demo banner */
+      .demo-banner {
+        background: var(--ink-deep);
+        color: var(--on-deep);
+        border-bottom: 3px solid var(--tiffany);
+      }
+      .demo-banner .wrap {
+        display: flex; align-items: center; gap: 14px;
+        padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap;
+      }
+      .demo-badge {
+        background: var(--tiffany); color: var(--ink-deep);
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 0.72rem;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+      }
+      .demo-banner p { font-size: 0.88rem; color: var(--on-deep-muted); flex: 1; min-width: 240px; }
+      .demo-banner p strong { color: var(--on-deep); }
+
+      /* Hero */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        color: var(--tiffany-strong); font-weight: 800; font-size: 0.82rem;
+        letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px;
+      }
+      .hero h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); font-weight: 800; max-width: 640px; }
+      .hero h1 .accent { color: var(--tiffany-strong); }
+      .hero .lead { margin-top: 14px; font-size: 1.05rem; color: var(--muted); max-width: 620px; }
+
+      /* Steps */
+      .steps {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+        margin: 34px 0 8px;
+      }
+      .step {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+      }
+      .step .num {
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.6rem;
+        color: var(--tiffany); line-height: 1;
+      }
+      .step h3 { font-size: 1.08rem; margin: 12px 0 6px; }
+      .step p { font-size: 0.92rem; color: var(--muted); }
+
+      /* Section titles */
+      .section { padding: 30px 0 6px; }
+      .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+      .section-head h2 { font-size: 1.45rem; font-weight: 700; }
+      .section-head .sub { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+
+      /* Account panel */
+      .account {
+        background: linear-gradient(135deg, var(--ink-deep) 0%, var(--deep) 100%);
+        color: var(--on-deep); border-radius: 24px; padding: 28px;
+        box-shadow: var(--shadow);
+      }
+      .account-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+      .account .who { font-size: 0.9rem; color: var(--on-deep-muted); }
+      .account .who strong { color: var(--on-deep); font-size: 1rem; display: block; }
+      .account .tag {
+        border: 1px solid rgba(74, 188, 200, 0.55); color: var(--tiffany);
+        font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+        letter-spacing: 0.05em; text-transform: uppercase;
+      }
+      .balance-row { display: flex; gap: 34px; flex-wrap: wrap; margin-top: 24px; }
+      .balance-label { font-size: 0.82rem; color: var(--on-deep-muted); display: flex; align-items: center; gap: 8px; }
+      .balance-value { font-family: "Sora", sans-serif; font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 800; line-height: 1.15; }
+      .balance-value.small { font-size: 1.35rem; }
+      .eye-btn {
+        background: none; border: none; color: var(--tiffany); padding: 4px;
+        display: inline-flex; align-items: center; min-height: 28px;
+      }
+      .account-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        border-radius: 12px; border: 1px solid transparent;
+        font-weight: 700; font-size: 0.95rem; padding: 12px 20px; min-height: 48px;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-primary { background: var(--tiffany); color: var(--ink-deep); }
+      .btn-primary:hover { background: #63C9D4; }
+      .btn-ghost { background: transparent; color: var(--on-deep); border-color: rgba(234, 246, 248, 0.4); }
+      .btn-ghost:hover { border-color: var(--tiffany); color: var(--tiffany); }
+      .btn-deep { background: var(--deep); color: #fff; }
+      .btn-deep:hover { background: var(--ink-deep); }
+      .btn svg { flex: none; }
+
+      /* Statement */
+      .statement {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+      }
+      .statement-head {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        padding: 16px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+      }
+      .statement-head h3 { font-size: 1.02rem; }
+      .filters { display: flex; gap: 8px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+        border-radius: 999px; padding: 7px 14px; font-size: 0.83rem; font-weight: 700; min-height: 36px;
+      }
+      .chip.active { background: var(--deep); color: #fff; border-color: var(--deep); }
+      .entry {
+        display: flex; align-items: center; gap: 14px;
+        padding: 15px 20px; border-bottom: 1px solid var(--line);
+      }
+      .entry:last-child { border-bottom: none; }
+      .entry-icon {
+        width: 42px; height: 42px; border-radius: 12px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--surface-2); color: var(--deep);
+      }
+      @media (prefers-color-scheme: dark) { .entry-icon { color: var(--tiffany); } }
+      .entry-main { flex: 1; min-width: 0; }
+      .entry-title { font-weight: 700; font-size: 0.95rem; }
+      .entry-meta { font-size: 0.82rem; color: var(--muted); }
+      .entry-side { text-align: right; flex: none; }
+      .entry-value { font-family: "Sora", sans-serif; font-weight: 700; font-size: 0.98rem; }
+      .entry-value.in { color: var(--positive); }
+      .status {
+        display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em;
+        padding: 3px 9px; border-radius: 999px; margin-top: 3px;
+      }
+      .status.ok { background: rgba(30, 138, 90, 0.14); color: var(--positive); }
+      .status.wait { background: rgba(185, 122, 18, 0.16); color: var(--warning); }
+      .status.proc { background: rgba(74, 188, 200, 0.18); color: var(--tiffany-strong); }
+      @media (prefers-color-scheme: dark) { .status.proc { color: var(--tiffany); } }
+      .empty-note { padding: 22px; text-align: center; color: var(--muted); font-size: 0.92rem; display: none; }
+
+      /* Referral */
+      .referral-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      }
+      .panel h3 { font-size: 1.05rem; margin-bottom: 8px; }
+      .panel .desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+      .link-box { display: flex; gap: 10px; flex-wrap: wrap; }
+      .link-box input {
+        flex: 1; min-width: 200px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface-2); color: var(--ink); padding: 12px 14px; font-size: 0.9rem; min-height: 48px;
+      }
+      .code-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 0.9rem; color: var(--muted); }
+      .code-row code {
+        font-family: "Sora", sans-serif; font-weight: 700; color: var(--ink);
+        background: var(--surface-2); border: 1px dashed var(--tiffany-strong);
+        padding: 4px 12px; border-radius: 8px; letter-spacing: 0.04em;
+      }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+      .stat { background: var(--surface-2); border-radius: 14px; padding: 14px; }
+      .stat .v { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.25rem; }
+      .stat .l { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+      form .field { margin-bottom: 14px; }
+      form label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+      form input, form select {
+        width: 100%; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink); padding: 12px 14px; font-size: 0.95rem; min-height: 48px;
+      }
+      form input:focus, form select:focus, .link-box input:focus { outline: 2px solid var(--tiffany); outline-offset: 1px; }
+      .recent-list { list-style: none; margin: 16px 0 0; padding: 0; }
+      .recent-list li {
+        display: flex; justify-content: space-between; gap: 12px; align-items: center;
+        padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.9rem;
+      }
+      .recent-list .who-name { font-weight: 700; }
+      .recent-list .svc { color: var(--muted); font-size: 0.82rem; display: block; }
+
+      /* How it works note */
+      .note {
+        margin: 26px 0 40px; background: var(--surface-2); border-radius: var(--radius);
+        padding: 20px 22px; font-size: 0.9rem; color: var(--muted);
+        display: flex; gap: 14px; align-items: flex-start;
+      }
+      .note svg { flex: none; margin-top: 2px; color: var(--deep); }
+      @media (prefers-color-scheme: dark) { .note svg { color: var(--tiffany); } }
+      .note strong { color: var(--ink); }
+
+      footer { padding: 0 0 34px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(12, 24, 30, 0.62);
+        display: none; align-items: flex-end; justify-content: center; z-index: 50;
+      }
+      .modal-backdrop.open { display: flex; }
+      .modal {
+        background: var(--surface); color: var(--ink); width: 100%; max-width: 480px;
+        border-radius: 22px 22px 0 0; padding: 26px 24px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        max-height: 92vh; overflow-y: auto;
+      }
+      @media (min-width: 640px) {
+        .modal-backdrop { align-items: center; }
+        .modal { border-radius: 22px; }
+      }
+      .modal h3 { font-size: 1.2rem; margin-bottom: 6px; }
+      .modal .modal-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+      .quick { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+      .quick button {
+        border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px;
+        padding: 8px 14px; font-weight: 700; font-size: 0.85rem; color: var(--ink); min-height: 38px;
+      }
+      .modal-actions { display: flex; gap: 10px; margin-top: 6px; }
+      .modal-actions .btn { flex: 1; }
+      .btn-cancel { background: transparent; border-color: var(--line); color: var(--ink); }
+      .form-error { color: var(--danger); font-size: 0.85rem; font-weight: 600; min-height: 1.2em; margin-bottom: 8px; }
+      .avail { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
+      .avail strong { color: var(--ink); }
+
+      /* Toast */
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: var(--ink-deep); color: var(--on-deep); border: 1px solid var(--tiffany);
+        padding: 13px 18px; border-radius: 14px; font-size: 0.9rem; font-weight: 600;
+        opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 60; max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      @media (max-width: 760px) {
+        .steps { grid-template-columns: 1fr; }
+        .referral-grid { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .stat .v { font-size: 1.05rem; }
+        .account { padding: 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-banner" role="note">
+      <div class="wrap">
+        <span class="demo-badge">Ambiente de demonstração</span>
+        <p><strong>Valores e movimentações de exemplo.</strong> A movimentação real de valores será ativada em uma próxima etapa, com a instituição de pagamento regulada parceira do portal.</p>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="kicker">ABLAW Tax · Programa de Embaixadores</p>
+        <h1>Sua conta de embaixador, <span class="accent">dentro do portal</span></h1>
+        <p class="lead">Quem indica clientes para os serviços do ABLAW Tax vira embaixador da marca e recebe a comissão em uma conta digital no próprio portal: acompanha o saldo, vê cada comissão no extrato e movimenta o dinheiro sem sair daqui.</p>
+      </section>
+
+      <section class="steps" aria-label="Como funciona o programa">
+        <article class="step">
+          <div class="num">01</div>
+          <h3>Indica</h3>
+          <p>Compartilhe seu link de embaixador. Quando um cliente indicado contrata um serviço do portal, a indicação fica registrada na sua conta.</p>
+        </article>
+        <article class="step">
+          <div class="num">02</div>
+          <h3>Acompanha</h3>
+          <p>Cada comissão aparece no seu extrato, com o serviço contratado, a data e o status. Você sabe exatamente o que entrou e o que ainda vai liberar.</p>
+        </article>
+        <article class="step">
+          <div class="num">03</div>
+          <h3>Recebe</h3>
+          <p>Com o saldo disponível, solicite um Pix para a sua chave ou pague um boleto direto da conta, quando quiser.</p>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="conta-title">
+        <div class="section-head">
+          <div>
+            <h2 id="conta-title">Painel do embaixador</h2>
+            <p class="sub">Saldo, extrato de comissões e movimentações da sua conta no portal.</p>
+          </div>
+        </div>
+
+        <div class="account">
+          <div class="account-top">
+            <div class="who">
+              Conta digital do embaixador
+              <strong>Embaixador ABLAW Tax</strong>
+              <span>Conta nº 0001 · Programa de Embaixadores</span>
+            </div>
+            <span class="tag">Demonstração</span>
+          </div>
+          <div class="balance-row">
+            <div>
+              <div class="balance-label">
+                Saldo disponível
+                <button class="eye-btn" id="eyeBtn" type="button" aria-label="Ocultar ou mostrar valores">
+                  <svg id="eyeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="balance-value money" id="balanceValue">R$ 4.280,50</div>
+            </div>
+            <div>
+              <div class="balance-label">Comissões a liberar</div>
+              <div class="balance-value small money" id="pendingValue">R$ 1.150,00</div>
+            </div>
+            <div>
+              <div class="balance-label">Total recebido no programa</div>
+              <div class="balance-value small money" id="totalValue">R$ 9.640,00</div>
+            </div>
+          </div>
+          <div class="account-actions">
+            <button class="btn btn-primary" id="openPix" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="8" y="8" width="8" height="8" rx="2" transform="rotate(45 12 12)"/></svg>
+              Solicitar Pix
+            </button>
+            <button class="btn btn-ghost" id="openBoleto" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M17.5 6v12M21 6v12"/></svg>
+              Pagar boleto
+            </button>
+            <a class="btn btn-ghost" href="#extrato" style="text-decoration:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+              Ver extrato
+            </a>
+          </div>
+        </div>
+
+        <div class="statement" id="extrato" style="margin-top:16px;">
+          <div class="statement-head">
+            <h3>Extrato de comissões e movimentações</h3>
+            <div class="filters" role="group" aria-label="Filtrar extrato">
+              <button class="chip active" type="button" data-filter="all">Tudo</button>
+              <button class="chip" type="button" data-filter="in">Comissões</button>
+              <button class="chip" type="button" data-filter="out">Saídas</button>
+            </div>
+          </div>
+          <div id="entryList"></div>
+          <p class="empty-note" id="emptyNote">Nenhum lançamento neste filtro.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="indica-title">
+        <div class="section-head">
+          <div>
+            <h2 id="indica-title">Indique clientes</h2>
+            <p class="sub">Seu link e seu código registram cada indicação na sua conta automaticamente.</p>
+          </div>
+        </div>
+        <div class="referral-grid">
+          <div class="panel">
+            <h3>Seu link de embaixador</h3>
+            <p class="desc">Envie este link para os seus contatos. Quem contratar um serviço do portal por ele gera comissão para a sua conta.</p>
+            <div class="link-box">
+              <input type="text" id="refLink" readonly value="https://ablawtax.com.br/indique/EMB-DEMO-0142" aria-label="Link de indicação" />
+              <button class="btn btn-deep" id="copyLink" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar link
+              </button>
+            </div>
+            <div class="code-row">Seu código de embaixador <code>EMB-DEMO-0142</code></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="statClients">12</div><div class="l">Clientes indicados</div></div>
+              <div class="stat"><div class="v" id="statMonth">R$ 2.310,00</div><div class="l">Comissões no mês</div></div>
+              <div class="stat"><div class="v" id="statConv">38%</div><div class="l">Indicações que contrataram</div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Registrar uma indicação</h3>
+            <p class="desc">Prefere indicar pessoalmente? Registre aqui e a equipe do portal faz o contato com o seu código vinculado.</p>
+            <form id="refForm">
+              <div class="field">
+                <label for="refName">Nome do cliente indicado</label>
+                <input type="text" id="refName" placeholder="Nome da pessoa ou da empresa" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="refService">Serviço de interesse</label>
+                <select id="refService">
+                  <option value="Assinatura ABLAW Tax">Assinatura ABLAW Tax</option>
+                  <option value="Trilha Holding e Sucessão">Trilha Holding e Sucessão</option>
+                  <option value="Trilha Reforma Tributária na Prática">Trilha Reforma Tributária na Prática</option>
+                  <option value="Consultoria de estruturação">Consultoria de estruturação</option>
+                  <option value="Serviços internacionais do portal">Serviços internacionais do portal</option>
+                </select>
+              </div>
+              <p class="form-error" id="refError"></p>
+              <button class="btn btn-primary" type="submit" style="width:100%;">Registrar indicação</button>
+            </form>
+            <ul class="recent-list" id="recentList">
+              <li><span><span class="who-name">Empresa do setor de varejo</span><span class="svc">Assinatura ABLAW Tax</span></span><span class="status ok">Contratou</span></li>
+              <li><span><span class="who-name">Família empresária do interior</span><span class="svc">Trilha Holding e Sucessão</span></span><span class="status wait">Em contato</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <p><strong>Como a comissão nasce:</strong> ela vem dos serviços contratados dentro do portal ABLAW Tax, como assinaturas, trilhas de estudo e consultorias da plataforma. O saldo fica visível na conta do embaixador e a liberação segue o prazo de confirmação de cada serviço.</p>
+        </div>
+      </section>
+
+      <footer>ABLAW Tax · Programa de Embaixadores · Página em ambiente de demonstração, sem movimentação real de valores.</footer>
+    </main>
+
+    <!-- Pix modal -->
+    <div class="modal-backdrop" id="pixModal" role="dialog" aria-modal="true" aria-labelledby="pixTitle">
+      <div class="modal">
+        <h3 id="pixTitle">Solicitar Pix</h3>
+        <p class="modal-sub">O valor sai do seu saldo disponível para a chave Pix informada.</p>
+        <p class="avail">Saldo disponível: <strong id="pixAvail">R$ 4.280,50</strong></p>
+        <form id="pixForm">
+          <div class="field">
+            <label for="pixKey">Chave Pix de destino</label>
+            <input type="text" id="pixKey" placeholder="CPF, e-mail, telefone ou chave aleatória" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="pixAmount">Valor (R$)</label>
+            <input type="text" id="pixAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" />
+          </div>
+          <div class="quick">
+            <button type="button" data-quick="100">R$ 100</button>
+            <button type="button" data-quick="500">R$ 500</button>
+            <button type="button" data-quick="1000">R$ 1.000</button>
+            <button type="button" data-quick="all">Tudo</button>
+          </div>
+          <p class="form-error" id="pixError"></p>
+          <div class="modal-actions">
+            <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
+            <button class="btn btn-primary" type="submit">Confirmar Pix</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Boleto modal -->
+    <div class="modal-backdrop" id="boletoModal" role="dialog" aria-modal="true" aria-labelledby="boletoTitle">
+      <div class="modal">
+        <h3 id="boletoTitle">Pagar boleto</h3>
+        <p class="modal-sub">Digite ou cole a linha digitável. O valor é debitado do seu saldo disponível.</p>
+        <p class="avail">Saldo disponível: <strong id="boletoAvail">R$ 4.280,50</strong></p>
+        <form id="boletoForm">
+          <div class="field">
+            <label for="boletoCode">Linha digitável</label>
+            <input type="text" id="boletoCode" inputmode="numeric" placeholder="00000.00000 00000.000000 00000.000000 0 00000000000000" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="boletoAmount">Valor do boleto (R$)</label>
+            <input type="text" id="boletoAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" />
+          </div>
+          <p class="form-error" id="boletoError"></p>
+          <div class="modal-actions">
+            <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
+            <button class="btn btn-primary" type="submit">Confirmar pagamento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var fmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+        var state = {
+          balance: 4280.50,
+          pending: 1150.00,
+          total: 9640.00,
+          hidden: false,
+          filter: "all"
+        };
+
+        var entries = [
+          { type: "in", title: "Comissão · Assinatura ABLAW Tax", meta: "Cliente indicado pelo seu link · 12 dez 2026", value: 890.00, status: "ok", statusLabel: "Disponível" },
+          { type: "in", title: "Comissão · Trilha Holding e Sucessão", meta: "Cliente indicado pelo seu link · 08 dez 2026", value: 1420.00, status: "ok", statusLabel: "Disponível" },
+          { type: "out", title: "Pix solicitado", meta: "Para a sua chave Pix · 05 dez 2026", value: -2000.00, status: "ok", statusLabel: "Concluído" },
+          { type: "in", title: "Comissão · Consultoria de estruturação", meta: "Cliente indicado pelo seu código · 02 dez 2026", value: 1150.00, status: "wait", statusLabel: "A liberar" },
+          { type: "out", title: "Pagamento de boleto", meta: "Boleto pago com o saldo da conta · 28 nov 2026", value: -640.00, status: "ok", statusLabel: "Concluído" },
+          { type: "in", title: "Comissão · Assinatura ABLAW Tax", meta: "Cliente indicado pelo seu link · 25 nov 2026", value: 890.00, status: "ok", statusLabel: "Disponível" }
+        ];
+
+        var iconIn = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+        var iconOut = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>';
+
+        var balanceEl = document.getElementById("balanceValue");
+        var pendingEl = document.getElementById("pendingValue");
+        var totalEl = document.getElementById("totalValue");
+        var listEl = document.getElementById("entryList");
+        var emptyEl = document.getElementById("emptyNote");
+
+        function renderBalances() {
+          var mask = "R$ ••••••";
+          balanceEl.textContent = state.hidden ? mask : fmt.format(state.balance);
+          pendingEl.textContent = state.hidden ? mask : fmt.format(state.pending);
+          totalEl.textContent = state.hidden ? mask : fmt.format(state.total);
+          document.getElementById("pixAvail").textContent = fmt.format(state.balance);
+          document.getElementById("boletoAvail").textContent = fmt.format(state.balance);
+        }
+
+        function renderEntries() {
+          listEl.innerHTML = "";
+          var visible = 0;
+          entries.forEach(function (e) {
+            if (state.filter !== "all" && e.type !== state.filter) return;
+            visible++;
+            var row = document.createElement("div");
+            row.className = "entry";
+            var sign = e.value >= 0 ? "+ " : "− ";
+            row.innerHTML =
+              '<div class="entry-icon">' + (e.type === "in" ? iconIn : iconOut) + "</div>" +
+              '<div class="entry-main"><div class="entry-title"></div><div class="entry-meta"></div></div>' +
+              '<div class="entry-side"><div class="entry-value' + (e.type === "in" ? " in" : "") + '">' +
+              (state.hidden ? "R$ ••••••" : sign + fmt.format(Math.abs(e.value))) +
+              '</div><span class="status ' + e.status + '">' + e.statusLabel + "</span></div>";
+            row.querySelector(".entry-title").textContent = e.title;
+            row.querySelector(".entry-meta").textContent = e.meta;
+            listEl.appendChild(row);
+          });
+          emptyEl.style.display = visible === 0 ? "block" : "none";
+        }
+
+        function render() { renderBalances(); renderEntries(); }
+
+        // Eye toggle
+        document.getElementById("eyeBtn").addEventListener("click", function () {
+          state.hidden = !state.hidden;
+          render();
+        });
+
+        // Filters
+        var chips = document.querySelectorAll(".chip");
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            chips.forEach(function (c) { c.classList.remove("active"); });
+            chip.classList.add("active");
+            state.filter = chip.getAttribute("data-filter");
+            renderEntries();
+          });
+        });
+
+        // Toast
+        var toastEl = document.getElementById("toast");
+        var toastTimer = null;
+        function toast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3600);
+        }
+
+        // Modals
+        function openModal(id) { document.getElementById(id).classList.add("open"); }
+        function closeModal(el) { el.classList.remove("open"); }
+        document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+          bd.addEventListener("click", function (ev) { if (ev.target === bd) closeModal(bd); });
+          bd.querySelectorAll("[data-close]").forEach(function (b) {
+            b.addEventListener("click", function () { closeModal(bd); });
+          });
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") {
+            document.querySelectorAll(".modal-backdrop.open").forEach(closeModal);
+          }
+        });
+
+        function parseAmount(raw) {
+          if (!raw) return NaN;
+          var cleaned = raw.replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".");
+          return parseFloat(cleaned);
+        }
+        function todayLabel() {
+          return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(/\./g, "");
+        }
+
+        // Pix
+        document.getElementById("openPix").addEventListener("click", function () {
+          document.getElementById("pixError").textContent = "";
+          openModal("pixModal");
+        });
+        document.querySelectorAll("[data-quick]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var v = b.getAttribute("data-quick");
+            var input = document.getElementById("pixAmount");
+            if (v === "all") {
+              input.value = state.balance.toFixed(2).replace(".", ",");
+            } else {
+              input.value = Number(v).toFixed(2).replace(".", ",");
+            }
+          });
+        });
+        document.getElementById("pixForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var key = document.getElementById("pixKey").value.trim();
+          var amount = parseAmount(document.getElementById("pixAmount").value);
+          var err = document.getElementById("pixError");
+          if (!key) { err.textContent = "Informe a chave Pix de destino."; return; }
+          if (isNaN(amount) || amount <= 0) { err.textContent = "Informe um valor válido."; return; }
+          if (amount > state.balance) { err.textContent = "Valor maior que o saldo disponível."; return; }
+          err.textContent = "";
+          state.balance = Math.round((state.balance - amount) * 100) / 100;
+          entries.unshift({
+            type: "out", title: "Pix solicitado",
+            meta: "Solicitação registrada na demonstração · " + todayLabel(),
+            value: -amount, status: "proc", statusLabel: "Processando"
+          });
+          render();
+          closeModal(document.getElementById("pixModal"));
+          toast("Pix de " + fmt.format(amount) + " solicitado. Demonstração: nenhum valor real foi movimentado.");
+          document.getElementById("pixForm").reset();
+        });
+
+        // Boleto
+        document.getElementById("openBoleto").addEventListener("click", function () {
+          document.getElementById("boletoError").textContent = "";
+          openModal("boletoModal");
+        });
+        document.getElementById("boletoForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var code = document.getElementById("boletoCode").value.replace(/\D/g, "");
+          var amount = parseAmount(document.getElementById("boletoAmount").value);
+          var err = document.getElementById("boletoError");
+          if (code.length < 44) { err.textContent = "Confira a linha digitável: ela parece incompleta."; return; }
+          if (isNaN(amount) || amount <= 0) { err.textContent = "Informe o valor do boleto."; return; }
+          if (amount > state.balance) { err.textContent = "Valor maior que o saldo disponível."; return; }
+          err.textContent = "";
+          state.balance = Math.round((state.balance - amount) * 100) / 100;
+          entries.unshift({
+            type: "out", title: "Pagamento de boleto",
+            meta: "Solicitação registrada na demonstração · " + todayLabel(),
+            value: -amount, status: "proc", statusLabel: "Processando"
+          });
+          render();
+          closeModal(document.getElementById("boletoModal"));
+          toast("Boleto de " + fmt.format(amount) + " enviado para pagamento. Demonstração: nenhum valor real foi movimentado.");
+          document.getElementById("boletoForm").reset();
+        });
+
+        // Copy referral link
+        document.getElementById("copyLink").addEventListener("click", function () {
+          var input = document.getElementById("refLink");
+          function done() { toast("Link de embaixador copiado."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(input.value).then(done, function () {
+              input.select(); document.execCommand("copy"); done();
+            });
+          } else {
+            input.select(); document.execCommand("copy"); done();
+          }
+        });
+
+        // Referral form
+        document.getElementById("refForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var name = document.getElementById("refName").value.trim();
+          var svc = document.getElementById("refService").value;
+          var err = document.getElementById("refError");
+          if (!name) { err.textContent = "Informe o nome do cliente indicado."; return; }
+          err.textContent = "";
+          var li = document.createElement("li");
+          var left = document.createElement("span");
+          var nm = document.createElement("span");
+          nm.className = "who-name"; nm.textContent = name;
+          var sv = document.createElement("span");
+          sv.className = "svc"; sv.textContent = svc;
+          left.appendChild(nm); left.appendChild(sv);
+          var st = document.createElement("span");
+          st.className = "status proc"; st.textContent = "Registrada";
+          li.appendChild(left); li.appendChild(st);
+          var list = document.getElementById("recentList");
+          list.insertBefore(li, list.firstChild);
+          var statEl = document.getElementById("statClients");
+          statEl.textContent = String(parseInt(statEl.textContent, 10) + 1);
+          document.getElementById("refName").value = "";
+          toast("Indicação registrada com o seu código de embaixador.");
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
