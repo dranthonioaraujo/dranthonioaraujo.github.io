@@ -108,6 +108,29 @@
       .step h3 { font-size: 1.08rem; margin: 12px 0 6px; }
       .step p { font-size: 0.92rem; color: var(--muted); }
 
+      /* Fluxo de abertura da conta */
+      .open-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+      .flow-step {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+      }
+      .flow-step .num {
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.3rem;
+        color: var(--tiffany); line-height: 1;
+      }
+      .flow-step h3 { font-size: 0.98rem; margin: 10px 0 5px; }
+      .flow-step p { font-size: 0.88rem; color: var(--muted); }
+      .opened-note {
+        display: none; margin-top: 18px; background: rgba(74, 188, 200, 0.14);
+        border: 1px solid rgba(74, 188, 200, 0.55); color: var(--on-deep);
+        border-radius: 14px; padding: 13px 16px; font-size: 0.9rem;
+      }
+      .opened-note.show { display: block; }
+      .opened-note strong { color: var(--tiffany); }
+      @media (max-width: 900px) { .flow-steps { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 760px) { .open-grid { grid-template-columns: 1fr; } .flow-steps { grid-template-columns: 1fr; } }
+
       /* Section titles */
       .section { padding: 30px 0 6px; }
       .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -434,8 +457,8 @@
         <h1>Empresas vendem, embaixadores indicam, <span class="accent">tudo se acerta aqui dentro</span></h1>
         <p class="lead">Este é o portal da Smart Business, empresa de consultoria e tecnologia: uma fintech de vendas e um centro de networking e construção de vendas. Empresas se cadastram e conectam seus produtos e serviços; embaixadores de vários perfis se cadastram para vender. Os percentuais de comissão se autorregulam entre empresa e embaixador, por produto, e a Smart Business ganha o percentual dela sobre cada operação. O Smart Tax é o produto âncora do portal, a área principal de serviços que os embaixadores vendem. Quem indica recebe a comissão na sua subconta aqui dentro: entra bloqueada, libera a pedido e movimenta sem sair daqui, Pix, boleto, transferência entre embaixadores e compra e venda de stablecoins em poucos toques.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#cadastro-empresa" style="text-decoration:none;">Cadastrar minha empresa</a>
-          <a class="btn btn-deep" href="#cadastro-title" style="text-decoration:none;">Quero ser embaixador</a>
+          <a class="btn btn-primary" href="#abrir-conta" style="text-decoration:none;">Abrir minha conta de embaixador</a>
+          <a class="btn btn-deep" href="#cadastro-empresa" style="text-decoration:none;">Cadastrar minha empresa</a>
         </div>
       </section>
 
@@ -455,6 +478,63 @@
           <h3>Compra, vende e movimenta</h3>
           <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Para outro embaixador, a transferência entre subcontas é instantânea e sem taxa. Pix para fora do portal tem taxa fixa de R$ 8,50 por operação.</p>
         </article>
+      </section>
+
+      <section class="section" id="abrir-conta" aria-labelledby="abrir-title">
+        <div class="section-head">
+          <div>
+            <h2 id="abrir-title">O fluxo da pessoa: um link, uma conta só</h2>
+            <p class="sub">Não existem duas contas. Quem abre a conta como embaixador abre, no mesmo ato, a sua conta corrente dentro do portal: é a subconta individual dele, com número próprio, saldo, extrato e todas as movimentações liberadas desde o primeiro acesso. O fluxo inteiro é o link abaixo mais o formulário de abertura, nada além disso.</p>
+          </div>
+        </div>
+        <div class="open-grid">
+          <div class="panel">
+            <h3>Link de abertura da conta</h3>
+            <p class="desc">É este link que a pessoa recebe, por WhatsApp, e-mail ou onde o portal divulgar. Quem clica cai direto no formulário de abertura desta página. Não precisa de código de convite, não precisa baixar aplicativo e não precisa falar com ninguém antes.</p>
+            <div class="link-box">
+              <input type="text" id="openLink" readonly value="https://smartbusiness.com.br/abra-sua-conta" aria-label="Link de abertura da conta" />
+              <button class="btn btn-deep" id="copyOpenLink" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar link
+              </button>
+            </div>
+            <div class="code-row">Abertura gratuita <code>CONTA CORRENTE + EMBAIXADOR</code></div>
+            <a class="btn btn-primary" href="#cadastro-title" style="text-decoration:none; width:100%; margin-top:18px;">Ir para o formulário de abertura</a>
+          </div>
+          <div class="panel">
+            <h3>O que a pessoa recebe ao abrir</h3>
+            <p class="desc">A conta nasce pronta para usar. Não há uma segunda etapa de ativação: abriu, já tem conta corrente funcionando dentro do portal.</p>
+            <ul class="rule-list" style="margin-top:4px;">
+              <li><span>Quando a conta nasce</span><span>Na hora, ao enviar o formulário</span></li>
+              <li><span>Tipo de conta</span><span>Conta corrente do embaixador, subconta individual com número próprio</span></li>
+              <li><span>Saldo inicial</span><span>R$ 0,00, com extrato aberto e pronto para receber comissões</span></li>
+              <li><span>Já vem liberado</span><span>Pix, boleto, transferência sem taxa entre embaixadores e compra e venda de stablecoins</span></li>
+              <li><span>Link de indicação</span><span>Gerado na abertura, pronto para indicar clientes e ganhar comissão</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow-steps" aria-label="Passo a passo da abertura da conta">
+          <article class="flow-step">
+            <div class="num">1</div>
+            <h3>Acesse o link</h3>
+            <p>A pessoa clica no link de abertura, no celular ou no computador, e cai no formulário desta página.</p>
+          </article>
+          <article class="flow-step">
+            <div class="num">2</div>
+            <h3>Preencha os dados</h3>
+            <p>Nome, e-mail, celular e CPF, e a regra base de comissão dela. Leva cerca de dois minutos.</p>
+          </article>
+          <article class="flow-step">
+            <div class="num">3</div>
+            <h3>Conta criada na hora</h3>
+            <p>Ao enviar, a subconta dela nasce com número próprio, saldo, extrato e movimentações liberadas. O painel abaixo passa a ser a conta dela.</p>
+          </article>
+          <article class="flow-step">
+            <div class="num">4</div>
+            <h3>Use e indique</h3>
+            <p>Com a conta ativa, ela movimenta o saldo por aqui e usa o link pessoal de indicação dela para trazer clientes e receber comissões.</p>
+          </article>
+        </div>
       </section>
 
       <section class="section" id="cadastro-empresa" aria-labelledby="empresa-title">
@@ -541,14 +621,14 @@
       <section class="section" aria-labelledby="cadastro-title">
         <div class="section-head">
           <div>
-            <h2 id="cadastro-title">Cadastro do embaixador e regra de comissão</h2>
-            <p class="sub">É no cadastro que o embaixador registra o percentual base dele. Depois, empresa e embaixador se autorregulam por produto, e a Smart Business retém o percentual dela sobre cada operação.</p>
+            <h2 id="cadastro-title">Abertura da conta do embaixador</h2>
+            <p class="sub">Este é o formulário do fim do fluxo do link de abertura. Ao enviar, a conta corrente do embaixador é criada na hora, já com saldo, extrato e movimentações liberadas no painel abaixo, e a regra base de comissão fica registrada. Depois, empresa e embaixador se autorregulam por produto, e a Smart Business retém o percentual dela sobre cada operação.</p>
           </div>
         </div>
         <div class="cadastro-grid">
           <div class="panel">
-            <h3>Dados do embaixador</h3>
-            <p class="desc">Ao concluir o cadastro, o embaixador passa a ter a subconta dele dentro do portal, que conversa com as subcontas dos outros embaixadores. O percentual base registrado aqui é o ponto de partida: por produto, ele pode aceitar ou negociar o percentual proposto por cada empresa conectada.</p>
+            <h3>Dados para abrir a conta</h3>
+            <p class="desc">Preencha os dados da pessoa. Ao concluir, a conta corrente dela nasce aqui dentro, como subconta individual que conversa com as subcontas dos outros embaixadores, e o painel abaixo passa a mostrar a conta dela, com saldo e extrato. O percentual base registrado aqui é o ponto de partida: por produto, ele pode aceitar ou negociar o percentual proposto por cada empresa conectada.</p>
             <form id="cadForm">
               <div class="form-grid">
                 <div class="field full">
@@ -562,6 +642,10 @@
                 <div class="field">
                   <label for="cadPhone">Celular ou WhatsApp</label>
                   <input type="tel" id="cadPhone" value="(81) 90000-0000" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="cadCpf">CPF</label>
+                  <input type="text" id="cadCpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" />
                 </div>
                 <div class="field">
                   <label for="cadPct">Percentual de comissão (%)</label>
@@ -584,7 +668,7 @@
                 </div>
               </div>
               <p class="form-error" id="cadError"></p>
-              <button class="btn btn-primary" type="submit" style="width:100%;">Salvar cadastro e regra</button>
+              <button class="btn btn-primary" type="submit" style="width:100%;">Abrir minha conta agora</button>
             </form>
           </div>
           <div class="panel">
@@ -611,7 +695,7 @@
         <div class="section-head">
           <div>
             <h2 id="conta-title">Painel do embaixador</h2>
-            <p class="sub">Saldo, extrato de comissões e movimentações da sua conta no portal.</p>
+            <p class="sub">Esta é a conta corrente que nasce na abertura: saldo, extrato de comissões e movimentações da sua conta no portal, liberados desde o primeiro acesso.</p>
           </div>
         </div>
 
@@ -620,11 +704,12 @@
             <div class="who">
               Conta digital do embaixador
               <strong id="accountName">Embaixador Smart Business</strong>
-              <span>Subconta nº 0001 · Programa de Embaixadores · cada cadastro tem a sua subconta no ecossistema</span>
+              <span id="accountSub">Subconta nº 0001 · Programa de Embaixadores · cada cadastro tem a sua subconta no ecossistema</span>
               <span class="acc-rule" id="accountRule">Comissão: 10% residual por pagamento · bloqueio inicial de 15 dias</span>
             </div>
-            <span class="tag">Demonstração</span>
+            <span class="tag" id="accountTag">Demonstração</span>
           </div>
+          <div class="opened-note" id="openedNote" role="status"></div>
           <div class="balance-row">
             <div>
               <div class="balance-label">
@@ -855,7 +940,7 @@
                 Copiar link
               </button>
             </div>
-            <div class="code-row">Seu código de embaixador <code>EMB-DEMO-0142</code></div>
+            <div class="code-row">Seu código de embaixador <code id="refCode">EMB-DEMO-0142</code></div>
             <div class="stats">
               <div class="stat"><div class="v" id="statClients">12</div><div class="l">Clientes indicados</div></div>
               <div class="stat"><div class="v" id="statMonth">R$ 2.310,00</div><div class="l">Comissões no mês</div></div>
@@ -1748,6 +1833,19 @@
           } else { input.select(); document.execCommand("copy"); done(); }
         });
 
+        // Copy account opening link
+        document.getElementById("copyOpenLink").addEventListener("click", function () {
+          var input = document.getElementById("openLink");
+          function done() { toast("Link de abertura da conta copiado. Quem abrir por ele já sai com a conta corrente de embaixador ativa."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(input.value).then(done, function () {
+              input.select(); document.execCommand("copy"); done();
+            });
+          } else {
+            input.select(); document.execCommand("copy"); done();
+          }
+        });
+
         // Copy referral link
         document.getElementById("copyLink").addEventListener("click", function () {
           var input = document.getElementById("refLink");
@@ -1877,6 +1975,8 @@
           var err = document.getElementById("cadError");
           if (!name) { err.textContent = "Informe o nome do embaixador."; return; }
           if (!email || email.indexOf("@") < 1) { err.textContent = "Informe um e-mail válido para o cadastro."; return; }
+          var cpf = document.getElementById("cadCpf").value.replace(/\D/g, "");
+          if (cpf.length !== 11) { err.textContent = "Informe um CPF válido, com 11 dígitos, para abrir a conta."; return; }
           if (isNaN(pct) || pct <= 0 || pct > 100) { err.textContent = "Informe um percentual de comissão entre 0 e 100."; return; }
           err.textContent = "";
           rule.name = name;
@@ -1885,8 +1985,26 @@
           rule.type = document.getElementById("cadType").value;
           rule.days = parseInt(document.getElementById("cadDays").value, 10);
           renderRule();
+          // Abertura da conta: a subconta nasce na hora, com saldo, extrato e link de indicação
+          var acctNum = String(Math.floor(1000 + Math.random() * 9000));
+          document.getElementById("accountSub").textContent =
+            "Subconta nº " + acctNum + " · Conta corrente do embaixador · aberta pelo link de abertura em " + todayLabel();
+          document.getElementById("accountTag").textContent = "Conta aberta";
+          var openedNote = document.getElementById("openedNote");
+          openedNote.innerHTML = "<strong>Conta aberta agora.</strong> Saldo, extrato e movimentações já estão liberados nesta conta. Na conta real, ela nasce com saldo de R$ 0,00 e extrato vazio, pronto para receber comissões. Os valores exibidos neste painel são os de exemplo da demonstração.";
+          openedNote.classList.add("show");
+          var newCode = "EMB-" + acctNum;
+          document.getElementById("refCode").textContent = newCode;
+          document.getElementById("refLink").value = "https://smartbusiness.com.br/indique/" + newCode;
+          entries.unshift({
+            type: "in", title: "Abertura de conta corrente de embaixador",
+            meta: "Conta criada pelo link de abertura · subconta nº " + acctNum + " · " + todayLabel(),
+            value: 0, amountLabel: "R$ 0,00", status: "ok", statusLabel: "Conta ativa"
+          });
           renderClients();
-          toast("Cadastro salvo: " + name + " agora é embaixador com comissão de " + rule.pctDisplay + "% " + (rule.type === "residual" ? "residual" : "única") + ". Demonstração: nada foi gravado em servidor.");
+          render();
+          toast("Conta aberta: bem-vindo, " + name + ". Sua subconta nº " + acctNum + " já está ativa, com saldo, extrato e seu link de indicação liberados. Demonstração: nada foi gravado em servidor.");
+          document.querySelector(".account").scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         renderRule();
