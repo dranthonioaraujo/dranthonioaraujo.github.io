@@ -287,6 +287,29 @@
       .crypto-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
       @media (max-width: 480px) { .coin-grid { grid-template-columns: 1fr; } .coin-btn { text-align: left; padding: 12px 14px; min-height: 52px; } .coin-btn .nm { display: inline; margin-left: 6px; } }
 
+      /* Crypto wallet / Binance */
+      .wallet-status { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
+      .pill { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); }
+      .pill .dot { width:8px; height:8px; border-radius:50%; background:var(--positive); flex:none; }
+      .pill.warn .dot { background:var(--warning); }
+      .holdings { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      .holding { background:var(--surface-2); border-radius:16px; padding:18px; }
+      .holding .sym { font-family:"Sora",sans-serif; font-weight:800; font-size:1.15rem; }
+      .holding .nm { font-size:.8rem; color:var(--muted); }
+      .holding .amt { font-family:"Sora",sans-serif; font-weight:800; font-size:1.35rem; margin-top:10px; }
+      .holding .brl { font-size:.84rem; color:var(--muted); margin-top:2px; }
+      .wallet-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+      .net-table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:8px; }
+      .net-table th, .net-table td { text-align:left; padding:10px 8px; border-top:1px solid var(--line); vertical-align:top; }
+      .net-table th { color:var(--muted); font-size:.76rem; text-transform:uppercase; letter-spacing:.05em; border-top:none; }
+      .addr-box { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+      .addr-box input { flex:1; min-width:200px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); color:var(--ink); padding:12px 14px; font-size:.82rem; min-height:48px; word-break:break-all; }
+      .cmd-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+      .cmd { border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--surface); }
+      .cmd strong { display:block; font-size:.92rem; margin-bottom:4px; }
+      .cmd p { font-size:.84rem; color:var(--muted); }
+      @media (max-width:760px){ .holdings,.cmd-grid{grid-template-columns:1fr;} .net-wrap{overflow:hidden;} .net-table th:nth-child(3),.net-table td:nth-child(3){display:none;} }
+
       /* How it works note */
       .note {
         margin: 26px 0 40px; background: var(--surface-2); border-radius: var(--radius);
@@ -380,8 +403,8 @@
         </article>
         <article class="step">
           <div class="num">03</div>
-          <h3>Recebe</h3>
-          <p>A comissão entra bloqueada na conta. Você solicita a liberação e, com o saldo liberado, faz um Pix para a sua conta, paga os seus boletos ou compra stablecoins em dólar e euro direto daqui.</p>
+          <h3>Recebe e movimenta</h3>
+          <p>A comissão entra bloqueada na conta. Você solicita a liberação e, com o saldo liberado, faz um Pix, paga boletos ou compra stablecoins. O saldo em cripto fica na sua carteira ligada à Binance e você pode transferir para outra carteira na rede blockchain quando quiser.</p>
         </article>
       </section>
 
@@ -527,6 +550,52 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="cripto-title">
+        <div class="section-head">
+          <div>
+            <h2 id="cripto-title">Carteira cripto ligada à Binance</h2>
+            <p class="sub">Alternativa ao Pix: em vez de sacar em reais, o embaixador compra stablecoin, mantém o saldo aqui e transfere para outra carteira quando quiser sair.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="wallet-status">
+            <span class="pill"><span class="dot"></span> Ligação com a Binance: conectada (demonstração)</span>
+            <span class="pill"><span class="dot"></span> Redes blockchain: operacionais</span>
+            <span class="pill warn"><span class="dot"></span> Saque real: só com aprovação e confirmação na rede</span>
+          </div>
+          <p class="desc">A compra é executada via Binance a partir da conta da plataforma e o ativo cai primeiro nesta carteira interna do embaixador. Daqui ele usa os comandos abaixo para depositar, transferir ou sacar. Nada é custódia definitiva do portal: a saída para uma carteira externa é sempre uma opção.</p>
+
+          <div class="holdings" id="holdingList" aria-live="polite"></div>
+
+          <div class="wallet-actions">
+            <button class="btn btn-primary" type="button" id="openCrypto2">Comprar stablecoin</button>
+            <button class="btn btn-deep" type="button" id="openTransfer">Transferir para outra carteira</button>
+            <button class="btn btn-cancel" type="button" id="openReceive" style="border:1px solid var(--line);">Receber / Gerar endereço</button>
+          </div>
+
+          <div class="cmd-grid" aria-label="Comandos da carteira">
+            <div class="cmd"><strong>1 · Gerar endereço de depósito</strong><p>Escolhe a moeda e a rede e recebe o endereço da Binance para depositar naquela rede específica.</p></div>
+            <div class="cmd"><strong>2 · Transferir / Sacar (Withdraw)</strong><p>Escolhe moeda, rede e endereço de destino, confere a taxa da rede e confirma. É o comando de saída para outra conta ou carteira.</p></div>
+            <div class="cmd"><strong>3 · Acompanhar na rede</strong><p>Após a confirmação, a transferência gera um identificador (TxID) e entra no extrato para acompanhamento no explorador da rede.</p></div>
+          </div>
+
+          <h3 style="margin-top:24px; font-size:1rem;">Redes disponíveis e estabilidade</h3>
+          <p class="desc" style="margin-bottom:6px;">Stablecoin não é uma rede só. USDT, USDC e EURC <strong>não circulam na rede do Bitcoin</strong>: circulam em redes como TRON, Ethereum, BNB Chain e Solana. A rede escolhida na saída precisa ser exatamente a mesma rede do endereço de destino, senão o valor se perde. Por isso o sistema trava a lista de redes por moeda e mostra a taxa antes de confirmar.</p>
+          <div class="net-wrap">
+            <table class="net-table">
+              <thead><tr><th>Rede</th><th>Moedas</th><th>Tempo típico</th><th>Taxa de rede (demo)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>TRON (TRC20)</strong></td><td>USDT</td><td>± 1 min</td><td>1,00 USDT</td></tr>
+                <tr><td><strong>Ethereum (ERC20)</strong></td><td>USDT · USDC · EURC</td><td>± 3 a 10 min</td><td>4,00 na moeda</td></tr>
+                <tr><td><strong>BNB Smart Chain (BEP20)</strong></td><td>USDT · USDC</td><td>± 1 min</td><td>0,50 na moeda</td></tr>
+                <tr><td><strong>Solana</strong></td><td>USDT · USDC · EURC</td><td>± 1 min</td><td>0,30 na moeda</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="crypto-note">Demonstração: saldos, taxas e tempos são valores de referência para testar o fluxo. Nenhuma ordem, depósito ou saque real é executado nesta página e nenhum ativo real é custodiado aqui. Na operação real, cada transferência exige confirmação do embaixador, endereço conferido e aprovação conforme a regra definida por Anthonio para a Binance.</p>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="clientes-title">
         <div class="section-head">
           <div>
@@ -657,7 +726,7 @@
     <div class="modal-backdrop" id="cryptoModal" role="dialog" aria-modal="true" aria-labelledby="cryptoTitle">
       <div class="modal">
         <h3 id="cryptoTitle">Comprar criptomoeda</h3>
-        <p class="modal-sub">Só stablecoins, lastreadas em dólar ou euro. Na operação real, a ordem é executada via API da Binance, a partir da conta da plataforma, e o ativo é enviado para a sua carteira.</p>
+        <p class="modal-sub">Só stablecoins, lastreadas em dólar ou euro. A ordem é executada via Binance, a partir da conta da plataforma, e o ativo cai na sua carteira cripto aqui do portal. Depois, você transfere para outra carteira pela rede que escolher.</p>
         <p class="avail">Saldo disponível: <strong id="cryptoAvail">R$ 4.280,50</strong></p>
         <form id="cryptoForm">
           <div class="field">
@@ -684,15 +753,86 @@
             <div class="frow"><span>Valor líquido convertido</span><span id="cryptoNet">R$ 0,00</span></div>
             <div class="frow total"><span>Você recebe (estimativa)</span><span id="cryptoQty">0,00 USDT</span></div>
           </div>
-          <div class="field">
-            <label for="cryptoWallet">Endereço da sua carteira</label>
-            <input type="text" id="cryptoWallet" placeholder="Cole o endereço da carteira de destino" autocomplete="off" />
-          </div>
-          <p class="crypto-note">A taxa de 1,5% é a remuneração da plataforma pela conversão e pelo envio. Cotação exibida é de referência da demonstração. Na operação real, vale a cotação da Binance no momento da ordem. Confira o endereço com atenção: transferência de cripto não tem estorno.</p>
+          <p class="crypto-note">A taxa de 1,5% é a remuneração da plataforma pela conversão. Cotação exibida é de referência da demonstração. Na operação real, vale a cotação da Binance no momento da ordem. A compra credita a sua carteira interna: a transferência para fora é um comando separado, na seção Carteira cripto, com escolha de rede.</p>
           <p class="form-error" id="cryptoError"></p>
           <div class="modal-actions">
             <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
             <button class="btn btn-primary" type="submit">Confirmar compra</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Transfer modal -->
+    <div class="modal-backdrop" id="transferModal" role="dialog" aria-modal="true" aria-labelledby="transferTitle">
+      <div class="modal">
+        <h3 id="transferTitle">Transferir stablecoin</h3>
+        <p class="modal-sub">Comando de saída (withdraw) via Binance: o valor sai da sua carteira aqui do portal para outra conta ou carteira, na rede blockchain escolhida.</p>
+        <form id="transferForm">
+          <div class="field">
+            <label>Moeda</label>
+            <div class="coin-grid" role="group" aria-label="Moeda da transferência">
+              <button type="button" class="coin-btn t-coin active" data-tcoin="USDT"><span class="sym">USDT</span><span class="nm">Tether · dólar</span></button>
+              <button type="button" class="coin-btn t-coin" data-tcoin="USDC"><span class="sym">USDC</span><span class="nm">USD Coin · dólar</span></button>
+              <button type="button" class="coin-btn t-coin" data-tcoin="EURC"><span class="sym">EURC</span><span class="nm">Euro Coin · euro</span></button>
+            </div>
+          </div>
+          <p class="avail">Saldo nesta moeda: <strong id="transferAvail">0,00 USDT</strong></p>
+          <div class="field">
+            <label for="transferNetwork">Rede blockchain</label>
+            <select id="transferNetwork"></select>
+          </div>
+          <div class="field">
+            <label for="transferAddress">Endereço da carteira de destino</label>
+            <input type="text" id="transferAddress" placeholder="Cole o endereço na mesma rede escolhida acima" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="transferAmount">Quantidade a transferir</label>
+            <input type="text" id="transferAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" />
+          </div>
+          <div class="fee-box" aria-live="polite">
+            <div class="frow"><span>Taxa da rede</span><span id="transferFee">1,00 USDT</span></div>
+            <div class="frow"><span>Total debitado da carteira</span><span id="transferDebit">0,00 USDT</span></div>
+            <div class="frow total"><span>Destino recebe (estimativa)</span><span id="transferNet">0,00 USDT</span></div>
+          </div>
+          <p class="crypto-note">Confira moeda, rede e endereço antes de confirmar: se a rede do destino for diferente da rede escolhida, o valor pode se perder e transferência em blockchain não tem estorno. A rede do Bitcoin não é usada para estas stablecoins.</p>
+          <p class="form-error" id="transferError"></p>
+          <div class="modal-actions">
+            <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
+            <button class="btn btn-primary" type="submit">Confirmar transferência</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Receive modal -->
+    <div class="modal-backdrop" id="receiveModal" role="dialog" aria-modal="true" aria-labelledby="receiveTitle">
+      <div class="modal">
+        <h3 id="receiveTitle">Receber / Depositar</h3>
+        <p class="modal-sub">Gere o endereço de depósito da sua carteira ligada à Binance. Deposite somente a moeda e a rede selecionadas.</p>
+        <form id="receiveForm">
+          <div class="field">
+            <label>Moeda</label>
+            <div class="coin-grid" role="group" aria-label="Moeda do depósito">
+              <button type="button" class="coin-btn r-coin active" data-rcoin="USDT"><span class="sym">USDT</span><span class="nm">Tether · dólar</span></button>
+              <button type="button" class="coin-btn r-coin" data-rcoin="USDC"><span class="sym">USDC</span><span class="nm">USD Coin · dólar</span></button>
+              <button type="button" class="coin-btn r-coin" data-rcoin="EURC"><span class="sym">EURC</span><span class="nm">Euro Coin · euro</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="receiveNetwork">Rede blockchain</label>
+            <select id="receiveNetwork"></select>
+          </div>
+          <div class="field">
+            <label>Endereço de depósito (demonstração)</label>
+            <div class="addr-box">
+              <input type="text" id="receiveAddress" readonly value="" aria-label="Endereço de depósito" />
+              <button class="btn btn-deep" type="button" id="copyAddress">Copiar endereço</button>
+            </div>
+          </div>
+          <p class="crypto-note">Endereço de demonstração, gerado só para testar o fluxo: não deposite valores reais nele. Na operação real, o endereço é gerado pela Binance para a moeda e a rede escolhidas e cada rede tem um endereço próprio.</p>
+          <div class="modal-actions">
+            <button class="btn btn-primary" type="button" data-close style="flex:1;">Entendi</button>
           </div>
         </form>
       </div>
@@ -809,7 +949,7 @@
               '<div class="entry-icon">' + (e.type === "in" ? iconIn : iconOut) + "</div>" +
               '<div class="entry-main"><div class="entry-title"></div><div class="entry-meta"></div></div>' +
               '<div class="entry-side"><div class="entry-value' + (e.type === "in" ? " in" : "") + '">' +
-              (state.hidden ? "R$ ••••••" : sign + fmt.format(Math.abs(e.value))) +
+              (state.hidden ? "••••••" : (e.amountLabel ? e.amountLabel : sign + fmt.format(Math.abs(e.value)))) +
               '</div><span class="status ' + e.status + '">' + e.statusLabel + "</span></div>";
             row.querySelector(".entry-title").textContent = e.title;
             row.querySelector(".entry-meta").textContent = e.meta;
@@ -838,6 +978,7 @@
         document.getElementById("eyeBtn").addEventListener("click", function () {
           state.hidden = !state.hidden;
           render();
+          if (typeof renderHoldings === "function") renderHoldings();
         });
 
         // Filters
@@ -991,26 +1132,169 @@
         });
         document.getElementById("cryptoForm").addEventListener("submit", function (ev) {
           ev.preventDefault();
-          var wallet = document.getElementById("cryptoWallet").value.trim();
           var s = updateCryptoSummary();
           var err = document.getElementById("cryptoError");
           if (isNaN(s.amount) || s.amount <= 0) { err.textContent = "Informe um valor válido para a compra."; return; }
           if (s.amount > state.balance) { err.textContent = "Valor maior que o saldo disponível."; return; }
-          if (wallet.length < 12) { err.textContent = "Confira o endereço da carteira: ele parece incompleto."; return; }
           err.textContent = "";
           state.balance = Math.round((state.balance - s.amount) * 100) / 100;
+          cryptoHoldings[selectedCoin] = Math.round((cryptoHoldings[selectedCoin] + s.qty) * 100) / 100;
           entries.unshift({
             type: "out", title: "Compra de stablecoin · " + selectedCoin,
-            meta: "Ordem via Binance registrada na demonstração · taxa de 1,5% · " + todayLabel(),
+            meta: "Ordem via Binance na demonstração · creditada na carteira cripto do portal · taxa de 1,5% · " + todayLabel(),
             value: -s.amount, status: "proc", statusLabel: "Processando"
           });
+          entries.unshift({
+            type: "in", title: "Crédito em carteira · " + selectedCoin,
+            meta: qtyFmt.format(s.qty) + " " + selectedCoin + " disponíveis para transferir · " + todayLabel(),
+            value: 0, amountLabel: "+ " + qtyFmt.format(s.qty) + " " + selectedCoin, status: "proc", statusLabel: "Na carteira"
+          });
           render();
+          renderHoldings();
           closeModal(document.getElementById("cryptoModal"));
-          toast("Compra de " + qtyFmt.format(s.qty) + " " + selectedCoin + " solicitada. Demonstração: nenhum valor real foi movimentado e nenhuma ordem foi enviada à Binance.");
+          toast("Compra de " + qtyFmt.format(s.qty) + " " + selectedCoin + " creditada na sua carteira cripto. Demonstração: nenhuma ordem real foi enviada à Binance.");
           document.getElementById("cryptoForm").reset();
           document.querySelectorAll("[data-coin]").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-coin") === "USDT"); });
           selectedCoin = "USDT";
           updateCryptoSummary();
+        });
+
+        // Carteira cripto: saldos, redes, transferência e depósito
+        var cryptoHoldings = { USDT: 1240.50, USDC: 380.00, EURC: 150.00 };
+        var coinNames = { USDT: "Tether · dólar", USDC: "USD Coin · dólar", EURC: "Euro Coin · euro" };
+        var networksByCoin = {
+          USDT: [
+            { id: "TRC20", label: "TRON (TRC20)", fee: 1.00 },
+            { id: "ERC20", label: "Ethereum (ERC20)", fee: 4.00 },
+            { id: "BEP20", label: "BNB Smart Chain (BEP20)", fee: 0.50 },
+            { id: "SOL", label: "Solana", fee: 0.30 }
+          ],
+          USDC: [
+            { id: "ERC20", label: "Ethereum (ERC20)", fee: 4.00 },
+            { id: "BEP20", label: "BNB Smart Chain (BEP20)", fee: 0.50 },
+            { id: "SOL", label: "Solana", fee: 0.30 }
+          ],
+          EURC: [
+            { id: "ERC20", label: "Ethereum (ERC20)", fee: 4.00 },
+            { id: "SOL", label: "Solana", fee: 0.30 }
+          ]
+        };
+        function renderHoldings() {
+          var wrap = document.getElementById("holdingList");
+          if (!wrap) return;
+          wrap.innerHTML = "";
+          Object.keys(cryptoHoldings).forEach(function (sym) {
+            var amt = cryptoHoldings[sym];
+            var brl = amt * cryptoRates[sym];
+            var div = document.createElement("div");
+            div.className = "holding";
+            div.innerHTML = '<div class="sym">' + sym + '</div><div class="nm">' + coinNames[sym] + '</div><div class="amt">' + (state.hidden ? "••••••" : qtyFmt.format(amt) + " " + sym) + '</div><div class="brl">' + (state.hidden ? "" : "≈ " + fmt.format(brl) + " pela cotação de referência") + "</div>";
+            wrap.appendChild(div);
+          });
+        }
+        function fillNetworks(selectEl, coin) {
+          selectEl.innerHTML = "";
+          networksByCoin[coin].forEach(function (n) {
+            var o = document.createElement("option");
+            o.value = n.id; o.textContent = n.label + " · taxa " + qtyFmt.format(n.fee) + " " + coin;
+            selectEl.appendChild(o);
+          });
+        }
+        function currentNetwork(selectEl, coin) {
+          var list = networksByCoin[coin];
+          for (var i = 0; i < list.length; i++) if (list[i].id === selectEl.value) return list[i];
+          return list[0];
+        }
+        // Transfer
+        var transferCoin = "USDT";
+        var tNetworkEl = document.getElementById("transferNetwork");
+        function updateTransfer() {
+          var net = currentNetwork(tNetworkEl, transferCoin);
+          var amount = parseAmount(document.getElementById("transferAmount").value);
+          if (isNaN(amount) || amount < 0) amount = 0;
+          var debit = amount > 0 ? amount + net.fee : 0;
+          var netRecv = amount;
+          document.getElementById("transferAvail").textContent = qtyFmt.format(cryptoHoldings[transferCoin]) + " " + transferCoin;
+          document.getElementById("transferFee").textContent = qtyFmt.format(net.fee) + " " + transferCoin + " · " + net.label;
+          document.getElementById("transferDebit").textContent = qtyFmt.format(debit) + " " + transferCoin;
+          document.getElementById("transferNet").textContent = qtyFmt.format(netRecv) + " " + transferCoin;
+          return { amount: amount, fee: net.fee, debit: debit, net: net };
+        }
+        fillNetworks(tNetworkEl, transferCoin);
+        document.querySelectorAll("[data-tcoin]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            document.querySelectorAll("[data-tcoin]").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            transferCoin = b.getAttribute("data-tcoin");
+            fillNetworks(tNetworkEl, transferCoin);
+            updateTransfer();
+          });
+        });
+        tNetworkEl.addEventListener("change", updateTransfer);
+        document.getElementById("transferAmount").addEventListener("input", updateTransfer);
+        document.getElementById("openTransfer").addEventListener("click", function () {
+          document.getElementById("transferError").textContent = "";
+          updateTransfer();
+          openModal("transferModal");
+        });
+        var openCrypto2 = document.getElementById("openCrypto2");
+        if (openCrypto2) openCrypto2.addEventListener("click", function () {
+          document.getElementById("cryptoError").textContent = "";
+          updateCryptoSummary();
+          openModal("cryptoModal");
+        });
+        document.getElementById("transferForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var addr = document.getElementById("transferAddress").value.trim();
+          var s = updateTransfer();
+          var err = document.getElementById("transferError");
+          if (isNaN(s.amount) || s.amount <= 0) { err.textContent = "Informe a quantidade a transferir."; return; }
+          if (addr.length < 20) { err.textContent = "Confira o endereço de destino: ele parece incompleto para esta rede."; return; }
+          if (s.debit > cryptoHoldings[transferCoin]) { err.textContent = "Saldo insuficiente nesta moeda: a transferência soma a quantidade mais a taxa da rede (" + qtyFmt.format(s.debit) + " " + transferCoin + ")."; return; }
+          err.textContent = "";
+          cryptoHoldings[transferCoin] = Math.round((cryptoHoldings[transferCoin] - s.debit) * 100) / 100;
+          var txid = "demo-" + Math.random().toString(36).slice(2, 10);
+          entries.unshift({
+            type: "out", title: "Transferência de " + transferCoin + " · " + s.net.label,
+            meta: "Saque via Binance na demonstração · TxID " + txid + " · destino " + addr.slice(0, 8) + "…" + addr.slice(-6) + " · " + todayLabel(),
+            value: 0, amountLabel: "− " + qtyFmt.format(s.debit) + " " + transferCoin, status: "proc", statusLabel: "Em processamento na rede"
+          });
+          render();
+          renderHoldings();
+          closeModal(document.getElementById("transferModal"));
+          toast("Transferência de " + qtyFmt.format(s.amount) + " " + transferCoin + " pela rede " + s.net.label + " registrada. TxID de demonstração: " + txid + ". Nenhum valor real saiu.");
+          document.getElementById("transferForm").reset();
+          updateTransfer();
+        });
+        // Receive
+        var receiveCoin = "USDT";
+        var rNetworkEl = document.getElementById("receiveNetwork");
+        function demoAddress(coin, netId) {
+          var prefixes = { TRC20: "TDemoABLAW", ERC20: "0xDemoABLAW", BEP20: "0xDemoABLAW", SOL: "DemoABLAW" };
+          return (prefixes[netId] || "Demo") + coin + netId + "0142DemonstracaoNaoUsar";
+        }
+        function updateReceive() {
+          document.getElementById("receiveAddress").value = demoAddress(receiveCoin, rNetworkEl.value);
+        }
+        fillNetworks(rNetworkEl, receiveCoin);
+        updateReceive();
+        document.querySelectorAll("[data-rcoin]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            document.querySelectorAll("[data-rcoin]").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            receiveCoin = b.getAttribute("data-rcoin");
+            fillNetworks(rNetworkEl, receiveCoin);
+            updateReceive();
+          });
+        });
+        rNetworkEl.addEventListener("change", updateReceive);
+        document.getElementById("openReceive").addEventListener("click", function () { updateReceive(); openModal("receiveModal"); });
+        document.getElementById("copyAddress").addEventListener("click", function () {
+          var input = document.getElementById("receiveAddress");
+          function done() { toast("Endereço de demonstração copiado."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(input.value).then(done, function () { input.select(); document.execCommand("copy"); done(); });
+          } else { input.select(); document.execCommand("copy"); done(); }
         });
 
         // Copy referral link
@@ -1101,6 +1385,8 @@
 
         renderRule();
         render();
+        renderHoldings();
+        updateTransfer();
       })();
     </script>
   </body>
