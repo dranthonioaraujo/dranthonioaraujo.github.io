@@ -307,6 +307,26 @@
       .rule-list li span:last-child { font-weight: 700; text-align: right; }
       .account .who .acc-rule { display: block; margin-top: 5px; color: var(--tiffany); font-weight: 700; font-size: 0.85rem; }
 
+      /* Hero first: dual opening */
+      .hero-first { padding-top: 36px; }
+      .hero-first h1 { max-width: 760px; }
+      .dual-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+      .cta-card { border-radius: 22px; padding: 26px; display: flex; flex-direction: column; }
+      .cta-card.ambassador { background: linear-gradient(135deg, var(--ink-deep) 0%, var(--deep) 100%); color: var(--on-deep); box-shadow: var(--shadow); }
+      .cta-card.company { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); }
+      .cta-tag { display: inline-flex; align-self: flex-start; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; margin-bottom: 16px; }
+      .ambassador .cta-tag { background: var(--tiffany); color: var(--ink-deep); }
+      .company .cta-tag { background: var(--surface-2); color: var(--deep); border: 1px solid var(--line); }
+      @media (prefers-color-scheme: dark) { .company .cta-tag { color: var(--tiffany); } }
+      .cta-card h2 { font-size: 1.45rem; line-height: 1.2; margin-bottom: 10px; }
+      .cta-card p { font-size: 0.97rem; line-height: 1.55; }
+      .ambassador p { color: var(--on-deep-muted); }
+      .company p { color: var(--muted); }
+      .cta-card .btn { margin-top: 20px; width: 100%; }
+      .cta-card .cta-note { font-size: 0.82rem; margin-top: 12px; text-align: center; }
+      .hero-foot { margin-top: 18px; font-size: 0.9rem; color: var(--muted); max-width: 760px; }
+      @media (max-width: 760px) { .dual-cta { grid-template-columns: 1fr; } .cta-card { padding: 22px; } }
+
       /* Hero actions + Empresas */
       .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
       .company-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
@@ -490,32 +510,30 @@
     </div>
 
     <main class="wrap">
-      <section class="hero">
-        <p class="kicker">Smart Business · Fintech de vendas · Portal de Embaixadores e Empresas</p>
-        <h1>Empresas vendem, embaixadores indicam, <span class="accent">tudo se acerta aqui dentro</span></h1>
-        <p class="lead">Este é o portal da Smart Business, empresa de consultoria e tecnologia: uma fintech de vendas e um centro de networking e construção de vendas. Empresas se cadastram e conectam seus produtos e serviços; embaixadores de vários perfis se cadastram para vender. Os percentuais de comissão se autorregulam entre empresa e embaixador, por produto, e a Smart Business ganha o percentual dela sobre cada operação. O Smart Tax é o produto âncora do portal, a área principal de serviços que os embaixadores vendem. Quem indica recebe a comissão na sua subconta aqui dentro: entra bloqueada, libera a pedido e movimenta sem sair daqui, Pix, boleto, transferência entre embaixadores e compra e venda de stablecoins em poucos toques.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#abrir-conta" style="text-decoration:none;">Abrir minha conta de embaixador</a>
-          <a class="btn btn-deep" href="#cadastro-empresa" style="text-decoration:none;">Cadastrar minha empresa</a>
-        </div>
-      </section>
+      <section class="hero hero-first">
+        <p class="kicker">Smart Business · Primeira coisa: abra sua conta</p>
+        <h1>Abra sua conta. <span class="accent">O resto começa aqui.</span></h1>
+        <p class="lead">Sem conta, ninguém recebe comissão e nenhuma empresa vende com a rede. Escolha a sua porta abaixo e abra agora. O fluxo e o formulário vêm logo em seguida, nesta mesma página.</p>
 
-      <section class="steps" aria-label="Como funciona o programa">
-        <article class="step">
-          <div class="num">01</div>
-          <h3>Indica</h3>
-          <p>Compartilhe seu link de embaixador. Quando um cliente indicado contrata um produto ou serviço conectado ao portal, começando pelo Smart Tax, o produto âncora da Smart Business, a indicação fica registrada na sua conta.</p>
-        </article>
-        <article class="step">
-          <div class="num">02</div>
-          <h3>Acompanha</h3>
-          <p>Cada comissão aparece no seu extrato, com o serviço contratado, a data e o status. Você sabe exatamente o que entrou e o que ainda vai liberar.</p>
-        </article>
-        <article class="step">
-          <div class="num">03</div>
-          <h3>Compra, vende e movimenta</h3>
-          <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Para outro embaixador, a transferência entre subcontas é instantânea e sem taxa. Pix para fora do portal tem taxa fixa de R$ 8,50 por operação.</p>
-        </article>
+        <div class="dual-cta" aria-label="Abra sua conta como embaixador ou como empresa">
+          <article class="cta-card ambassador">
+            <span class="cta-tag">Para você · Embaixador</span>
+            <h2>Abra sua conta, torne-se embaixador</h2>
+            <p>Tenha várias empresas lhe pagando comissão. Você indica, as empresas conectadas vendem, e a comissão cai na sua subconta aqui dentro. Entra bloqueada, libera a seu pedido e você movimenta por Pix, boleto, transferência entre embaixadores e stablecoins, sem sair do portal.</p>
+            <a class="btn btn-primary" href="#abrir-conta" style="text-decoration:none;">Abrir minha conta de embaixador</a>
+            <p class="cta-note">Abertura gratuita. Fluxo e formulário logo abaixo.</p>
+          </article>
+
+          <article class="cta-card company">
+            <span class="cta-tag">Para sua empresa · Na Smart</span>
+            <h2>Abra sua conta na Smart</h2>
+            <p>Tenha vários embaixadores representando seu produto. Cadastre sua empresa, conecte o que você vende e a rede passa a indicar para você. Você propõe a comissão por produto, o embaixador aceita ou negocia, e a Smart Business retém o percentual dela sobre cada operação.</p>
+            <a class="btn btn-deep" href="#cadastro-empresa" style="text-decoration:none;">Abrir conta da minha empresa</a>
+            <p class="cta-note">Cadastro da empresa mais abaixo, na seção Para empresas.</p>
+          </article>
+        </div>
+
+        <p class="hero-foot">Smart Business, empresa de consultoria e tecnologia. Fintech de vendas e centro de networking. O Smart Tax é o produto âncora do portal, e outras empresas conectam seus produtos e serviços na mesma prateleira.</p>
       </section>
 
       <section class="section" id="abrir-conta" aria-labelledby="abrir-title">
@@ -601,153 +619,6 @@
             <span class="nature">Parceiro Asaas</span> <span class="nature reg">Regulatório</span>
           </article>
         </div>
-      </section>
-
-      <section class="section" aria-labelledby="bench-title">
-        <div class="section-head">
-          <div>
-            <h2 id="bench-title">Benchmark: como as fintechs abrem e o que o Banco Central exige</h2>
-            <p class="sub">Leitura feita em 19/12/2026, em páginas oficiais das instituições e nos textos das normas. Onde a fonte oficial diverge ou não foi localizada, isso está dito na própria linha, sem completar com suposição.</p>
-          </div>
-        </div>
-        <div class="open-grid">
-          <div class="panel bench-wrap">
-            <h3>O padrão de mercado: Inter e Mercado Pago</h3>
-            <p class="desc">A sequência confirmada nas páginas oficiais é a mesma nas duas: dados cadastrais, validação de contato por código, documento com foto, selfie ou prova de vida, revisão, análise e conta ativa. O que muda é o que cada uma simplifica.</p>
-            <table class="bench-table">
-              <thead><tr><th>Item</th><th>Inter (oficial)</th><th>Mercado Pago (oficial)</th></tr></thead>
-              <tbody>
-                <tr><td data-h="Item">Identificação inicial</td><td data-h="Inter">Nome, CPF e nascimento</td><td data-h="Mercado Pago">CPF ou CNPJ, nome e nascimento</td></tr>
-                <tr><td data-h="Item">Validação de contato</td><td data-h="Inter">Sim, validar e-mail e celular</td><td data-h="Mercado Pago">Sim, códigos por e-mail e celular</td></tr>
-                <tr><td data-h="Item">Documento com foto</td><td data-h="Inter">Sim no fluxo completo. Não no fluxo simplificado, só com selfie</td><td data-h="Mercado Pago">Sim, frente e verso pelo app</td></tr>
-                <tr><td data-h="Item">Selfie ou prova de vida</td><td data-h="Inter">Sim, nos dois fluxos</td><td data-h="Mercado Pago">Sim, tirada no app no cadastro</td></tr>
-                <tr><td data-h="Item">Comprovante de endereço</td><td data-h="Inter">Sim no fluxo completo, aceita em nome de terceiros</td><td data-h="Mercado Pago">Não consta na página principal. Outra página oficial da própria instituição o lista, então as páginas divergem: trate como pode ser pedido</td></tr>
-                <tr><td data-h="Item">Prazo de análise divulgado</td><td data-h="Inter">Até 3 dias úteis para pessoa física e 2 para pessoa jurídica. No fluxo simplificado, validação em até 5 minutos</td><td data-h="Mercado Pago">Validação em minutos, podendo levar algumas horas com revisão manual</td></tr>
-                <tr><td data-h="Item">Liberado ao aprovar</td><td data-h="Inter">Número da conta, chaves Pix e cartão virtual</td><td data-h="Mercado Pago">Pix, transferências e cartão virtual</td></tr>
-                <tr><td data-h="Item">Fica para depois</td><td data-h="Inter">Cartão físico e crédito, que é análise separada, em até 48 horas</td><td data-h="Mercado Pago">Crédito, sem detalhamento na página lida</td></tr>
-              </tbody>
-            </table>
-            <p class="desc" style="margin-top:14px;">Duas ressalvas honestas do benchmark. Primeira: o próprio Inter publica dois fluxos que se contradizem sobre documento e comprovante, o completo e o simplificado só com selfie e validação em bases oficiais. A leitura correta não é copiar uma lista única, e sim copiar o princípio: camadas por risco e por limite, que a regulação admite como qualificação simplificada com limites de saldo e de aportes. Segunda: do Nubank, nenhuma página oficial com o passo a passo foi localizada nesta pesquisa, só páginas de terceiros. Ordem, comprovante e prazo do Nubank ficam como não confirmados e não entram neste fluxo como fato.</p>
-            <ul class="src-list">
-              <li>Inter, abertura rápida de conta: <a href="https://blog.inter.co/abertura-rapida-conta/" target="_blank" rel="noopener">blog.inter.co/abertura-rapida-conta</a></li>
-              <li>Inter, fluxo simplificado: <a href="https://blog.inter.co/abrir-conta-sem-burocracia/" target="_blank" rel="noopener">blog.inter.co/abrir-conta-sem-burocracia</a></li>
-              <li>Mercado Pago, documentos para abrir conta digital: <a href="https://www.mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago" target="_blank" rel="noopener">mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago</a></li>
-              <li>Asaas, criação de subcontas: <a href="https://docs.asaas.com/docs/criacao-de-subcontas" target="_blank" rel="noopener">docs.asaas.com/docs/criacao-de-subcontas</a></li>
-              <li>Asaas, onboarding e envio de documentos via link: <a href="https://docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link" target="_blank" rel="noopener">docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link</a></li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h3>O que o Banco Central exige, e o que ele não exige</h3>
-            <p class="desc">A regulação não traz uma lista fechada de documentos e não nomeia selfie. Ela exige o resultado: verificar e validar a identidade e a qualificação da pessoa, com confronto em bases públicas e privadas. Selfie e documento são o meio que o mercado usa para cumprir isso no canal digital.</p>
-            <ul class="rule-list" style="margin-top:4px;">
-              <li><span>Marco da conta</span><span>Conta de pagamento, Lei 12.865/2013 e Resolução BCB 96/2021. A conta é do titular perante a instituição parceira, o portal conduz a jornada</span></li>
-              <li><span>Identificação mínima, pessoa física</span><span>Nome completo e CPF, coletados, verificados e validados, Circular BCB 3.978/2020, artigo 16</span></li>
-              <li><span>Qualificação</span><span>Local de residência e renda, artigo 18. PEP e familiares ou colaboradores próximos, artigos 19 e 27. Beneficiário final na pessoa jurídica, até o limite de referência de 25% de participação, artigos 24 e 25</span></li>
-              <li><span>Barreira de início</span><span>É vedado iniciar a relação sem identificação e qualificação concluídas, artigo 23. Tolerância de até 30 dias só para insuficiência de qualificação, nunca de identificação</span></li>
-              <li><span>Comprovante de endereço</span><span>Não é exigido como documento pela Circular. Ela exige identificar o local de residência. Pedir o comprovante é decisão de risco da instituição, por isso uma fintech pede e outra não</span></li>
-              <li><span>Listas de sanções</span><span>A triagem é feita pela instituição parceira. Nesta pesquisa, a exigência expressa não foi confirmada no texto da Circular 3.978 lido, a base indicada por fontes secundárias é a Lei 13.810/2019 e a Resolução BCB 44/2020. Confirmar com o jurídico do parceiro antes de afirmar em peça</span></li>
-              <li><span>Guarda dos registros</span><span>Informações de conhecimento do cliente e registros de operações guardados por no mínimo 10 anos, artigo 67 da Circular 3.978/2020</span></li>
-              <li><span>Prazo da conta encerrada</span><span>Divergente nas fontes: a reprodução consultada da Resolução BCB 96/2021 fala em 5 anos e fonte secundária aponta 10 anos após alterações de 2025. Confirmar o texto consolidado vigente antes de fixar prazo em documento jurídico</span></li>
-            </ul>
-            <h3 style="margin-top:22px;">O aceite do termo: como fica válido</h3>
-            <p class="desc">Não é exigido certificado ICP-Brasil para este contrato privado. A base é o artigo 10, parágrafo 2º, da MP 2.200-2/2001: outro meio de comprovação de autoria e integridade é válido desde que admitido pelas partes. A Lei 14.063/2020, artigo 4º, entra como referência dos níveis simples, avançada e qualificada, com a ressalva de que o capítulo dela sobre assinaturas, pelo artigo 2º, parágrafo único, não se aplica a interações entre privados. Nenhuma fintech pesquisada publica em página aberta a trilha do seu aceite, IP, dispositivo e versão. A prática documentada de registro com data, hora, IP, dispositivo e versão vem de plataforma brasileira não financeira, a Eduzz, e é adotada aqui como desenho defensável, não como norma do Banco Central.</p>
-            <ul class="rule-list">
-              <li><span>Texto do termo</span><span>Integral e acessível antes do clique, com versão identificada e via para salvar. A instituição deve disponibilizar via do contrato ao titular, inclusive por meio eletrônico</span></li>
-              <li><span>Ato de aceite</span><span>Caixa de seleção desmarcada e botão próprio. Nada de aceite pré-marcado</span></li>
-              <li><span>Recibo do aceite</span><span>Quem aceitou, versão e hash do texto, data e hora do servidor, IP, dispositivo, canal de origem e o resultado. Sem esse registro, o clique sozinho é prova frágil</span></li>
-              <li><span>Cláusula no termo</span><span>As partes admitem o aceite eletrônico com registro como meio válido de comprovação de autoria e integridade</span></li>
-              <li><span>Nova versão do termo</span><span>Novo aceite registrado a cada versão material, com a movimentação bloqueada até aceitar</span></li>
-            </ul>
-            <ul class="src-list">
-              <li>Banco Central, Circular 3.978/2020: <a href="https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50905/Circ_3978_v4_P.pdf" target="_blank" rel="noopener">normativos.bcb.gov.br, Circular 3.978/2020</a></li>
-              <li>Planalto, Lei 12.865/2013: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12865.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 12.865/2013</a></li>
-              <li>Planalto, Lei 14.063/2020: <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 14.063/2020</a></li>
-              <li>Planalto, MP 2.200-2/2001: <a href="http://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm" target="_blank" rel="noopener">planalto.gov.br, MP 2.200-2/2001</a></li>
-              <li>Eduzz, Central de Termos e aceite: <a href="https://ajuda.eduzz.com/o-que-e-a-central-de-termos-da-eduzz" target="_blank" rel="noopener">ajuda.eduzz.com, Central de Termos</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="cadastro-empresa" aria-labelledby="empresa-title">
-        <div class="section-head">
-          <div>
-            <h2 id="empresa-title">Para empresas: cadastre a sua e venda com a rede</h2>
-            <p class="sub">O portal tem dois lados. A empresa se cadastra, conecta o seu produto ou serviço e acessa a rede de embaixadores plugados aqui. Empresa e embaixador se autorregulam: a empresa propõe o percentual de comissão por produto, o embaixador aceita ou negocia, e a Smart Business retém o percentual dela sobre cada operação fechada. O valor líquido cai direto na subconta do embaixador.</p>
-          </div>
-        </div>
-        <div class="company-grid">
-          <div class="panel">
-            <h3>Cadastro da empresa</h3>
-            <p class="desc">Preencha os dados da empresa, o que ela quer vender e o percentual que propõe ao embaixador. A Smart Business analisa o cadastro e, aprovado, o produto entra na prateleira que os embaixadores indicam, já com o percentual da plataforma sobre as operações.</p>
-            <form id="companyForm">
-              <div class="form-grid">
-                <div class="field full">
-                  <label for="empName">Nome da empresa</label>
-                  <input type="text" id="empName" placeholder="Razão social ou nome fantasia" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="empCnpj">CNPJ</label>
-                  <input type="text" id="empCnpj" inputmode="numeric" placeholder="00.000.000/0001-00" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="empResp">Responsável pelo cadastro</label>
-                  <input type="text" id="empResp" placeholder="Nome de quem responde pela empresa" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="empEmail">E-mail corporativo</label>
-                  <input type="email" id="empEmail" placeholder="contato@suaempresa.com.br" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="empSeg">Segmento da empresa</label>
-                  <select id="empSeg">
-                    <option value="Serviços tributários e societários">Serviços tributários e societários</option>
-                    <option value="Imobiliário">Imobiliário</option>
-                    <option value="Seguros">Seguros</option>
-                    <option value="Consórcios">Consórcios</option>
-                    <option value="Outro segmento">Outro segmento</option>
-                  </select>
-                </div>
-                <div class="field full">
-                  <label for="empProduct">Produto ou serviço que quer vender com a rede</label>
-                  <input type="text" id="empProduct" placeholder="Ex.: plano de assinatura, imóvel, seguro, cota de consórcio" autocomplete="off" />
-                </div>
-                <div class="field full">
-                  <label for="empPct">Comissão que a empresa oferece ao embaixador (%)</label>
-                  <input type="text" id="empPct" inputmode="decimal" placeholder="Ex.: 10" autocomplete="off" />
-                </div>
-                <div class="field full">
-                  <label for="empPlatformPct">Percentual da plataforma sobre cada operação (%)</label>
-                  <input type="text" id="empPlatformPct" inputmode="decimal" value="10" autocomplete="off" />
-                </div>
-              </div>
-              <p class="form-error" id="empError"></p>
-              <button class="btn btn-primary" type="submit" style="width:100%;">Cadastrar empresa</button>
-            </form>
-          </div>
-          <div class="panel">
-            <h3>O que a empresa ganha</h3>
-            <p class="desc">Uma rede de vendas pronta, sem montar estrutura própria de indicação: o embaixador já está cadastrado, já tem subconta e já acompanha tudo pelo portal. Os percentuais se autorregulam entre a sua empresa e cada embaixador, por produto, e a plataforma retém o percentual dela sobre cada operação.</p>
-            <div class="rule-box">
-              <div class="rule-big">100+ embaixadores</div>
-              <p class="rule-line">plugados na rede do portal, prontos para indicar e vender o seu produto ou serviço.</p>
-            </div>
-            <ul class="rule-list">
-              <li><span>Dona do portal</span><span>Smart Business</span></li>
-              <li><span>Produto âncora</span><span>Smart Tax</span></li>
-              <li><span>Comissão ao embaixador</span><span>Autorregulada entre empresa e embaixador, por produto</span></li>
-              <li><span>Percentual da plataforma</span><span>10% sobre a comissão de cada operação (demonstração)</span></li>
-              <li><span>Pagamento da comissão</span><span>Líquido, direto na subconta do embaixador</span></li>
-              <li><span>Empresas conectadas</span><span id="companyCount">1</span></li>
-            </ul>
-            <div class="net-stats">
-              <div class="stat"><div class="v">100+</div><div class="l">Embaixadores na rede</div></div>
-              <div class="stat"><div class="v" id="companyCountStat">1</div><div class="l">Empresas conectadas</div></div>
-              <div class="stat"><div class="v">Por produto</div><div class="l">Comissão autorregulada</div></div>
-            </div>
-          </div>
-        </div>
-        <div class="company-list" id="companyList" aria-label="Empresas conectadas ao portal"></div>
       </section>
 
       <section class="section" aria-labelledby="cadastro-title">
@@ -872,6 +743,171 @@
             </ul>
           </div>
         </div>
+      </section>
+
+      <section class="steps" aria-label="Como funciona o programa">
+        <article class="step">
+          <div class="num">01</div>
+          <h3>Indica</h3>
+          <p>Compartilhe seu link de embaixador. Quando um cliente indicado contrata um produto ou serviço conectado ao portal, começando pelo Smart Tax, o produto âncora da Smart Business, a indicação fica registrada na sua conta.</p>
+        </article>
+        <article class="step">
+          <div class="num">02</div>
+          <h3>Acompanha</h3>
+          <p>Cada comissão aparece no seu extrato, com o serviço contratado, a data e o status. Você sabe exatamente o que entrou e o que ainda vai liberar.</p>
+        </article>
+        <article class="step">
+          <div class="num">03</div>
+          <h3>Compra, vende e movimenta</h3>
+          <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Para outro embaixador, a transferência entre subcontas é instantânea e sem taxa. Pix para fora do portal tem taxa fixa de R$ 8,50 por operação.</p>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="bench-title">
+        <div class="section-head">
+          <div>
+            <h2 id="bench-title">Benchmark: como as fintechs abrem e o que o Banco Central exige</h2>
+            <p class="sub">Leitura feita em 19/12/2026, em páginas oficiais das instituições e nos textos das normas. Onde a fonte oficial diverge ou não foi localizada, isso está dito na própria linha, sem completar com suposição.</p>
+          </div>
+        </div>
+        <div class="open-grid">
+          <div class="panel bench-wrap">
+            <h3>O padrão de mercado: Inter e Mercado Pago</h3>
+            <p class="desc">A sequência confirmada nas páginas oficiais é a mesma nas duas: dados cadastrais, validação de contato por código, documento com foto, selfie ou prova de vida, revisão, análise e conta ativa. O que muda é o que cada uma simplifica.</p>
+            <table class="bench-table">
+              <thead><tr><th>Item</th><th>Inter (oficial)</th><th>Mercado Pago (oficial)</th></tr></thead>
+              <tbody>
+                <tr><td data-h="Item">Identificação inicial</td><td data-h="Inter">Nome, CPF e nascimento</td><td data-h="Mercado Pago">CPF ou CNPJ, nome e nascimento</td></tr>
+                <tr><td data-h="Item">Validação de contato</td><td data-h="Inter">Sim, validar e-mail e celular</td><td data-h="Mercado Pago">Sim, códigos por e-mail e celular</td></tr>
+                <tr><td data-h="Item">Documento com foto</td><td data-h="Inter">Sim no fluxo completo. Não no fluxo simplificado, só com selfie</td><td data-h="Mercado Pago">Sim, frente e verso pelo app</td></tr>
+                <tr><td data-h="Item">Selfie ou prova de vida</td><td data-h="Inter">Sim, nos dois fluxos</td><td data-h="Mercado Pago">Sim, tirada no app no cadastro</td></tr>
+                <tr><td data-h="Item">Comprovante de endereço</td><td data-h="Inter">Sim no fluxo completo, aceita em nome de terceiros</td><td data-h="Mercado Pago">Não consta na página principal. Outra página oficial da própria instituição o lista, então as páginas divergem: trate como pode ser pedido</td></tr>
+                <tr><td data-h="Item">Prazo de análise divulgado</td><td data-h="Inter">Até 3 dias úteis para pessoa física e 2 para pessoa jurídica. No fluxo simplificado, validação em até 5 minutos</td><td data-h="Mercado Pago">Validação em minutos, podendo levar algumas horas com revisão manual</td></tr>
+                <tr><td data-h="Item">Liberado ao aprovar</td><td data-h="Inter">Número da conta, chaves Pix e cartão virtual</td><td data-h="Mercado Pago">Pix, transferências e cartão virtual</td></tr>
+                <tr><td data-h="Item">Fica para depois</td><td data-h="Inter">Cartão físico e crédito, que é análise separada, em até 48 horas</td><td data-h="Mercado Pago">Crédito, sem detalhamento na página lida</td></tr>
+              </tbody>
+            </table>
+            <p class="desc" style="margin-top:14px;">Duas ressalvas honestas do benchmark. Primeira: o próprio Inter publica dois fluxos que se contradizem sobre documento e comprovante, o completo e o simplificado só com selfie e validação em bases oficiais. A leitura correta não é copiar uma lista única, e sim copiar o princípio: camadas por risco e por limite, que a regulação admite como qualificação simplificada com limites de saldo e de aportes. Segunda: do Nubank, nenhuma página oficial com o passo a passo foi localizada nesta pesquisa, só páginas de terceiros. Ordem, comprovante e prazo do Nubank ficam como não confirmados e não entram neste fluxo como fato.</p>
+            <ul class="src-list">
+              <li>Inter, abertura rápida de conta: <a href="https://blog.inter.co/abertura-rapida-conta/" target="_blank" rel="noopener">blog.inter.co/abertura-rapida-conta</a></li>
+              <li>Inter, fluxo simplificado: <a href="https://blog.inter.co/abrir-conta-sem-burocracia/" target="_blank" rel="noopener">blog.inter.co/abrir-conta-sem-burocracia</a></li>
+              <li>Mercado Pago, documentos para abrir conta digital: <a href="https://www.mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago" target="_blank" rel="noopener">mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago</a></li>
+              <li>Asaas, criação de subcontas: <a href="https://docs.asaas.com/docs/criacao-de-subcontas" target="_blank" rel="noopener">docs.asaas.com/docs/criacao-de-subcontas</a></li>
+              <li>Asaas, onboarding e envio de documentos via link: <a href="https://docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link" target="_blank" rel="noopener">docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link</a></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>O que o Banco Central exige, e o que ele não exige</h3>
+            <p class="desc">A regulação não traz uma lista fechada de documentos e não nomeia selfie. Ela exige o resultado: verificar e validar a identidade e a qualificação da pessoa, com confronto em bases públicas e privadas. Selfie e documento são o meio que o mercado usa para cumprir isso no canal digital.</p>
+            <ul class="rule-list" style="margin-top:4px;">
+              <li><span>Marco da conta</span><span>Conta de pagamento, Lei 12.865/2013 e Resolução BCB 96/2021. A conta é do titular perante a instituição parceira, o portal conduz a jornada</span></li>
+              <li><span>Identificação mínima, pessoa física</span><span>Nome completo e CPF, coletados, verificados e validados, Circular BCB 3.978/2020, artigo 16</span></li>
+              <li><span>Qualificação</span><span>Local de residência e renda, artigo 18. PEP e familiares ou colaboradores próximos, artigos 19 e 27. Beneficiário final na pessoa jurídica, até o limite de referência de 25% de participação, artigos 24 e 25</span></li>
+              <li><span>Barreira de início</span><span>É vedado iniciar a relação sem identificação e qualificação concluídas, artigo 23. Tolerância de até 30 dias só para insuficiência de qualificação, nunca de identificação</span></li>
+              <li><span>Comprovante de endereço</span><span>Não é exigido como documento pela Circular. Ela exige identificar o local de residência. Pedir o comprovante é decisão de risco da instituição, por isso uma fintech pede e outra não</span></li>
+              <li><span>Listas de sanções</span><span>A triagem é feita pela instituição parceira. Nesta pesquisa, a exigência expressa não foi confirmada no texto da Circular 3.978 lido, a base indicada por fontes secundárias é a Lei 13.810/2019 e a Resolução BCB 44/2020. Confirmar com o jurídico do parceiro antes de afirmar em peça</span></li>
+              <li><span>Guarda dos registros</span><span>Informações de conhecimento do cliente e registros de operações guardados por no mínimo 10 anos, artigo 67 da Circular 3.978/2020</span></li>
+              <li><span>Prazo da conta encerrada</span><span>Divergente nas fontes: a reprodução consultada da Resolução BCB 96/2021 fala em 5 anos e fonte secundária aponta 10 anos após alterações de 2025. Confirmar o texto consolidado vigente antes de fixar prazo em documento jurídico</span></li>
+            </ul>
+            <h3 style="margin-top:22px;">O aceite do termo: como fica válido</h3>
+            <p class="desc">Não é exigido certificado ICP-Brasil para este contrato privado. A base é o artigo 10, parágrafo 2º, da MP 2.200-2/2001: outro meio de comprovação de autoria e integridade é válido desde que admitido pelas partes. A Lei 14.063/2020, artigo 4º, entra como referência dos níveis simples, avançada e qualificada, com a ressalva de que o capítulo dela sobre assinaturas, pelo artigo 2º, parágrafo único, não se aplica a interações entre privados. Nenhuma fintech pesquisada publica em página aberta a trilha do seu aceite, IP, dispositivo e versão. A prática documentada de registro com data, hora, IP, dispositivo e versão vem de plataforma brasileira não financeira, a Eduzz, e é adotada aqui como desenho defensável, não como norma do Banco Central.</p>
+            <ul class="rule-list">
+              <li><span>Texto do termo</span><span>Integral e acessível antes do clique, com versão identificada e via para salvar. A instituição deve disponibilizar via do contrato ao titular, inclusive por meio eletrônico</span></li>
+              <li><span>Ato de aceite</span><span>Caixa de seleção desmarcada e botão próprio. Nada de aceite pré-marcado</span></li>
+              <li><span>Recibo do aceite</span><span>Quem aceitou, versão e hash do texto, data e hora do servidor, IP, dispositivo, canal de origem e o resultado. Sem esse registro, o clique sozinho é prova frágil</span></li>
+              <li><span>Cláusula no termo</span><span>As partes admitem o aceite eletrônico com registro como meio válido de comprovação de autoria e integridade</span></li>
+              <li><span>Nova versão do termo</span><span>Novo aceite registrado a cada versão material, com a movimentação bloqueada até aceitar</span></li>
+            </ul>
+            <ul class="src-list">
+              <li>Banco Central, Circular 3.978/2020: <a href="https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50905/Circ_3978_v4_P.pdf" target="_blank" rel="noopener">normativos.bcb.gov.br, Circular 3.978/2020</a></li>
+              <li>Planalto, Lei 12.865/2013: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12865.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 12.865/2013</a></li>
+              <li>Planalto, Lei 14.063/2020: <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 14.063/2020</a></li>
+              <li>Planalto, MP 2.200-2/2001: <a href="http://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm" target="_blank" rel="noopener">planalto.gov.br, MP 2.200-2/2001</a></li>
+              <li>Eduzz, Central de Termos e aceite: <a href="https://ajuda.eduzz.com/o-que-e-a-central-de-termos-da-eduzz" target="_blank" rel="noopener">ajuda.eduzz.com, Central de Termos</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cadastro-empresa" aria-labelledby="empresa-title">
+        <div class="section-head">
+          <div>
+            <h2 id="empresa-title">Para empresas: abra sua conta na Smart e venda com a rede</h2>
+            <p class="sub">É a outra porta do topo da página. A empresa abre a conta na Smart, conecta o seu produto ou serviço e passa a ter vários embaixadores representando o que vende. Empresa e embaixador se autorregulam: a empresa propõe o percentual de comissão por produto, o embaixador aceita ou negocia, e a Smart Business retém o percentual dela sobre cada operação fechada. O valor líquido cai direto na subconta do embaixador.</p>
+          </div>
+        </div>
+        <div class="company-grid">
+          <div class="panel">
+            <h3>Cadastro da empresa</h3>
+            <p class="desc">Preencha os dados da empresa, o que ela quer vender e o percentual que propõe ao embaixador. A Smart Business analisa o cadastro e, aprovado, o produto entra na prateleira que os embaixadores indicam, já com o percentual da plataforma sobre as operações.</p>
+            <form id="companyForm">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="empName">Nome da empresa</label>
+                  <input type="text" id="empName" placeholder="Razão social ou nome fantasia" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empCnpj">CNPJ</label>
+                  <input type="text" id="empCnpj" inputmode="numeric" placeholder="00.000.000/0001-00" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empResp">Responsável pelo cadastro</label>
+                  <input type="text" id="empResp" placeholder="Nome de quem responde pela empresa" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empEmail">E-mail corporativo</label>
+                  <input type="email" id="empEmail" placeholder="contato@suaempresa.com.br" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empSeg">Segmento da empresa</label>
+                  <select id="empSeg">
+                    <option value="Serviços tributários e societários">Serviços tributários e societários</option>
+                    <option value="Imobiliário">Imobiliário</option>
+                    <option value="Seguros">Seguros</option>
+                    <option value="Consórcios">Consórcios</option>
+                    <option value="Outro segmento">Outro segmento</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="empProduct">Produto ou serviço que quer vender com a rede</label>
+                  <input type="text" id="empProduct" placeholder="Ex.: plano de assinatura, imóvel, seguro, cota de consórcio" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="empPct">Comissão que a empresa oferece ao embaixador (%)</label>
+                  <input type="text" id="empPct" inputmode="decimal" placeholder="Ex.: 10" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="empPlatformPct">Percentual da plataforma sobre cada operação (%)</label>
+                  <input type="text" id="empPlatformPct" inputmode="decimal" value="10" autocomplete="off" />
+                </div>
+              </div>
+              <p class="form-error" id="empError"></p>
+              <button class="btn btn-primary" type="submit" style="width:100%;">Cadastrar empresa</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>O que a empresa ganha</h3>
+            <p class="desc">Uma rede de vendas pronta, sem montar estrutura própria de indicação: o embaixador já está cadastrado, já tem subconta e já acompanha tudo pelo portal. Os percentuais se autorregulam entre a sua empresa e cada embaixador, por produto, e a plataforma retém o percentual dela sobre cada operação.</p>
+            <div class="rule-box">
+              <div class="rule-big">100+ embaixadores</div>
+              <p class="rule-line">plugados na rede do portal, prontos para indicar e vender o seu produto ou serviço.</p>
+            </div>
+            <ul class="rule-list">
+              <li><span>Dona do portal</span><span>Smart Business</span></li>
+              <li><span>Produto âncora</span><span>Smart Tax</span></li>
+              <li><span>Comissão ao embaixador</span><span>Autorregulada entre empresa e embaixador, por produto</span></li>
+              <li><span>Percentual da plataforma</span><span>10% sobre a comissão de cada operação (demonstração)</span></li>
+              <li><span>Pagamento da comissão</span><span>Líquido, direto na subconta do embaixador</span></li>
+              <li><span>Empresas conectadas</span><span id="companyCount">1</span></li>
+            </ul>
+            <div class="net-stats">
+              <div class="stat"><div class="v">100+</div><div class="l">Embaixadores na rede</div></div>
+              <div class="stat"><div class="v" id="companyCountStat">1</div><div class="l">Empresas conectadas</div></div>
+              <div class="stat"><div class="v">Por produto</div><div class="l">Comissão autorregulada</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="company-list" id="companyList" aria-label="Empresas conectadas ao portal"></div>
       </section>
 
       <section class="section" aria-labelledby="conta-title">
