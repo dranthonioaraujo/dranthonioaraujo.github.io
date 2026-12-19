@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>ABLAW Tax, Sucessão e ITCMD</title>
+<title>Smart Tax, Sucessão e ITCMD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -149,15 +149,15 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="mark">A</div><div><strong>ABLAW TAX</strong><span>ABLAW Advocacia, Planejamento Patrimonial e Tributário</span></div></div>
+  <div class="brand"><div class="mark">S</div><div><strong>SMART TAX</strong><span>Smart Business, Consultoria e Tecnologia</span></div></div>
   <nav><a href="#calculadora">Calculadora</a><a href="#fundamentos">Fundamentos</a><a href="#ufs">ITCMD por UF</a><a href="#passos">Passo a passo</a></nav>
 </header>
 
 <section class="hero">
   <div class="hero-inner">
-    <span class="pill">Ferramenta 03, Hub ABLAW Tax</span>
+    <span class="pill">Smart Tax, produto da Smart Business</span>
     <h1>Sucessão: quanto custa transmitir o patrimônio, <em>com e sem planejamento.</em></h1>
-    <p>Simule o custo total da sucessão em quatro caminhos: morrer sem planejamento, deixar testamento, doar em vida com reserva de usufruto e estruturar uma holding familiar. Com ITCMD pela UF dos bens, custas, honorários, tempo estimado e a leitura da ABLAW para o caso.</p>
+    <p>Simule o custo total da sucessão em quatro caminhos: morrer sem planejamento, deixar testamento, doar em vida com reserva de usufruto e estruturar uma holding familiar. Com ITCMD pela UF dos bens, custas, honorários, tempo estimado e a leitura da Smart Business para o caso.</p>
     <div class="hero-stats">
       <div class="hstat"><b>ITCMD de 2% a 8%</b><span>Imposto estadual sobre herança e doação. A alíquota muda por UF e, depois da Reforma Tributária, é progressiva conforme o valor transmitido.</span></div>
       <div class="hstat"><b>Inventário custa mais que o imposto</b><span>Em muitos casos, custas e honorários de inventário judicial somam tanto quanto o ITCMD. Planejar em vida ataca as duas frentes.</span></div>
@@ -202,7 +202,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
           </div>
         </div>
 
-        <div class="field"><label for="meacao">Meação do cônjuge sobre o patrimônio (%)</label><input id="meacao" type="number" min="0" max="90" step="1" value="0"><div class="hint">Meação não é herança e não paga ITCMD. Se metade dos bens já é do cônjuge pelo regime de bens, informe 50. Se os bens são particulares ou não há cônjuge, deixe zero. A ABLAW confirma o regime de bens na análise.</div></div>
+        <div class="field"><label for="meacao">Meação do cônjuge sobre o patrimônio (%)</label><input id="meacao" type="number" min="0" max="90" step="1" value="0"><div class="hint">Meação não é herança e não paga ITCMD. Se metade dos bens já é do cônjuge pelo regime de bens, informe 50. Se os bens são particulares ou não há cônjuge, deixe zero. A Smart Business confirma o regime de bens na análise.</div></div>
 
         <div class="two">
           <div class="field"><label for="aliqCM">ITCMD causa mortis (%)</label><input id="aliqCM" type="number" min="0" max="8" step="0.1" value="8"><div class="hint">Preenchido pela UF. Em UF progressiva, é a alíquota sugerida para este valor. Ajuste se a sua faixa for outra.</div></div>
@@ -242,7 +242,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
           <div class="card kpi"><span>Melhor caminho hoje</span><b id="kpiBest" style="font-size:20px">Doação com usufruto</b><p id="kpiBestLabel">Menor custo total entre os quatro cenários.</p></div>
         </div>
 
-        <div class="card rec"><h3>Leitura da ABLAW para este caso</h3><p id="recomendacao"></p></div>
+        <div class="card rec"><h3>Leitura da Smart Business para este caso</h3><p id="recomendacao"></p></div>
 
         <div class="duo" id="duo"></div>
 
@@ -268,7 +268,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 
   <div class="exec" id="execView">
     <div class="exec-cover">
-      <span class="pill">Apresentação executiva, ABLAW Tax</span>
+      <span class="pill">Apresentação executiva, Smart Tax</span>
       <h2 id="execTitle">Sucessão e ITCMD: o custo de cada caminho</h2>
       <p id="execSub"></p>
     </div>
@@ -285,11 +285,11 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
         <tbody id="execBody"></tbody>
       </table></div>
       <div style="padding:0 18px 18px">
-        <p style="color:var(--muted);font-size:13px;line-height:1.6">Simulação com base nos valores e alíquotas informados. O ITCMD é estadual e progressivo depois da Emenda Constitucional 132/2023; a base da doação com reserva de usufruto considera a nua-propriedade em 2/3 do valor, regra comum nas UFs, sujeita à lei do seu estado, e a extinção do usufruto pode gerar novo recolhimento em algumas UFs. Custas, emolumentos e honorários são estimativas ajustáveis. A confirmação final depende do regime de bens, da composição do patrimônio e da análise dos documentos pela ABLAW.</p>
+        <p style="color:var(--muted);font-size:13px;line-height:1.6">Simulação com base nos valores e alíquotas informados. O ITCMD é estadual e progressivo depois da Emenda Constitucional 132/2023; a base da doação com reserva de usufruto considera a nua-propriedade em 2/3 do valor, regra comum nas UFs, sujeita à lei do seu estado, e a extinção do usufruto pode gerar novo recolhimento em algumas UFs. Custas, emolumentos e honorários são estimativas ajustáveis. A confirmação final depende do regime de bens, da composição do patrimônio e da análise dos documentos pela Smart Business.</p>
         <div class="actions">
           <button class="btn gold" onclick="copiarResumo()">Copiar resumo para WhatsApp</button>
           <button class="btn primary" onclick="baixarResumo()">Baixar resumo (.txt)</button>
-          <a class="btn ghost" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a ABLAW, Abi</a>
+          <a class="btn ghost" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a Smart Business</a>
           <button class="btn ghost" onclick="setMode('calc')">Voltar à calculadora</button>
         </div>
       </div>
@@ -316,7 +316,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
           <li>O doador mantém uso, frutos e administração dos bens enquanto viver</li>
           <li>Cláusulas de inalienabilidade, impenhorabilidade e incomunicabilidade protegem o bem no patrimônio do herdeiro</li>
           <li>Não há inventário sobre os bens doados, e a família não fica com o patrimônio bloqueado</li>
-          <li>Ressalva: na extinção do usufruto, algumas UFs cobram ITCMD sobre o terço do usufruto. A ABLAW verifica a regra da sua UF antes de recomendar</li>
+          <li>Ressalva: na extinção do usufruto, algumas UFs cobram ITCMD sobre o terço do usufruto. A Smart Business verifica a regra da sua UF antes de recomendar</li>
         </ul>
       </div>
       <div class="card box"><h3>Quando a holding familiar entra</h3>
@@ -324,7 +324,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
           <li>Patrimônio com muitos imóveis, empresas operacionais ou herdeiros com perfis muito diferentes</li>
           <li>A sucessão vira doação de quotas com usufruto, sem inventário dos imóveis um a um</li>
           <li>Acordo de sócios define administração, distribuição e saída, reduzindo o espaço do litígio</li>
-          <li>O custo de entrada, ITBI e ganho de capital na integralização, é calculado na Ferramenta 01 do ABLAW Tax</li>
+          <li>O custo de entrada, ITBI e ganho de capital na integralização, é calculado na Ferramenta 01 do Smart Tax</li>
           <li>A manutenção anual só compensa quando o patrimônio e a economia de inventário a justificam, e a calculadora mostra esse peso no horizonte escolhido</li>
         </ul>
         <div class="law">Testamento, sozinho, não reduz ITCMD nem evita o inventário judicial, que passa a ser obrigatório. O valor dele é outro: direcionar a parte disponível, reconhecer situações de família e reduzir conflito. Por isso, nesta simulação, ele custa parecido com o caminho sem planejamento e ganha no tempo e na previsibilidade.</div>
@@ -340,7 +340,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 
   <section class="section" id="passos">
     <h2>Passo a passo do planejamento sucessório</h2>
-    <p>Do levantamento do patrimônio ao instrumento assinado, na ordem em que a ABLAW conduz o caso.</p>
+    <p>Do levantamento do patrimônio ao instrumento assinado, na ordem em que a Smart Business conduz o caso.</p>
     <div class="cols">
       <div class="card box"><h3>1 a 3, diagnóstico e desenho</h3><ol><li><b>Levantamento completo:</b> matrículas, contratos sociais, investimentos, dívidas, regime de bens e composição da família, incluindo uniões e filhos de diferentes relações.</li><li><b>Simulação dos caminhos:</b> esta comparação de custos, com a UF correta e a meação separada da herança, para decidir com números.</li><li><b>Desenho da estratégia:</b> o que vai por doação, o que fica para testamento, o que entra em holding, cláusulas de proteção e tratamento da legítima e da colação.</li></ol></div>
       <div class="card box"><h3>4 a 6, execução e revisão</h3><ol><li><b>Instrumentos:</b> escrituras de doação com reserva de usufruto, testamento, constituição da holding e doação de quotas, com os registros em cartório e na Junta Comercial.</li><li><b>Recolhimento do ITCMD:</b> guia emitida com a avaliação correta dos bens, para não gerar autuação nem pagamento a maior.</li><li><b>Revisão periódica:</b> nascimento de herdeiros, casamentos, venda ou compra de bens e mudança na lei pedem revisão do desenho. Planejamento sucessório é documento vivo.</li></ol></div>
@@ -354,13 +354,13 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
     <details><summary>Inventário extrajudicial, em cartório, não é mais barato?</summary><p>É, quando todos os herdeiros são maiores, capazes e estão de acordo, e não há testamento. Nesse caso, custas de cartório substituem as judiciais e o prazo cai para semanas ou poucos meses. Mesmo assim, ITCMD e honorários sobre o monte continuam devidos, e o patrimônio fica parado até a escritura. A calculadora usa o inventário judicial como referência do caminho sem planejamento porque é o cenário de quem tem menores, divergência ou testamento, e os percentuais de custas são ajustáveis para simular o extrajudicial.</p></details>
     <details><summary>Posso doar tudo e deixar um herdeiro de fora?</summary><p>Não além da parte disponível. Doações que ultrapassam a metade disponível podem ser reduzidas por inoficiosidade, e doação a um herdeiro conta como adiantamento da legítima, salvo dispensa de colação dentro do limite da parte disponível. O desenho correto respeita a legítima e usa a parte disponível com intenção, em vez de criar um litígio futuro.</p></details>
     <details><summary>A Reforma Tributária muda o ITCMD?</summary><p>Muda. A Emenda Constitucional 132/2023 tornou as alíquotas obrigatoriamente progressivas conforme o valor transmitido e passou a prever a cobrança sobre bens e heranças no exterior em situações que antes escapavam. O teto continua em 8% enquanto o Senado não votar resolução nova, e há projetos para elevá-lo. Planejar em vida, com a regra conhecida de hoje, é também uma proteção contra esse movimento.</p></details>
-    <details><summary>Esta simulação substitui a análise do meu caso?</summary><p>Não. Ela organiza a decisão com as regras gerais e os valores que você informou. Regime de bens, natureza de cada bem, UF de cada imóvel, isenções estaduais, avaliações da Fazenda e a situação de cada herdeiro alteram o resultado. A ABLAW confirma todos os pontos nos documentos antes de qualquer instrumento ser assinado.</p></details>
+    <details><summary>Esta simulação substitui a análise do meu caso?</summary><p>Não. Ela organiza a decisão com as regras gerais e os valores que você informou. Regime de bens, natureza de cada bem, UF de cada imóvel, isenções estaduais, avaliações da Fazenda e a situação de cada herdeiro alteram o resultado. A Smart Business confirma todos os pontos nos documentos antes de qualquer instrumento ser assinado.</p></details>
   </section>
 </main>
 
 <footer>
-  <p><b>ABLAW Advocacia</b>, RioMar Trade Center, Torre A, sala 1710, Recife/PE. Responsável técnico: Dr. Anthonio Araújo Jr, OAB/PE 58.064 e OAB/SP 560.206. ABLAW Tax é o hub de ferramentas e conteúdo tributário da ABLAW para clientes e famílias empresárias. Conteúdo informativo, sem caráter de consulta jurídica individual. Valores simulados em 18 de dezembro de 2026 com as regras informadas nesta página.</p>
-  <p>Atendimento oficial no WhatsApp +55 81 99251-7866 (Abi). Em caso de divergência entre esta simulação e a guia emitida pela Fazenda estadual, prevalece a legislação vigente na data do fato gerador.</p>
+  <p><b>Smart Business</b>, empresa de consultoria e tecnologia, RioMar Trade Center, Torre A, sala 1710, Recife/PE. Responsável técnico: Dr. Anthonio Araújo Jr, OAB/PE 58.064 e OAB/SP 560.206. Smart Tax é o hub de ferramentas e conteúdo tributário da Smart Business para clientes e famílias empresárias. Conteúdo informativo, sem caráter de consulta jurídica individual. Valores simulados em 18 de dezembro de 2026 com as regras informadas nesta página.</p>
+  <p>Atendimento oficial da Smart Business no WhatsApp +55 81 99251-7866. Em caso de divergência entre esta simulação e a guia emitida pela Fazenda estadual, prevalece a legislação vigente na data do fato gerador.</p>
 </footer>
 
 <div class="toast" id="toast">Resumo copiado</div>
@@ -584,7 +584,7 @@ function textoResumo(){
   var bestIdx = 0;
   for(var i=1;i<cs.length;i++){ if(cs[i].total < cs[bestIdx].total) bestIdx = i; }
   var lines = [];
-  lines.push('ABLAW Tax, Sucessão e ITCMD');
+  lines.push('Smart Tax, Sucessão e ITCMD');
   var cl = document.getElementById('cliente').value.trim(); if(cl) lines.push('Cliente: ' + cl);
   lines.push('UF: ' + UF_DATA[inp.uf].nome + ' (' + inp.uf + ') | Patrimônio: ' + fmt.format(inp.patrimonio) + ' | Herança tributável: ' + fmt.format(r.heranca) + ' | Herdeiros: ' + inp.herdeiros);
   lines.push('ITCMD causa mortis: ' + inp.aliqCM.toLocaleString('pt-BR') + '% | ITCMD doação: ' + inp.aliqDoa.toLocaleString('pt-BR') + '%');
@@ -593,7 +593,7 @@ function textoResumo(){
   lines.push('');
   lines.push('Caminho mais econômico: ' + cs[bestIdx].nome + ', economia de ' + fmt.format(cs[0].total - cs[bestIdx].total) + ' em relação ao inventário sem planejamento.');
   lines.push('Recomendação: ' + document.getElementById('recomendacao').textContent);
-  lines.push('Simulação informativa ABLAW Advocacia. Confirmação depende de regime de bens, documentos e lei da UF.');
+  lines.push('Simulação informativa Smart Business. Confirmação depende de regime de bens, documentos e lei da UF.');
   return lines.join('\n');
 }
 function copiarResumo(){
@@ -609,7 +609,7 @@ function fallbackCopy(t){
 }
 function baixarResumo(){
   var blob = new Blob([textoResumo()],{type:'text/plain;charset=utf-8'});
-  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ablaw-tax-sucessao-e-itcmd-resumo.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'smart-tax-sucessao-e-itcmd-resumo.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
   showToast('Resumo baixado');
 }

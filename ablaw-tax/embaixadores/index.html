@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>ABLAW Tax, Embaixadores</title>
+    <title>Smart Business · Portal de Embaixadores e Empresas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -246,6 +246,21 @@
       .rule-list li span:last-child { font-weight: 700; text-align: right; }
       .account .who .acc-rule { display: block; margin-top: 5px; color: var(--tiffany); font-weight: 700; font-size: 0.85rem; }
 
+      /* Hero actions + Empresas */
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+      .company-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+      .net-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+      .company-list { display: grid; gap: 14px; margin-top: 16px; }
+      .company-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .company-card .client-svc { margin-top: 3px; }
+      @media (max-width: 760px) {
+        .company-grid { grid-template-columns: 1fr; }
+        .net-stats { grid-template-columns: 1fr; }
+      }
+
       /* Clients */
       .client { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 14px; }
       .client-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
@@ -409,22 +424,26 @@
     <div class="demo-banner" role="note">
       <div class="wrap">
         <span class="demo-badge">Ambiente de demonstração</span>
-        <p><strong>Valores e movimentações de exemplo.</strong> A movimentação real de valores será ativada em uma próxima etapa, com a instituição de pagamento regulada parceira do portal.</p>
+        <p><strong>Valores e movimentações de exemplo.</strong> A movimentação real de valores será ativada em uma próxima etapa, com a instituição de pagamento regulada parceira da Smart Business.</p>
       </div>
     </div>
 
     <main class="wrap">
       <section class="hero">
-        <p class="kicker">ABLAW Tax · Programa de Embaixadores</p>
-        <h1>Sua conta de embaixador, <span class="accent">dentro do portal</span></h1>
-        <p class="lead">Quem indica clientes para os serviços do ABLAW Tax vira embaixador da ABLAW e recebe a comissão em uma conta digital no próprio portal: entra bloqueada, libera a pedido e movimenta sem sair daqui, Pix, boleto e compra e venda de stablecoins em poucos toques.</p>
+        <p class="kicker">Smart Business · Fintech de vendas · Portal de Embaixadores e Empresas</p>
+        <h1>Empresas vendem, embaixadores indicam, <span class="accent">tudo se acerta aqui dentro</span></h1>
+        <p class="lead">Este é o portal da Smart Business, empresa de consultoria e tecnologia: uma fintech de vendas e um centro de networking e construção de vendas. Empresas se cadastram e conectam seus produtos e serviços; embaixadores de vários perfis se cadastram para vender. Os percentuais de comissão se autorregulam entre empresa e embaixador, por produto, e a Smart Business ganha o percentual dela sobre cada operação. O Smart Tax é o produto âncora do portal, a área principal de serviços que os embaixadores vendem. Quem indica recebe a comissão na sua subconta aqui dentro: entra bloqueada, libera a pedido e movimenta sem sair daqui, Pix, boleto, transferência entre embaixadores e compra e venda de stablecoins em poucos toques.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cadastro-empresa" style="text-decoration:none;">Cadastrar minha empresa</a>
+          <a class="btn btn-deep" href="#cadastro-title" style="text-decoration:none;">Quero ser embaixador</a>
+        </div>
       </section>
 
       <section class="steps" aria-label="Como funciona o programa">
         <article class="step">
           <div class="num">01</div>
           <h3>Indica</h3>
-          <p>Compartilhe seu link de embaixador. Quando um cliente indicado contrata um serviço do portal, a indicação fica registrada na sua conta.</p>
+          <p>Compartilhe seu link de embaixador. Quando um cliente indicado contrata um produto ou serviço conectado ao portal, começando pelo Smart Tax, o produto âncora da Smart Business, a indicação fica registrada na sua conta.</p>
         </article>
         <article class="step">
           <div class="num">02</div>
@@ -438,22 +457,103 @@
         </article>
       </section>
 
+      <section class="section" id="cadastro-empresa" aria-labelledby="empresa-title">
+        <div class="section-head">
+          <div>
+            <h2 id="empresa-title">Para empresas: cadastre a sua e venda com a rede</h2>
+            <p class="sub">O portal tem dois lados. A empresa se cadastra, conecta o seu produto ou serviço e acessa a rede de embaixadores plugados aqui. Empresa e embaixador se autorregulam: a empresa propõe o percentual de comissão por produto, o embaixador aceita ou negocia, e a Smart Business retém o percentual dela sobre cada operação fechada. O valor líquido cai direto na subconta do embaixador.</p>
+          </div>
+        </div>
+        <div class="company-grid">
+          <div class="panel">
+            <h3>Cadastro da empresa</h3>
+            <p class="desc">Preencha os dados da empresa, o que ela quer vender e o percentual que propõe ao embaixador. A Smart Business analisa o cadastro e, aprovado, o produto entra na prateleira que os embaixadores indicam, já com o percentual da plataforma sobre as operações.</p>
+            <form id="companyForm">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="empName">Nome da empresa</label>
+                  <input type="text" id="empName" placeholder="Razão social ou nome fantasia" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empCnpj">CNPJ</label>
+                  <input type="text" id="empCnpj" inputmode="numeric" placeholder="00.000.000/0001-00" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empResp">Responsável pelo cadastro</label>
+                  <input type="text" id="empResp" placeholder="Nome de quem responde pela empresa" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empEmail">E-mail corporativo</label>
+                  <input type="email" id="empEmail" placeholder="contato@suaempresa.com.br" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="empSeg">Segmento da empresa</label>
+                  <select id="empSeg">
+                    <option value="Serviços tributários e societários">Serviços tributários e societários</option>
+                    <option value="Imobiliário">Imobiliário</option>
+                    <option value="Seguros">Seguros</option>
+                    <option value="Consórcios">Consórcios</option>
+                    <option value="Outro segmento">Outro segmento</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="empProduct">Produto ou serviço que quer vender com a rede</label>
+                  <input type="text" id="empProduct" placeholder="Ex.: plano de assinatura, imóvel, seguro, cota de consórcio" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="empPct">Comissão que a empresa oferece ao embaixador (%)</label>
+                  <input type="text" id="empPct" inputmode="decimal" placeholder="Ex.: 10" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="empPlatformPct">Percentual da plataforma sobre cada operação (%)</label>
+                  <input type="text" id="empPlatformPct" inputmode="decimal" value="10" autocomplete="off" />
+                </div>
+              </div>
+              <p class="form-error" id="empError"></p>
+              <button class="btn btn-primary" type="submit" style="width:100%;">Cadastrar empresa</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>O que a empresa ganha</h3>
+            <p class="desc">Uma rede de vendas pronta, sem montar estrutura própria de indicação: o embaixador já está cadastrado, já tem subconta e já acompanha tudo pelo portal. Os percentuais se autorregulam entre a sua empresa e cada embaixador, por produto, e a plataforma retém o percentual dela sobre cada operação.</p>
+            <div class="rule-box">
+              <div class="rule-big">100+ embaixadores</div>
+              <p class="rule-line">plugados na rede do portal, prontos para indicar e vender o seu produto ou serviço.</p>
+            </div>
+            <ul class="rule-list">
+              <li><span>Dona do portal</span><span>Smart Business</span></li>
+              <li><span>Produto âncora</span><span>Smart Tax</span></li>
+              <li><span>Comissão ao embaixador</span><span>Autorregulada entre empresa e embaixador, por produto</span></li>
+              <li><span>Percentual da plataforma</span><span>10% sobre a comissão de cada operação (demonstração)</span></li>
+              <li><span>Pagamento da comissão</span><span>Líquido, direto na subconta do embaixador</span></li>
+              <li><span>Empresas conectadas</span><span id="companyCount">1</span></li>
+            </ul>
+            <div class="net-stats">
+              <div class="stat"><div class="v">100+</div><div class="l">Embaixadores na rede</div></div>
+              <div class="stat"><div class="v" id="companyCountStat">1</div><div class="l">Empresas conectadas</div></div>
+              <div class="stat"><div class="v">Por produto</div><div class="l">Comissão autorregulada</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="company-list" id="companyList" aria-label="Empresas conectadas ao portal"></div>
+      </section>
+
       <section class="section" aria-labelledby="cadastro-title">
         <div class="section-head">
           <div>
             <h2 id="cadastro-title">Cadastro do embaixador e regra de comissão</h2>
-            <p class="sub">É no cadastro que a equipe da plataforma define quanto cada embaixador ganha e como a comissão dele funciona.</p>
+            <p class="sub">É no cadastro que o embaixador registra o percentual base dele. Depois, empresa e embaixador se autorregulam por produto, e a Smart Business retém o percentual dela sobre cada operação.</p>
           </div>
         </div>
         <div class="cadastro-grid">
           <div class="panel">
             <h3>Dados do embaixador</h3>
-            <p class="desc">Ao concluir o cadastro, o embaixador passa a ter a subconta dele dentro do portal, que conversa com as subcontas dos outros embaixadores, já com a regra de comissão aplicada às indicações.</p>
+            <p class="desc">Ao concluir o cadastro, o embaixador passa a ter a subconta dele dentro do portal, que conversa com as subcontas dos outros embaixadores. O percentual base registrado aqui é o ponto de partida: por produto, ele pode aceitar ou negociar o percentual proposto por cada empresa conectada.</p>
             <form id="cadForm">
               <div class="form-grid">
                 <div class="field full">
                   <label for="cadName">Nome completo do embaixador</label>
-                  <input type="text" id="cadName" value="Embaixador ABLAW Tax" autocomplete="off" />
+                  <input type="text" id="cadName" value="Embaixador Smart Business" autocomplete="off" />
                 </div>
                 <div class="field">
                   <label for="cadEmail">E-mail</label>
@@ -495,11 +595,13 @@
               <p class="rule-line" id="ruleLine">A cada pagamento que o cliente indicado faz no contrato, 10% entram na conta do embaixador, bloqueados por 15 dias.</p>
             </div>
             <ul class="rule-list">
-              <li><span>Embaixador</span><span id="ruleName">Embaixador ABLAW Tax</span></li>
+              <li><span>Embaixador</span><span id="ruleName">Embaixador Smart Business</span></li>
               <li><span>Percentual</span><span id="rulePct">10%</span></li>
               <li><span>Tipo</span><span id="ruleType">Residual por pagamento</span></li>
               <li><span>Bloqueio inicial</span><span id="ruleDays">15 dias</span></li>
-              <li><span>Quem gera a comissão</span><span>Plataforma ABLAW Tax</span></li>
+              <li><span>Quem gera a comissão</span><span>Empresas conectadas ao portal</span></li>
+              <li><span>Como o percentual se define</span><span>Autorregulação entre empresa e embaixador, por produto</span></li>
+              <li><span>Percentual da plataforma</span><span>Retido pela Smart Business sobre cada operação</span></li>
             </ul>
           </div>
         </div>
@@ -517,7 +619,7 @@
           <div class="account-top">
             <div class="who">
               Conta digital do embaixador
-              <strong id="accountName">Embaixador ABLAW Tax</strong>
+              <strong id="accountName">Embaixador Smart Business</strong>
               <span>Subconta nº 0001 · Programa de Embaixadores · cada cadastro tem a sua subconta no ecossistema</span>
               <span class="acc-rule" id="accountRule">Comissão: 10% residual por pagamento · bloqueio inicial de 15 dias</span>
             </div>
@@ -630,6 +732,7 @@
               <table class="net-table">
                 <thead><tr><th>Operação</th><th>Taxa</th></tr></thead>
                 <tbody>
+                  <tr><td><strong>Intermediação entre empresa e embaixador</strong> (percentual da Smart Business sobre a comissão de cada operação)</td><td><strong>10%</strong> da comissão (demonstração)</td></tr>
                   <tr><td><strong>Transferência entre subcontas</strong> (embaixador para embaixador)</td><td><strong>Sem taxa</strong></td></tr>
                   <tr><td><strong>Pix para fora do portal</strong> (conta externa)</td><td><strong>R$ 8,50</strong> por operação</td></tr>
                   <tr><td><strong>Compra de stablecoin</strong></td><td><strong>5%</strong> da plataforma, além do custo da Binance na cotação</td></tr>
@@ -746,7 +849,7 @@
             <h3>Seu link de embaixador</h3>
             <p class="desc">Envie este link para os seus contatos. Quem contratar um serviço do portal por ele gera comissão para a sua conta.</p>
             <div class="link-box">
-              <input type="text" id="refLink" readonly value="https://ablawtax.com.br/indique/EMB-DEMO-0142" aria-label="Link de indicação" />
+              <input type="text" id="refLink" readonly value="https://smartbusiness.com.br/indique/EMB-DEMO-0142" aria-label="Link de indicação" />
               <button class="btn btn-deep" id="copyLink" type="button">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copiar link
@@ -770,7 +873,7 @@
               <div class="field">
                 <label for="refService">Serviço de interesse</label>
                 <select id="refService">
-                  <option value="Assinatura ABLAW Tax">Assinatura ABLAW Tax</option>
+                  <option value="Assinatura Smart Tax">Assinatura Smart Tax</option>
                   <option value="Trilha Holding e Sucessão">Trilha Holding e Sucessão</option>
                   <option value="Trilha Reforma Tributária na Prática">Trilha Reforma Tributária na Prática</option>
                   <option value="Consultoria de estruturação">Consultoria de estruturação</option>
@@ -781,7 +884,7 @@
               <button class="btn btn-primary" type="submit" style="width:100%;">Registrar indicação</button>
             </form>
             <ul class="recent-list" id="recentList">
-              <li><span><span class="who-name">Empresa do setor de varejo</span><span class="svc">Assinatura ABLAW Tax</span></span><span class="status ok">Contratou</span></li>
+              <li><span><span class="who-name">Empresa do setor de varejo</span><span class="svc">Assinatura Smart Tax</span></span><span class="status ok">Contratou</span></li>
               <li><span><span class="who-name">Família empresária do interior</span><span class="svc">Trilha Holding e Sucessão</span></span><span class="status wait">Em contato</span></li>
             </ul>
           </div>
@@ -789,11 +892,11 @@
 
         <div class="note">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <p><strong>Como a comissão nasce:</strong> quem gera a comissão é a plataforma de serviços ABLAW Tax, a partir do que os clientes contratam dentro do portal, como assinaturas, trilhas de estudo, consultorias e contratos de holding. O embaixador é embaixador da ABLAW, mas a conta, o extrato e a movimentação vivem na plataforma de serviços. Cada comissão entra bloqueada e só libera depois que o embaixador solicita e o prazo da regra dele é cumprido.</p>
+          <p><strong>Como a comissão nasce:</strong> quem gera a comissão é a empresa dona de cada serviço conectado ao portal, a partir do que os clientes contratam, como o Smart Tax, da Smart Business, e os produtos das demais empresas cadastradas. Sobre cada operação fechada, a Smart Business retém o percentual dela de intermediação, e o valor líquido é o que cai na conta do embaixador. A conta, o extrato e a movimentação vivem aqui no portal, qualquer que seja a empresa que gerou a comissão. Cada comissão entra bloqueada e só libera depois que o embaixador solicita e o prazo da regra dele é cumprido.</p>
         </div>
       </section>
 
-      <footer>ABLAW Tax · Programa de Embaixadores · Página em ambiente de demonstração, sem movimentação real de valores.</footer>
+      <footer>Smart Business · Portal de Embaixadores e Empresas · Smart Tax é um produto da Smart Business · Página em ambiente de demonstração, sem movimentação real de valores.</footer>
     </main>
 
     <!-- Internal transfer modal (subconta para subconta) -->
@@ -1060,19 +1163,19 @@
         };
 
         var entries = [
-          { type: "in", title: "Comissão · Assinatura ABLAW Tax", meta: "Cliente indicado pelo seu link · 12 dez 2026", value: 890.00, status: "ok", statusLabel: "Disponível" },
+          { type: "in", title: "Comissão · Assinatura Smart Tax", meta: "Cliente indicado pelo seu link · 12 dez 2026", value: 890.00, status: "ok", statusLabel: "Disponível" },
           { type: "in", title: "Comissão · Trilha Holding e Sucessão", meta: "Cliente indicado pelo seu link · 08 dez 2026", value: 1420.00, status: "ok", statusLabel: "Disponível" },
           { type: "out", title: "Pix solicitado", meta: "Para a sua chave Pix · 05 dez 2026", value: -2000.00, status: "ok", statusLabel: "Concluído" },
           { type: "in", title: "Comissão · Contrato de holding patrimonial", meta: "Carlos Fernando e Carla Fernandes · pagamento do contrato · 02 dez 2026", value: 1150.00, status: "wait", statusLabel: "Bloqueada", blockedFlag: true },
           { type: "out", title: "Pagamento de boleto", meta: "Boleto pago com o saldo da conta · 28 nov 2026", value: -640.00, status: "ok", statusLabel: "Concluído" },
-          { type: "in", title: "Comissão · Assinatura ABLAW Tax", meta: "Cliente indicado pelo seu link · 25 nov 2026", value: 890.00, status: "ok", statusLabel: "Disponível" }
+          { type: "in", title: "Comissão · Assinatura Smart Tax", meta: "Cliente indicado pelo seu link · 25 nov 2026", value: 890.00, status: "ok", statusLabel: "Disponível" }
         ];
 
-        var rule = { name: "Embaixador ABLAW Tax", pct: 10, pctDisplay: "10", type: "residual", days: 15 };
+        var rule = { name: "Embaixador Smart Business", pct: 10, pctDisplay: "10", type: "residual", days: 15 };
 
         var clients = [
           { name: "Carlos Fernando e Carla Fernandes", service: "Contrato de holding patrimonial", contract: 100000, paid: 36000, generated: 3600, blocked: 1150, available: 2450, followsRule: true, releaseRequested: false },
-          { name: "Empresa do setor de varejo", service: "Assinatura ABLAW Tax", contract: 8900, paid: 8900, generated: 890, blocked: 0, available: 890, rateLabel: "10% única, na assinatura do contrato", releaseRequested: false },
+          { name: "Empresa do setor de varejo", service: "Assinatura Smart Tax", contract: 8900, paid: 8900, generated: 890, blocked: 0, available: 890, rateLabel: "10% única, na assinatura do contrato", releaseRequested: false },
           { name: "Família empresária do interior", service: "Trilha Holding e Sucessão", contract: 14200, paid: 14200, generated: 1420, blocked: 0, available: 1420, rateLabel: "10% única, na assinatura do contrato", releaseRequested: false }
         ];
 
@@ -1618,7 +1721,7 @@
         var receiveCoin = "USDT";
         var rNetworkEl = document.getElementById("receiveNetwork");
         function demoAddress(coin, netId) {
-          var prefixes = { TRC20: "TDemoABLAW", ERC20: "0xDemoABLAW", BEP20: "0xDemoABLAW", SOL: "DemoABLAW" };
+          var prefixes = { TRC20: "TDemoSMART", ERC20: "0xDemoSMART", BEP20: "0xDemoSMART", SOL: "DemoSMART" };
           return (prefixes[netId] || "Demo") + coin + netId + "0142DemonstracaoNaoUsar";
         }
         function updateReceive() {
@@ -1683,6 +1786,61 @@
           document.getElementById("refName").value = "";
           toast("Indicação registrada com o seu código de embaixador.");
         });
+
+        // Cadastro de empresas: empresas conectadas vendem com a rede de embaixadores
+        var companies = [
+          { name: "Smart Business", seg: "Consultoria e tecnologia", product: "Smart Tax", pctLabel: "Autorregulada por produto · 10% da comissão à plataforma", status: "Conectada", statusCls: "ok" }
+        ];
+        function renderCompanies() {
+          var wrap = document.getElementById("companyList");
+          if (!wrap) return;
+          wrap.innerHTML = "";
+          companies.forEach(function (co) {
+            var card = document.createElement("div");
+            card.className = "company-card";
+            card.innerHTML =
+              '<div class="client-top"><div><div class="client-name"></div><div class="client-svc"></div></div>' +
+              '<span class="status ' + co.statusCls + '">' + co.status + "</span></div>" +
+              '<div class="client-foot"><span class="rule-applied">Produto conectado: <strong class="co-product"></strong></span>' +
+              '<span class="rule-applied">Comissão ao embaixador: <strong>' + co.pctLabel + "</strong></span></div>";
+            card.querySelector(".client-name").textContent = co.name;
+            card.querySelector(".client-svc").textContent = co.seg;
+            card.querySelector(".co-product").textContent = co.product;
+            wrap.appendChild(card);
+          });
+          var n = String(companies.length);
+          document.getElementById("companyCount").textContent = n;
+          document.getElementById("companyCountStat").textContent = n;
+        }
+        document.getElementById("companyForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var name = document.getElementById("empName").value.trim();
+          var email = document.getElementById("empEmail").value.trim();
+          var product = document.getElementById("empProduct").value.trim();
+          var pct = parseFloat(document.getElementById("empPct").value.replace(/\s/g, "").replace(",", "."));
+          var ppct = parseFloat(document.getElementById("empPlatformPct").value.replace(/\s/g, "").replace(",", "."));
+          var err = document.getElementById("empError");
+          if (!name) { err.textContent = "Informe o nome da empresa."; return; }
+          if (!email || email.indexOf("@") < 1) { err.textContent = "Informe um e-mail corporativo válido."; return; }
+          if (!product) { err.textContent = "Informe o produto ou serviço que a empresa quer vender com a rede."; return; }
+          if (isNaN(pct) || pct <= 0 || pct > 100) { err.textContent = "Informe a comissão ao embaixador, entre 0 e 100%."; return; }
+          if (isNaN(ppct) || ppct < 0 || ppct >= 100) { err.textContent = "Informe o percentual da plataforma sobre as operações, entre 0 e 100%."; return; }
+          err.textContent = "";
+          var pctDisplay = (pct % 1 === 0) ? String(Math.round(pct)) : String(pct).replace(".", ",");
+          var ppctDisplay = (ppct % 1 === 0) ? String(Math.round(ppct)) : String(ppct).replace(".", ",");
+          companies.push({
+            name: name,
+            seg: document.getElementById("empSeg").value,
+            product: product,
+            pctLabel: pctDisplay + "% ao embaixador · " + ppctDisplay + "% da comissão à plataforma",
+            status: "Cadastro em análise",
+            statusCls: "wait"
+          });
+          renderCompanies();
+          document.getElementById("companyForm").reset();
+          toast("Cadastro de " + name + " recebido. Demonstração: na operação real, a equipe do portal analisa a empresa antes de conectar o produto à rede de embaixadores.");
+        });
+        renderCompanies();
 
         // Release all blocked commissions
         document.getElementById("releaseAll").addEventListener("click", function () {
