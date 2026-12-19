@@ -266,6 +266,27 @@
         .client-stats { grid-template-columns: repeat(2, 1fr); }
       }
 
+      /* Crypto */
+      .coin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+      .coin-btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 14px; padding: 12px 8px; text-align: center; min-height: 64px;
+      }
+      .coin-btn .sym { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1rem; display: block; line-height: 1.1; }
+      .coin-btn .nm { font-size: 0.74rem; color: var(--muted); display: block; margin-top: 3px; line-height: 1.25; }
+      .coin-btn.active { border-color: var(--tiffany-strong); background: rgba(74, 188, 200, 0.12); }
+      .coin-btn.active .sym { color: var(--tiffany-strong); }
+      @media (prefers-color-scheme: dark) { .coin-btn.active .sym { color: var(--tiffany); } }
+      .fee-box { background: var(--surface-2); border-radius: 14px; padding: 14px 16px; margin: 4px 0 14px; font-size: 0.9rem; }
+      .fee-box .frow { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+      .fee-box .frow span:first-child { color: var(--muted); }
+      .fee-box .frow span:last-child { font-weight: 700; text-align: right; }
+      .fee-box .frow.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; }
+      .fee-box .frow.total span:last-child { color: var(--tiffany-strong); font-family: "Sora", sans-serif; }
+      @media (prefers-color-scheme: dark) { .fee-box .frow.total span:last-child { color: var(--tiffany); } }
+      .crypto-note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+      @media (max-width: 480px) { .coin-grid { grid-template-columns: 1fr; } .coin-btn { text-align: left; padding: 12px 14px; min-height: 52px; } .coin-btn .nm { display: inline; margin-left: 6px; } }
+
       /* How it works note */
       .note {
         margin: 26px 0 40px; background: var(--surface-2); border-radius: var(--radius);
@@ -360,7 +381,7 @@
         <article class="step">
           <div class="num">03</div>
           <h3>Recebe</h3>
-          <p>A comissão entra bloqueada na conta. Você solicita a liberação e, com o saldo liberado, faz um Pix para a sua conta ou paga os seus boletos direto daqui.</p>
+          <p>A comissão entra bloqueada na conta. Você solicita a liberação e, com o saldo liberado, faz um Pix para a sua conta, paga os seus boletos ou compra stablecoins em dólar e euro direto daqui.</p>
         </article>
       </section>
 
@@ -480,6 +501,10 @@
             <button class="btn btn-ghost" id="openBoleto" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M17.5 6v12M21 6v12"/></svg>
               Pagar boleto
+            </button>
+            <button class="btn btn-ghost" id="openCrypto" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15.2 9.2c-.6-.8-1.7-1.2-3.2-1.2-1.9 0-3.2.9-3.2 2.1 0 2.9 6.6 1.6 6.6 4.3 0 1.2-1.5 2.1-3.4 2.1-1.6 0-2.8-.5-3.4-1.4"/></svg>
+              Comprar criptomoeda
             </button>
             <a class="btn btn-ghost" href="#extrato" style="text-decoration:none;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
@@ -628,6 +653,51 @@
       </div>
     </div>
 
+    <!-- Crypto modal -->
+    <div class="modal-backdrop" id="cryptoModal" role="dialog" aria-modal="true" aria-labelledby="cryptoTitle">
+      <div class="modal">
+        <h3 id="cryptoTitle">Comprar criptomoeda</h3>
+        <p class="modal-sub">Só stablecoins, lastreadas em dólar ou euro. Na operação real, a ordem é executada via API da Binance, a partir da conta da plataforma, e o ativo é enviado para a sua carteira.</p>
+        <p class="avail">Saldo disponível: <strong id="cryptoAvail">R$ 4.280,50</strong></p>
+        <form id="cryptoForm">
+          <div class="field">
+            <label>Escolha a stablecoin</label>
+            <div class="coin-grid" role="group" aria-label="Stablecoins disponíveis">
+              <button type="button" class="coin-btn active" data-coin="USDT"><span class="sym">USDT</span><span class="nm">Tether · dólar</span></button>
+              <button type="button" class="coin-btn" data-coin="USDC"><span class="sym">USDC</span><span class="nm">USD Coin · dólar</span></button>
+              <button type="button" class="coin-btn" data-coin="EURC"><span class="sym">EURC</span><span class="nm">Euro Coin · euro</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cryptoAmount">Valor da compra (R$)</label>
+            <input type="text" id="cryptoAmount" inputmode="decimal" placeholder="0,00" autocomplete="off" />
+          </div>
+          <div class="quick">
+            <button type="button" data-cquick="100">R$ 100</button>
+            <button type="button" data-cquick="500">R$ 500</button>
+            <button type="button" data-cquick="1000">R$ 1.000</button>
+            <button type="button" data-cquick="all">Tudo</button>
+          </div>
+          <div class="fee-box" aria-live="polite">
+            <div class="frow"><span>Cotação de referência</span><span id="cryptoRate">R$ 5,42 por USDT</span></div>
+            <div class="frow"><span>Taxa da plataforma (1,5%)</span><span id="cryptoFee">R$ 0,00</span></div>
+            <div class="frow"><span>Valor líquido convertido</span><span id="cryptoNet">R$ 0,00</span></div>
+            <div class="frow total"><span>Você recebe (estimativa)</span><span id="cryptoQty">0,00 USDT</span></div>
+          </div>
+          <div class="field">
+            <label for="cryptoWallet">Endereço da sua carteira</label>
+            <input type="text" id="cryptoWallet" placeholder="Cole o endereço da carteira de destino" autocomplete="off" />
+          </div>
+          <p class="crypto-note">A taxa de 1,5% é a remuneração da plataforma pela conversão e pelo envio. Cotação exibida é de referência da demonstração. Na operação real, vale a cotação da Binance no momento da ordem. Confira o endereço com atenção: transferência de cripto não tem estorno.</p>
+          <p class="form-error" id="cryptoError"></p>
+          <div class="modal-actions">
+            <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
+            <button class="btn btn-primary" type="submit">Confirmar compra</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -675,6 +745,8 @@
           totalEl.textContent = state.hidden ? mask : fmt.format(state.total);
           document.getElementById("pixAvail").textContent = fmt.format(state.balance);
           document.getElementById("boletoAvail").textContent = fmt.format(state.balance);
+          var ca = document.getElementById("cryptoAvail");
+          if (ca) ca.textContent = fmt.format(state.balance);
           var anyBlocked = clients.some(function (c) { return c.blocked > 0; });
           var allRequested = clients.every(function (c) { return c.blocked <= 0 || c.releaseRequested; });
           document.getElementById("pendingLabel").textContent =
@@ -874,6 +946,71 @@
           closeModal(document.getElementById("boletoModal"));
           toast("Boleto de " + fmt.format(amount) + " enviado para pagamento. Demonstração: nenhum valor real foi movimentado.");
           document.getElementById("boletoForm").reset();
+        });
+
+        // Crypto: stablecoins via Binance (demonstração)
+        var cryptoRates = { USDT: 5.42, USDC: 5.41, EURC: 5.88 };
+        var cryptoFeeRate = 0.015;
+        var selectedCoin = "USDT";
+        var qtyFmt = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        function updateCryptoSummary() {
+          var amount = parseAmount(document.getElementById("cryptoAmount").value);
+          if (isNaN(amount) || amount < 0) amount = 0;
+          var fee = Math.round(amount * cryptoFeeRate * 100) / 100;
+          var net = Math.round((amount - fee) * 100) / 100;
+          var rate = cryptoRates[selectedCoin];
+          var qty = rate > 0 ? net / rate : 0;
+          document.getElementById("cryptoRate").textContent = fmt.format(rate) + " por " + selectedCoin;
+          document.getElementById("cryptoFee").textContent = fmt.format(fee);
+          document.getElementById("cryptoNet").textContent = fmt.format(net);
+          document.getElementById("cryptoQty").textContent = qtyFmt.format(qty) + " " + selectedCoin;
+          return { amount: amount, fee: fee, net: net, qty: qty };
+        }
+        document.querySelectorAll("[data-coin]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            document.querySelectorAll("[data-coin]").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            selectedCoin = b.getAttribute("data-coin");
+            updateCryptoSummary();
+          });
+        });
+        document.getElementById("cryptoAmount").addEventListener("input", updateCryptoSummary);
+        document.querySelectorAll("[data-cquick]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var v = b.getAttribute("data-cquick");
+            var input = document.getElementById("cryptoAmount");
+            if (v === "all") input.value = state.balance.toFixed(2).replace(".", ",");
+            else input.value = Number(v).toFixed(2).replace(".", ",");
+            updateCryptoSummary();
+          });
+        });
+        document.getElementById("openCrypto").addEventListener("click", function () {
+          document.getElementById("cryptoError").textContent = "";
+          updateCryptoSummary();
+          openModal("cryptoModal");
+        });
+        document.getElementById("cryptoForm").addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var wallet = document.getElementById("cryptoWallet").value.trim();
+          var s = updateCryptoSummary();
+          var err = document.getElementById("cryptoError");
+          if (isNaN(s.amount) || s.amount <= 0) { err.textContent = "Informe um valor válido para a compra."; return; }
+          if (s.amount > state.balance) { err.textContent = "Valor maior que o saldo disponível."; return; }
+          if (wallet.length < 12) { err.textContent = "Confira o endereço da carteira: ele parece incompleto."; return; }
+          err.textContent = "";
+          state.balance = Math.round((state.balance - s.amount) * 100) / 100;
+          entries.unshift({
+            type: "out", title: "Compra de stablecoin · " + selectedCoin,
+            meta: "Ordem via Binance registrada na demonstração · taxa de 1,5% · " + todayLabel(),
+            value: -s.amount, status: "proc", statusLabel: "Processando"
+          });
+          render();
+          closeModal(document.getElementById("cryptoModal"));
+          toast("Compra de " + qtyFmt.format(s.qty) + " " + selectedCoin + " solicitada. Demonstração: nenhum valor real foi movimentado e nenhuma ordem foi enviada à Binance.");
+          document.getElementById("cryptoForm").reset();
+          document.querySelectorAll("[data-coin]").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-coin") === "USDT"); });
+          selectedCoin = "USDT";
+          updateCryptoSummary();
         });
 
         // Copy referral link
