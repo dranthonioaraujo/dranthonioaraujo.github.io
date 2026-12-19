@@ -131,6 +131,44 @@
       @media (max-width: 900px) { .flow-steps { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 760px) { .open-grid { grid-template-columns: 1fr; } .flow-steps { grid-template-columns: 1fr; } }
 
+      /* Benchmark, regulação e aceite */
+      .nature { display: inline-block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 999px; margin-top: 10px; background: rgba(74,188,200,0.16); color: var(--tiffany-strong); }
+      @media (prefers-color-scheme: dark) { .nature { color: var(--tiffany); } }
+      .nature.reg { background: rgba(185,122,18,0.16); color: var(--warning); }
+      .nature.portal { background: var(--surface-2); color: var(--muted); }
+      .bench-wrap { overflow: hidden; border-radius: var(--radius); }
+      .bench-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      .bench-table th, .bench-table td { text-align: left; padding: 11px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+      .bench-table th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; border-top: none; }
+      .bench-table td:first-child { font-weight: 700; }
+      @media (max-width: 760px) {
+        .bench-table thead { display: none; }
+        .bench-table, .bench-table tbody, .bench-table tr, .bench-table td { display: block; width: 100%; }
+        .bench-table tr { padding: 10px 0; border-top: 1px solid var(--line); }
+        .bench-table td { border-top: none; padding: 4px 10px; }
+        .bench-table td::before { content: attr(data-h); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 800; margin-bottom: 2px; }
+      }
+      .src-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: 0.84rem; }
+      .src-list li { color: var(--muted); }
+      .src-list a { color: var(--tiffany-strong); font-weight: 700; word-break: break-word; }
+      @media (prefers-color-scheme: dark) { .src-list a { color: var(--tiffany); } }
+      .term-box { border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); padding: 16px 18px; margin-top: 6px; }
+      .term-box h4 { margin: 0 0 8px; font-family: "Sora", sans-serif; font-size: 0.95rem; }
+      .term-scroll { max-height: 170px; overflow-y: auto; font-size: 0.85rem; color: var(--muted); display: grid; gap: 8px; padding-right: 6px; }
+      .term-accept { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+      .term-accept input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--tiffany-strong); }
+      .term-accept label { font-size: 0.88rem; font-weight: 600; line-height: 1.45; margin: 0; }
+      .receipt { display: none; margin-top: 16px; border: 1px solid rgba(74,188,200,0.6); background: rgba(74,188,200,0.10); border-radius: 14px; padding: 16px 18px; font-size: 0.88rem; }
+      .receipt.show { display: block; }
+      .receipt h4 { margin: 0 0 10px; font-family: "Sora", sans-serif; font-size: 0.95rem; }
+      .receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 0; }
+      .receipt dt { color: var(--muted); font-weight: 700; }
+      .receipt dd { margin: 0; word-break: break-word; }
+      .state-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+      .state-list li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border-radius: 12px; padding: 11px 13px; font-size: 0.88rem; }
+      .state-list code { font-family: "Sora", sans-serif; font-weight: 700; font-size: 0.76rem; background: var(--surface); border: 1px solid var(--line); padding: 3px 8px; border-radius: 7px; white-space: nowrap; margin-top: 1px; }
+      .state-list p { color: var(--muted); margin-top: 1px; }
+
       /* Section titles */
       .section { padding: 30px 0 6px; }
       .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -483,14 +521,14 @@
       <section class="section" id="abrir-conta" aria-labelledby="abrir-title">
         <div class="section-head">
           <div>
-            <h2 id="abrir-title">O fluxo da pessoa: um link, uma conta só</h2>
-            <p class="sub">Não existem duas contas. Quem abre a conta como embaixador abre, no mesmo ato, a sua conta corrente dentro do portal: é a subconta individual dele, com número próprio, saldo, extrato e todas as movimentações liberadas desde o primeiro acesso. O fluxo inteiro é o link abaixo mais o formulário de abertura, nada além disso.</p>
+            <h2 id="abrir-title">Fluxo de abertura: do link à conta ativa</h2>
+            <p class="sub">Resposta direta à pergunta: sim, você envia um link, o embaixador clica e abre a conta por ele, sem código de convite e sem falar com ninguém antes. Só que o fluxo que vale, já adequado ao padrão das fintechs e ao Banco Central, não termina no formulário. Juridicamente, a conta do embaixador é uma conta de pagamento pré-paga mantida pela instituição de pagamento parceira, no modelo Asaas, e o portal conduz a jornada. Depois do formulário vêm a confirmação de contato, o aceite do termo com registro, a criação da subconta no parceiro, o envio de documento e selfie, e a análise. A conta só fica 100% ativa quando o parceiro aprova. Cada etapa abaixo está marcada pela sua natureza: exigência regulatória, exigência do parceiro ou regra de negócio do portal.</p>
           </div>
         </div>
         <div class="open-grid">
           <div class="panel">
             <h3>Link de abertura da conta</h3>
-            <p class="desc">É este link que a pessoa recebe, por WhatsApp, e-mail ou onde o portal divulgar. Quem clica cai direto no formulário de abertura desta página. Não precisa de código de convite, não precisa baixar aplicativo e não precisa falar com ninguém antes.</p>
+            <p class="desc">É este link que a pessoa recebe, por WhatsApp, e-mail ou onde o portal divulgar. Quem clica cai na tela inicial da abertura, que explica em linguagem simples o que a conta é, quem é a instituição parceira e quais são as regras básicas, os riscos e as medidas de segurança, antes de qualquer dado ser pedido.</p>
             <div class="link-box">
               <input type="text" id="openLink" readonly value="https://smartbusiness.com.br/abra-sua-conta" aria-label="Link de abertura da conta" />
               <button class="btn btn-deep" id="copyOpenLink" type="button">
@@ -498,42 +536,136 @@
                 Copiar link
               </button>
             </div>
-            <div class="code-row">Abertura gratuita <code>CONTA CORRENTE + EMBAIXADOR</code></div>
+            <div class="code-row">Abertura gratuita <code>CONTA DE PAGAMENTO + EMBAIXADOR</code></div>
             <a class="btn btn-primary" href="#cadastro-title" style="text-decoration:none; width:100%; margin-top:18px;">Ir para o formulário de abertura</a>
+            <p class="desc" style="margin-top:14px;">Nesta demonstração, o formulário abaixo simula as etapas 2 a 5, com o aceite registrado em tela. Documento, selfie, análise e saldo real só existem com o servidor e a conta do parceiro, conforme a seção de benchmark.</p>
           </div>
           <div class="panel">
-            <h3>O que a pessoa recebe ao abrir</h3>
-            <p class="desc">A conta nasce pronta para usar. Não há uma segunda etapa de ativação: abriu, já tem conta corrente funcionando dentro do portal.</p>
-            <ul class="rule-list" style="margin-top:4px;">
-              <li><span>Quando a conta nasce</span><span>Na hora, ao enviar o formulário</span></li>
-              <li><span>Tipo de conta</span><span>Conta corrente do embaixador, subconta individual com número próprio</span></li>
-              <li><span>Saldo inicial</span><span>R$ 0,00, com extrato aberto e pronto para receber comissões</span></li>
-              <li><span>Já vem liberado</span><span>Pix, boleto, transferência sem taxa entre embaixadores e compra e venda de stablecoins</span></li>
-              <li><span>Link de indicação</span><span>Gerado na abertura, pronto para indicar clientes e ganhar comissão</span></li>
+            <h3>Estados da conta, sem promessa errada</h3>
+            <p class="desc">A subconta nasce no parceiro assim que o aceite é registrado, mas nasce em análise. O portal mostra o estado real, etapa por etapa.</p>
+            <ul class="state-list">
+              <li><code>CRIADA</code><div><strong>Subconta criada no parceiro</strong><p>Já existe, com identificador próprio. Segundo a documentação do Asaas, já fica habilitada para criar cobranças e realizar transferências.</p></div></li>
+              <li><code>EM ANÁLISE</code><div><strong>Documentos em análise</strong><p>Análise de documentos em até 48 horas. A prova de vida, que é a selfie, é aprovada em cerca de 5 minutos em aproximadamente 90% dos casos, segundo o Asaas.</p></div></li>
+              <li><code>PENDENTE</code><div><strong>Falta documento ou dado</strong><p>O portal mostra a pendência a partir do retorno do parceiro e gera novo link quando um documento enviado por link é reprovado.</p></div></li>
+              <li><code>ATIVA</code><div><strong>Conta 100% aprovada</strong><p>Só quando o status geral do parceiro retorna aprovado. Aí liberam a visão completa de saldo e extrato e o crédito das comissões. Saque e Pix plenos antes dessa aprovação não estão confirmados na documentação do parceiro, então o portal não promete saque antes dela.</p></div></li>
             </ul>
           </div>
         </div>
         <div class="flow-steps" aria-label="Passo a passo da abertura da conta">
           <article class="flow-step">
             <div class="num">1</div>
-            <h3>Acesse o link</h3>
-            <p>A pessoa clica no link de abertura, no celular ou no computador, e cai no formulário desta página.</p>
+            <h3>Clique no link</h3>
+            <p>O embaixador chega pelo link de abertura. A tela inicial explica que a conta é de pagamento pré-paga, mantida pela instituição parceira, e apresenta as regras básicas antes da contratação.</p>
+            <span class="nature portal">Portal</span>
           </article>
           <article class="flow-step">
             <div class="num">2</div>
-            <h3>Preencha os dados</h3>
-            <p>Nome, e-mail, celular e CPF, e a regra base de comissão dela. Leva cerca de dois minutos.</p>
+            <h3>Identificação inicial</h3>
+            <p>Nome completo, CPF, data de nascimento, e-mail e celular, fornecidos pela própria pessoa. É o mínimo de identificação da Circular BCB 3.978/2020, artigo 16, e são campos obrigatórios na criação da subconta no Asaas.</p>
+            <span class="nature reg">Regulatório</span> <span class="nature">Parceiro Asaas</span>
           </article>
           <article class="flow-step">
             <div class="num">3</div>
-            <h3>Conta criada na hora</h3>
-            <p>Ao enviar, a subconta dela nasce com número próprio, saldo, extrato e movimentações liberadas. O painel abaixo passa a ser a conta dela.</p>
+            <h3>Confirmação de contato</h3>
+            <p>Código enviado por SMS e por e-mail. Só avança com o contato confirmado. É a prática de mercado do Inter e do Mercado Pago e é o que liga o aceite do termo à pessoa certa.</p>
+            <span class="nature portal">Portal, boa prática</span>
           </article>
           <article class="flow-step">
             <div class="num">4</div>
-            <h3>Use e indique</h3>
-            <p>Com a conta ativa, ela movimenta o saldo por aqui e usa o link pessoal de indicação dela para trazer clientes e receber comissões.</p>
+            <h3>Qualificação</h3>
+            <p>Endereço completo com CEP válido, renda mensal e declaração de pessoa politicamente exposta, a PEP. Para pessoa jurídica, tipo de empresa e, quando houver, regime tributário e beneficiário final.</p>
+            <span class="nature reg">Regulatório</span> <span class="nature">Parceiro Asaas</span>
           </article>
+          <article class="flow-step">
+            <div class="num">5</div>
+            <h3>Aceite do termo, registrado</h3>
+            <p>Termo completo na tela, com versão identificada, caixa de aceite desmarcada e botão próprio de confirmação. O sistema grava o recibo do aceite. Sem aceite registrado, a subconta não é criada. Detalhe na seção do aceite, abaixo.</p>
+            <span class="nature reg">Regulatório</span> <span class="nature portal">Portal</span>
+          </article>
+          <article class="flow-step">
+            <div class="num">6</div>
+            <h3>Subconta criada no parceiro</h3>
+            <p>O servidor do portal cria a subconta na instituição parceira com os dados das etapas 2 a 4 e guarda as chaves dela em cofre, nunca no navegador. Estado interno: criada.</p>
+            <span class="nature">Parceiro Asaas</span>
+          </article>
+          <article class="flow-step">
+            <div class="num">7</div>
+            <h3>Documento e selfie</h3>
+            <p>O portal consulta as pendências do parceiro e leva o embaixador ao link de envio dele, o onboarding, para documento de identificação e selfie de prova de vida. A lista de documentos é a que o parceiro retornar para aquela conta, não uma lista fechada prometida na tela.</p>
+            <span class="nature reg">Regulatório</span> <span class="nature">Parceiro Asaas</span>
+          </article>
+          <article class="flow-step">
+            <div class="num">8</div>
+            <h3>Análise e conta ativa</h3>
+            <p>O portal acompanha o status pelo parceiro e mostra o progresso. Com a aprovação geral, a conta fica ativa, com saldo, extrato e comissões. Depois, atualização cadastral periódica e confirmação anual dos dados comerciais.</p>
+            <span class="nature">Parceiro Asaas</span> <span class="nature reg">Regulatório</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="bench-title">
+        <div class="section-head">
+          <div>
+            <h2 id="bench-title">Benchmark: como as fintechs abrem e o que o Banco Central exige</h2>
+            <p class="sub">Leitura feita em 19/12/2026, em páginas oficiais das instituições e nos textos das normas. Onde a fonte oficial diverge ou não foi localizada, isso está dito na própria linha, sem completar com suposição.</p>
+          </div>
+        </div>
+        <div class="open-grid">
+          <div class="panel bench-wrap">
+            <h3>O padrão de mercado: Inter e Mercado Pago</h3>
+            <p class="desc">A sequência confirmada nas páginas oficiais é a mesma nas duas: dados cadastrais, validação de contato por código, documento com foto, selfie ou prova de vida, revisão, análise e conta ativa. O que muda é o que cada uma simplifica.</p>
+            <table class="bench-table">
+              <thead><tr><th>Item</th><th>Inter (oficial)</th><th>Mercado Pago (oficial)</th></tr></thead>
+              <tbody>
+                <tr><td data-h="Item">Identificação inicial</td><td data-h="Inter">Nome, CPF e nascimento</td><td data-h="Mercado Pago">CPF ou CNPJ, nome e nascimento</td></tr>
+                <tr><td data-h="Item">Validação de contato</td><td data-h="Inter">Sim, validar e-mail e celular</td><td data-h="Mercado Pago">Sim, códigos por e-mail e celular</td></tr>
+                <tr><td data-h="Item">Documento com foto</td><td data-h="Inter">Sim no fluxo completo. Não no fluxo simplificado, só com selfie</td><td data-h="Mercado Pago">Sim, frente e verso pelo app</td></tr>
+                <tr><td data-h="Item">Selfie ou prova de vida</td><td data-h="Inter">Sim, nos dois fluxos</td><td data-h="Mercado Pago">Sim, tirada no app no cadastro</td></tr>
+                <tr><td data-h="Item">Comprovante de endereço</td><td data-h="Inter">Sim no fluxo completo, aceita em nome de terceiros</td><td data-h="Mercado Pago">Não consta na página principal. Outra página oficial da própria instituição o lista, então as páginas divergem: trate como pode ser pedido</td></tr>
+                <tr><td data-h="Item">Prazo de análise divulgado</td><td data-h="Inter">Até 3 dias úteis para pessoa física e 2 para pessoa jurídica. No fluxo simplificado, validação em até 5 minutos</td><td data-h="Mercado Pago">Validação em minutos, podendo levar algumas horas com revisão manual</td></tr>
+                <tr><td data-h="Item">Liberado ao aprovar</td><td data-h="Inter">Número da conta, chaves Pix e cartão virtual</td><td data-h="Mercado Pago">Pix, transferências e cartão virtual</td></tr>
+                <tr><td data-h="Item">Fica para depois</td><td data-h="Inter">Cartão físico e crédito, que é análise separada, em até 48 horas</td><td data-h="Mercado Pago">Crédito, sem detalhamento na página lida</td></tr>
+              </tbody>
+            </table>
+            <p class="desc" style="margin-top:14px;">Duas ressalvas honestas do benchmark. Primeira: o próprio Inter publica dois fluxos que se contradizem sobre documento e comprovante, o completo e o simplificado só com selfie e validação em bases oficiais. A leitura correta não é copiar uma lista única, e sim copiar o princípio: camadas por risco e por limite, que a regulação admite como qualificação simplificada com limites de saldo e de aportes. Segunda: do Nubank, nenhuma página oficial com o passo a passo foi localizada nesta pesquisa, só páginas de terceiros. Ordem, comprovante e prazo do Nubank ficam como não confirmados e não entram neste fluxo como fato.</p>
+            <ul class="src-list">
+              <li>Inter, abertura rápida de conta: <a href="https://blog.inter.co/abertura-rapida-conta/" target="_blank" rel="noopener">blog.inter.co/abertura-rapida-conta</a></li>
+              <li>Inter, fluxo simplificado: <a href="https://blog.inter.co/abrir-conta-sem-burocracia/" target="_blank" rel="noopener">blog.inter.co/abrir-conta-sem-burocracia</a></li>
+              <li>Mercado Pago, documentos para abrir conta digital: <a href="https://www.mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago" target="_blank" rel="noopener">mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago</a></li>
+              <li>Asaas, criação de subcontas: <a href="https://docs.asaas.com/docs/criacao-de-subcontas" target="_blank" rel="noopener">docs.asaas.com/docs/criacao-de-subcontas</a></li>
+              <li>Asaas, onboarding e envio de documentos via link: <a href="https://docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link" target="_blank" rel="noopener">docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link</a></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>O que o Banco Central exige, e o que ele não exige</h3>
+            <p class="desc">A regulação não traz uma lista fechada de documentos e não nomeia selfie. Ela exige o resultado: verificar e validar a identidade e a qualificação da pessoa, com confronto em bases públicas e privadas. Selfie e documento são o meio que o mercado usa para cumprir isso no canal digital.</p>
+            <ul class="rule-list" style="margin-top:4px;">
+              <li><span>Marco da conta</span><span>Conta de pagamento, Lei 12.865/2013 e Resolução BCB 96/2021. A conta é do titular perante a instituição parceira, o portal conduz a jornada</span></li>
+              <li><span>Identificação mínima, pessoa física</span><span>Nome completo e CPF, coletados, verificados e validados, Circular BCB 3.978/2020, artigo 16</span></li>
+              <li><span>Qualificação</span><span>Local de residência e renda, artigo 18. PEP e familiares ou colaboradores próximos, artigos 19 e 27. Beneficiário final na pessoa jurídica, até o limite de referência de 25% de participação, artigos 24 e 25</span></li>
+              <li><span>Barreira de início</span><span>É vedado iniciar a relação sem identificação e qualificação concluídas, artigo 23. Tolerância de até 30 dias só para insuficiência de qualificação, nunca de identificação</span></li>
+              <li><span>Comprovante de endereço</span><span>Não é exigido como documento pela Circular. Ela exige identificar o local de residência. Pedir o comprovante é decisão de risco da instituição, por isso uma fintech pede e outra não</span></li>
+              <li><span>Listas de sanções</span><span>A triagem é feita pela instituição parceira. Nesta pesquisa, a exigência expressa não foi confirmada no texto da Circular 3.978 lido, a base indicada por fontes secundárias é a Lei 13.810/2019 e a Resolução BCB 44/2020. Confirmar com o jurídico do parceiro antes de afirmar em peça</span></li>
+              <li><span>Guarda dos registros</span><span>Informações de conhecimento do cliente e registros de operações guardados por no mínimo 10 anos, artigo 67 da Circular 3.978/2020</span></li>
+              <li><span>Prazo da conta encerrada</span><span>Divergente nas fontes: a reprodução consultada da Resolução BCB 96/2021 fala em 5 anos e fonte secundária aponta 10 anos após alterações de 2025. Confirmar o texto consolidado vigente antes de fixar prazo em documento jurídico</span></li>
+            </ul>
+            <h3 style="margin-top:22px;">O aceite do termo: como fica válido</h3>
+            <p class="desc">Não é exigido certificado ICP-Brasil para este contrato privado. A base é o artigo 10, parágrafo 2º, da MP 2.200-2/2001: outro meio de comprovação de autoria e integridade é válido desde que admitido pelas partes. A Lei 14.063/2020, artigo 4º, entra como referência dos níveis simples, avançada e qualificada, com a ressalva de que o capítulo dela sobre assinaturas, pelo artigo 2º, parágrafo único, não se aplica a interações entre privados. Nenhuma fintech pesquisada publica em página aberta a trilha do seu aceite, IP, dispositivo e versão. A prática documentada de registro com data, hora, IP, dispositivo e versão vem de plataforma brasileira não financeira, a Eduzz, e é adotada aqui como desenho defensável, não como norma do Banco Central.</p>
+            <ul class="rule-list">
+              <li><span>Texto do termo</span><span>Integral e acessível antes do clique, com versão identificada e via para salvar. A instituição deve disponibilizar via do contrato ao titular, inclusive por meio eletrônico</span></li>
+              <li><span>Ato de aceite</span><span>Caixa de seleção desmarcada e botão próprio. Nada de aceite pré-marcado</span></li>
+              <li><span>Recibo do aceite</span><span>Quem aceitou, versão e hash do texto, data e hora do servidor, IP, dispositivo, canal de origem e o resultado. Sem esse registro, o clique sozinho é prova frágil</span></li>
+              <li><span>Cláusula no termo</span><span>As partes admitem o aceite eletrônico com registro como meio válido de comprovação de autoria e integridade</span></li>
+              <li><span>Nova versão do termo</span><span>Novo aceite registrado a cada versão material, com a movimentação bloqueada até aceitar</span></li>
+            </ul>
+            <ul class="src-list">
+              <li>Banco Central, Circular 3.978/2020: <a href="https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50905/Circ_3978_v4_P.pdf" target="_blank" rel="noopener">normativos.bcb.gov.br, Circular 3.978/2020</a></li>
+              <li>Planalto, Lei 12.865/2013: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12865.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 12.865/2013</a></li>
+              <li>Planalto, Lei 14.063/2020: <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 14.063/2020</a></li>
+              <li>Planalto, MP 2.200-2/2001: <a href="http://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm" target="_blank" rel="noopener">planalto.gov.br, MP 2.200-2/2001</a></li>
+              <li>Eduzz, Central de Termos e aceite: <a href="https://ajuda.eduzz.com/o-que-e-a-central-de-termos-da-eduzz" target="_blank" rel="noopener">ajuda.eduzz.com, Central de Termos</a></li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -622,13 +754,13 @@
         <div class="section-head">
           <div>
             <h2 id="cadastro-title">Abertura da conta do embaixador</h2>
-            <p class="sub">Este é o formulário do fim do fluxo do link de abertura. Ao enviar, a conta corrente do embaixador é criada na hora, já com saldo, extrato e movimentações liberadas no painel abaixo, e a regra base de comissão fica registrada. Depois, empresa e embaixador se autorregulam por produto, e a Smart Business retém o percentual dela sobre cada operação.</p>
+            <p class="sub">Este é o formulário do fim do fluxo do link de abertura, já no desenho do benchmark: identificação, qualificação e aceite do termo com registro. Ao enviar, a subconta é criada no parceiro e entra em análise, com documento e selfie na etapa seguinte. A regra base de comissão fica registrada no próprio termo aceito. Depois, empresa e embaixador se autorregulam por produto, e a Smart Business retém o percentual dela sobre cada operação.</p>
           </div>
         </div>
         <div class="cadastro-grid">
           <div class="panel">
             <h3>Dados para abrir a conta</h3>
-            <p class="desc">Preencha os dados da pessoa. Ao concluir, a conta corrente dela nasce aqui dentro, como subconta individual que conversa com as subcontas dos outros embaixadores, e o painel abaixo passa a mostrar a conta dela, com saldo e extrato. O percentual base registrado aqui é o ponto de partida: por produto, ele pode aceitar ou negociar o percentual proposto por cada empresa conectada.</p>
+            <p class="desc">Etapas 2 e 4 do fluxo: identificação e qualificação, nos campos que a instituição parceira exige para criar a subconta. Nesta demonstração nenhum dado sai da página e nenhum CPF é validado de verdade. Na operação real, a confirmação de contato por código, etapa 3, acontece entre o preenchimento e o aceite. O percentual base registrado aqui é o ponto de partida: por produto, ele pode aceitar ou negociar o percentual proposto por cada empresa conectada.</p>
             <form id="cadForm">
               <div class="form-grid">
                 <div class="field full">
@@ -643,9 +775,41 @@
                   <label for="cadPhone">Celular ou WhatsApp</label>
                   <input type="tel" id="cadPhone" value="(81) 90000-0000" autocomplete="off" />
                 </div>
-                <div class="field full">
+                <div class="field">
                   <label for="cadCpf">CPF</label>
                   <input type="text" id="cadCpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="cadBirth">Data de nascimento</label>
+                  <input type="date" id="cadBirth" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="cadCep">CEP</label>
+                  <input type="text" id="cadCep" inputmode="numeric" placeholder="00000-000" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="cadIncome">Renda mensal (R$)</label>
+                  <input type="text" id="cadIncome" inputmode="decimal" placeholder="Ex.: 5.000,00" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="cadAddress">Endereço, logradouro</label>
+                  <input type="text" id="cadAddress" placeholder="Rua, avenida" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="cadAddrNum">Número</label>
+                  <input type="text" id="cadAddrNum" placeholder="Ex.: 1710" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="cadProvince">Bairro</label>
+                  <input type="text" id="cadProvince" placeholder="Bairro" autocomplete="off" />
+                </div>
+                <div class="field full">
+                  <label for="cadPep">Pessoa politicamente exposta, PEP</label>
+                  <select id="cadPep">
+                    <option value="">Selecione a sua situação</option>
+                    <option value="nao">Não sou PEP, nem familiar ou colaborador próximo de PEP</option>
+                    <option value="sim">Sou PEP, ou familiar ou colaborador próximo de PEP</option>
+                  </select>
                 </div>
                 <div class="field">
                   <label for="cadPct">Percentual de comissão (%)</label>
@@ -667,8 +831,27 @@
                   </select>
                 </div>
               </div>
+              <div class="field full">
+                <div class="term-box">
+                  <h4>Termo de abertura da conta e do programa de embaixadores</h4>
+                  <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">Termo v1.0, texto de demonstração. Na operação real, a versão vigente fica arquivada com o seu hash e uma via fica disponível para você salvar.</p>
+                  <div class="term-scroll" id="termText">
+                    <p>1. Natureza da conta. A conta aberta por este fluxo é uma conta de pagamento pré-paga, mantida pela instituição de pagamento parceira do portal, no modelo Asaas. A Smart Business é a plataforma que conduz a abertura e o programa de embaixadores, e não é a instituição autorizada pelo Banco Central que mantém a conta.</p>
+                    <p>2. Identificação e qualificação. Você declara que os dados informados são seus e verdadeiros. A abertura passa por verificação e validação de identidade e qualificação, com confronto em bases públicas e privadas, por envio de documento de identificação e selfie de prova de vida, e por análise da instituição parceira, que pode pedir documentos adicionais e pode reprovar a abertura.</p>
+                    <p>3. Comissão do embaixador. A regra base registrada nesta abertura é o percentual, o tipo e o bloqueio inicial exibidos neste formulário. Por produto, empresa e embaixador podem autorregular percentual diferente, e a Smart Business retém o percentual dela de intermediação sobre cada operação. A comissão só é creditada em conta ativa e segue a regra de bloqueio e de solicitação de liberação do programa.</p>
+                    <p>4. Movimentações. Transferência entre subcontas de embaixadores não tem taxa. Pix para fora do portal tem taxa fixa por operação, compra e venda de stablecoins têm os percentuais da plataforma exibidos no portal, sempre mostrados antes da confirmação.</p>
+                    <p>5. Aceite eletrônico. Você e a Smart Business admitem este aceite eletrônico, feito por caixa de seleção e botão de confirmação, com registro de quem aceitou, da versão e do hash do texto, de data e hora, de IP, de dispositivo e do canal de origem, como meio válido de comprovação de autoria e integridade, nos termos do artigo 10, parágrafo 2º, da MP 2.200-2/2001.</p>
+                    <p>6. Atualização e encerramento. Você deve manter os dados atualizados e confirmar periodicamente os dados comerciais da subconta, conforme exigir a instituição parceira. O encerramento segue as regras do contrato da conta de pagamento disponibilizado pela instituição parceira.</p>
+                  </div>
+                  <div class="term-accept">
+                    <input type="checkbox" id="cadTermAccept" />
+                    <label for="cadTermAccept">Li e aceito o Termo de abertura da conta e do programa de embaixadores, versão 1.0, incluindo a regra de comissão registrada acima e a ciência de que a conta é mantida pela instituição de pagamento parceira.</label>
+                  </div>
+                </div>
+              </div>
               <p class="form-error" id="cadError"></p>
-              <button class="btn btn-primary" type="submit" style="width:100%;">Abrir minha conta agora</button>
+              <button class="btn btn-primary" type="submit" style="width:100%;">Aceitar o termo e criar minha subconta</button>
+              <div class="receipt" id="termReceipt" role="status" aria-live="polite"></div>
             </form>
           </div>
           <div class="panel">
@@ -695,7 +878,7 @@
         <div class="section-head">
           <div>
             <h2 id="conta-title">Painel do embaixador</h2>
-            <p class="sub">Esta é a conta corrente que nasce na abertura: saldo, extrato de comissões e movimentações da sua conta no portal, liberados desde o primeiro acesso.</p>
+            <p class="sub">Este é o painel da subconta do embaixador. Na demonstração ele já vem povoado com valores de exemplo. Na operação real, ele nasce com a subconta criada e em análise, e a visão completa de saldo, extrato e comissões libera com a aprovação geral do parceiro.</p>
           </div>
         </div>
 
@@ -1836,7 +2019,7 @@
         // Copy account opening link
         document.getElementById("copyOpenLink").addEventListener("click", function () {
           var input = document.getElementById("openLink");
-          function done() { toast("Link de abertura da conta copiado. Quem abrir por ele já sai com a conta corrente de embaixador ativa."); }
+          function done() { toast("Link de abertura da conta copiado. Quem abrir por ele segue o fluxo: dados, qualificação, aceite do termo, documento e selfie, e análise do parceiro."); }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(input.value).then(done, function () {
               input.select(); document.execCommand("copy"); done();
@@ -1977,7 +2160,15 @@
           if (!email || email.indexOf("@") < 1) { err.textContent = "Informe um e-mail válido para o cadastro."; return; }
           var cpf = document.getElementById("cadCpf").value.replace(/\D/g, "");
           if (cpf.length !== 11) { err.textContent = "Informe um CPF válido, com 11 dígitos, para abrir a conta."; return; }
+          if (!document.getElementById("cadBirth").value) { err.textContent = "Informe a data de nascimento, obrigatória para pessoa física na criação da subconta."; return; }
+          var cep = document.getElementById("cadCep").value.replace(/\D/g, "");
+          if (cep.length !== 8) { err.textContent = "Informe um CEP válido, com 8 dígitos. O parceiro usa o CEP para localizar a cidade e recusa CEP não localizado."; return; }
+          var income = parseAmount(document.getElementById("cadIncome").value);
+          if (isNaN(income) || income <= 0) { err.textContent = "Informe a renda mensal. É o dado de qualificação financeira exigido na criação da subconta."; return; }
+          if (!document.getElementById("cadAddress").value.trim() || !document.getElementById("cadAddrNum").value.trim() || !document.getElementById("cadProvince").value.trim()) { err.textContent = "Informe o endereço completo: logradouro, número e bairro."; return; }
+          if (!document.getElementById("cadPep").value) { err.textContent = "Responda à declaração de pessoa politicamente exposta, a PEP."; return; }
           if (isNaN(pct) || pct <= 0 || pct > 100) { err.textContent = "Informe um percentual de comissão entre 0 e 100."; return; }
+          if (!document.getElementById("cadTermAccept").checked) { err.textContent = "Para criar a subconta, leia o termo e marque a caixa de aceite. Sem aceite registrado, a conta não é criada."; return; }
           err.textContent = "";
           rule.name = name;
           rule.pct = pct;
@@ -1985,25 +2176,39 @@
           rule.type = document.getElementById("cadType").value;
           rule.days = parseInt(document.getElementById("cadDays").value, 10);
           renderRule();
-          // Abertura da conta: a subconta nasce na hora, com saldo, extrato e link de indicação
+          // Aceite registrado (simulação): recibo exibido ao embaixador
+          var now = new Date();
+          var when = now.toLocaleDateString("pt-BR") + " às " + now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          var fakeHash = "";
+          for (var hi = 0; hi < 4; hi++) fakeHash += Math.floor(Math.random() * 0xffffffff).toString(16).padStart(8, "0");
+          var receipt = document.getElementById("termReceipt");
+          receipt.innerHTML = "<h4>Recibo do aceite, simulação</h4><dl>" +
+            "<dt>Quem aceitou</dt><dd>" + name.replace(/</g, "") + " · CPF " + cpf.slice(0, 3) + ".***.***-" + cpf.slice(-2) + "</dd>" +
+            "<dt>Termo</dt><dd>Versão 1.0 · hash SHA-256 fictício " + fakeHash + "</dd>" +
+            "<dt>Quando</dt><dd>" + when + ", hora do seu aparelho nesta demonstração</dd>" +
+            "<dt>Canal</dt><dd>Link de abertura da conta</dd>" +
+            "<dt>Resultado</dt><dd>Aceito</dd></dl>" +
+            "<p style='margin-top:10px; color:var(--muted);'>Na operação real, este recibo é gravado no servidor, de forma imutável, com a hora do servidor, o IP e o dispositivo. No navegador, hora, IP e hash são forjáveis e não têm valor de prova, por isso aqui é só simulação.</p>";
+          receipt.classList.add("show");
+          // Abertura: subconta criada no parceiro e em análise, não ativa na hora
           var acctNum = String(Math.floor(1000 + Math.random() * 9000));
           document.getElementById("accountSub").textContent =
-            "Subconta nº " + acctNum + " · Conta corrente do embaixador · aberta pelo link de abertura em " + todayLabel();
-          document.getElementById("accountTag").textContent = "Conta aberta";
+            "Subconta nº " + acctNum + " · Conta de pagamento do embaixador · criada pelo link de abertura em " + todayLabel() + " · em análise no parceiro";
+          document.getElementById("accountTag").textContent = "Em análise";
           var openedNote = document.getElementById("openedNote");
-          openedNote.innerHTML = "<strong>Conta aberta agora.</strong> Saldo, extrato e movimentações já estão liberados nesta conta. Na conta real, ela nasce com saldo de R$ 0,00 e extrato vazio, pronto para receber comissões. Os valores exibidos neste painel são os de exemplo da demonstração.";
+          openedNote.innerHTML = "<strong>Subconta criada, em análise.</strong> Aceite do termo registrado nesta demonstração. Próxima etapa do fluxo real: envio de documento de identificação e selfie de prova de vida pelo link do parceiro, com análise de documentos em até 48 horas e selfie aprovada em cerca de 5 minutos em aproximadamente 90% dos casos. A conta fica 100% ativa só com a aprovação geral do parceiro. Os valores exibidos neste painel são os de exemplo da demonstração.";
           openedNote.classList.add("show");
           var newCode = "EMB-" + acctNum;
           document.getElementById("refCode").textContent = newCode;
           document.getElementById("refLink").value = "https://smartbusiness.com.br/indique/" + newCode;
           entries.unshift({
-            type: "in", title: "Abertura de conta corrente de embaixador",
-            meta: "Conta criada pelo link de abertura · subconta nº " + acctNum + " · " + todayLabel(),
-            value: 0, amountLabel: "R$ 0,00", status: "ok", statusLabel: "Conta ativa"
+            type: "in", title: "Aceite do termo registrado e subconta criada",
+            meta: "Termo v1.0 aceito na demonstração · subconta nº " + acctNum + " em análise no parceiro · documento e selfie pendentes · " + todayLabel(),
+            value: 0, amountLabel: "R$ 0,00", status: "proc", statusLabel: "Em análise"
           });
           renderClients();
           render();
-          toast("Conta aberta: bem-vindo, " + name + ". Sua subconta nº " + acctNum + " já está ativa, com saldo, extrato e seu link de indicação liberados. Demonstração: nada foi gravado em servidor.");
+          toast("Aceite registrado e subconta criada, " + name + ". Estado: em análise. Demonstração: nada foi gravado em servidor e nenhuma conta real foi aberta no parceiro.");
           document.querySelector(".account").scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
