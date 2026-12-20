@@ -122,16 +122,37 @@
       .topbar .btn { padding: 8px 14px; font-size: .88rem; flex: none; }
       @media (max-width: 860px) { .topbar .btn { display: none; } .brand small { display: none; } }
 
-      /* ---------- Hero ---------- */
+      /* ---------- Hero: os dois pilares, separados ---------- */
       .hero { background: var(--deep); color: var(--on-deep); border-bottom: 4px solid var(--tiffany); scroll-margin-top: 132px; }
-      .hero-in { padding: 64px 0 56px; display: grid; grid-template-columns: 1.35fr .85fr; gap: 48px; align-items: end; }
-      @media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; gap: 32px; padding: 44px 0 40px; } }
-      .hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.12; font-weight: 600; margin: 0 0 18px; }
+      .hero-in { padding: 56px 0 48px; display: grid; grid-template-columns: 1fr; gap: 34px; }
+      @media (max-width: 860px) { .hero-in { padding: 40px 0 36px; gap: 26px; } }
+      .hero-intro { max-width: 46rem; }
+      .hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.12; font-weight: 600; margin: 0 0 16px; }
       .hero h1 em { color: var(--tiffany); font-style: italic; }
-      .hero p.lede { font-size: 1.08rem; color: var(--on-deep-soft); margin: 0 0 28px; max-width: 34rem; }
-      .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero p.lede { font-size: 1.08rem; color: var(--on-deep-soft); margin: 0; max-width: 42rem; }
+      .gate { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+      @media (max-width: 860px) { .gate { grid-template-columns: 1fr; } }
+      .gate-card {
+        background: var(--surface); color: var(--ink); border-radius: 18px;
+        padding: 28px; display: flex; flex-direction: column; gap: 12px;
+        border-top: 6px solid var(--tiffany); box-shadow: var(--shadow);
+      }
+      .gate-card.invest { border-top-color: var(--deep-2); }
+      @media (prefers-color-scheme: dark) { .gate-card.invest { border-top-color: var(--tiffany-bright); } }
+      .gate-card .gate-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .gate-card .gate-label { font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--brand-ink); }
+      .gate-card h2 { margin: 0; font-size: clamp(1.55rem, 2.6vw, 1.9rem); font-weight: 600; line-height: 1.2; }
+      .gate-card > p { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+      .gate-card ul { margin: 2px 0 4px; padding: 0; list-style: none; display: grid; gap: 7px; font-size: .93rem; }
+      .gate-card ul li { padding-left: 20px; position: relative; }
+      .gate-card ul li::before { content: ""; position: absolute; left: 2px; top: .52em; width: 7px; height: 7px; border-radius: 2px; background: var(--tiffany); }
+      .gate-card ul li strong { font-weight: 700; }
+      .gate-actions { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; }
+      .gate-note { margin: 0; font-size: .92rem; color: var(--on-deep-soft); }
+      .gate-note a { color: var(--tiffany); font-weight: 600; text-underline-offset: 3px; }
       .hero-side { border-top: 2px solid var(--tiffany); padding-top: 18px; }
-      .hero-side dl { margin: 0; display: grid; gap: 16px; }
+      .hero-side dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 28px; }
+      @media (max-width: 640px) { .hero-side dl { grid-template-columns: 1fr; } }
       .hero-side dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--on-deep-soft); margin-bottom: 2px; }
       .hero-side dd { margin: 0; font-family: "Spectral", Georgia, serif; font-size: 1.25rem; font-weight: 600; }
 
@@ -307,6 +328,84 @@
       .notice { background: var(--surface-2); border-radius: 14px; padding: 18px 20px; font-size: .92rem; color: var(--ink-soft); margin-top: 18px; }
       .notice strong { color: var(--ink); }
 
+      /* ---------- Smart Capital ---------- */
+      .sc-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+      .sc-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .sc-grid2 { grid-template-columns: 1fr; } }
+      .sc-flow { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
+      .sc-flow h3 { margin: 0 0 6px; font-size: 1.22rem; font-weight: 600; }
+      .sc-flow > p { margin: 0 0 14px; color: var(--ink-soft); font-size: .94rem; }
+      .sc-flow ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: scstep; }
+      .sc-flow ol li { padding-left: 42px; position: relative; font-size: .94rem; }
+      .sc-flow ol li::before { counter-increment: scstep; content: counter(scstep); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--deep); color: var(--on-deep); font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+      @media (prefers-color-scheme: dark) { .sc-flow ol li::before { background: var(--tiffany); color: #15252d; } }
+      .sc-flow ol li strong { display: block; font-weight: 700; }
+      .sc-flow ol li span { color: var(--ink-soft); }
+      .sc-pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0 22px; }
+      @media (max-width: 980px) { .sc-pipe { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .sc-pipe { grid-template-columns: 1fr; } }
+      .sc-pipe .pstep { border-top: 3px solid var(--tiffany); padding-top: 10px; }
+      .sc-pipe .pstep .pn { font-family: "Spectral", Georgia, serif; font-style: italic; color: var(--brand-ink); font-size: .88rem; }
+      .sc-pipe .pstep h4 { margin: 4px 0 4px; font-size: 1rem; }
+      .sc-pipe .pstep p { margin: 0; color: var(--ink-soft); font-size: .88rem; }
+      .sc-form { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
+      .sc-form h3 { margin: 0 0 4px; font-size: 1.22rem; font-weight: 600; }
+      .sc-form > p { margin: 0 0 16px; color: var(--ink-soft); font-size: .94rem; }
+      .sc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 640px) { .sc-fields { grid-template-columns: 1fr; } }
+      .sc-fields .full { grid-column: 1 / -1; }
+      .sc-fields label { display: grid; gap: 5px; font-size: .86rem; font-weight: 600; }
+      .sc-fields input, .sc-fields select, .sc-fields textarea {
+        font: inherit; font-weight: 400; font-size: .95rem; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%;
+      }
+      .sc-fields textarea { min-height: 84px; resize: vertical; }
+      .sc-form .form-note { margin: 12px 0 0; font-size: .85rem; color: var(--ink-soft); }
+      .sc-form .form-status { margin: 12px 0 0; font-size: .9rem; font-weight: 600; color: var(--brand-ink); }
+      .sc-sim { background: var(--deep); color: var(--on-deep); border-radius: 20px; padding: 30px; border-top: 4px solid var(--tiffany); }
+      @media (max-width: 640px) { .sc-sim { padding: 24px 20px; } }
+      .sc-sim h3 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 600; }
+      .sc-sim > p { margin: 0 0 18px; color: var(--on-deep-soft); font-size: .95rem; max-width: 44rem; }
+      .sc-sim .sim-warn { background: rgba(74,188,200,.14); border: 1px solid var(--tiffany); border-radius: 12px; padding: 13px 16px; font-size: .9rem; margin-bottom: 20px; }
+      .sc-sim .sim-warn strong { color: var(--tiffany); }
+      .sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+      @media (max-width: 760px) { .sim-grid { grid-template-columns: 1fr; } }
+      .sim-grid label { display: grid; gap: 6px; font-size: .86rem; font-weight: 600; }
+      .sim-grid input {
+        font: inherit; font-weight: 400; font-size: 1rem; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100%;
+      }
+      .sim-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 760px) { .sim-out { grid-template-columns: 1fr; } }
+      .sim-out .cell { border-top: 2px solid var(--tiffany); padding-top: 10px; }
+      .sim-out .cell .lab { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-deep-soft); }
+      .sim-out .cell .val { font-family: "Spectral", Georgia, serif; font-size: 1.45rem; font-weight: 700; }
+      .sc-inst { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 980px) { .sc-inst { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 560px) { .sc-inst { grid-template-columns: 1fr; } }
+      .inst { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--tiffany); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+      .inst h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 600; }
+      .inst p { margin: 0 0 8px; color: var(--ink-soft); font-size: .9rem; }
+      .inst dl { margin: 0; display: grid; gap: 5px; font-size: .88rem; }
+      .inst dl div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; }
+      .inst dt { font-weight: 700; }
+      .inst dd { margin: 0; color: var(--ink-soft); }
+      .sc-fins { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      @media (max-width: 980px) { .sc-fins { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .sc-fins { grid-template-columns: 1fr; } }
+      .sc-fin { border-top: 3px solid var(--deep-2); padding-top: 12px; }
+      @media (prefers-color-scheme: dark) { .sc-fin { border-top-color: var(--tiffany-bright); } }
+      .sc-fin h3 { margin: 0 0 5px; font-size: 1.02rem; }
+      .sc-fin p { margin: 0; color: var(--ink-soft); font-size: .88rem; }
+      .sc-subhead { margin: 34px 0 6px; font-size: 1.3rem; font-weight: 600; }
+      .sc-subhead:first-of-type { margin-top: 26px; }
+      .sc-lede { color: var(--ink-soft); max-width: 46rem; margin: 0 0 18px; font-size: .96rem; }
+      .sc-reg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+      @media (max-width: 760px) { .sc-reg { grid-template-columns: 1fr; } }
+      .sc-reg .ritem { border-top: 1px solid var(--line); padding-top: 12px; }
+      .sc-reg .ritem strong { display: block; margin-bottom: 3px; }
+      .sc-reg .ritem p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+
       /* ---------- CTA band ---------- */
       .band { margin: 56px 0 0; background: var(--deep); color: var(--on-deep); border-top: 4px solid var(--tiffany); border-radius: 20px; padding: 40px; }
       @media (max-width: 640px) { .band { padding: 28px 22px; } }
@@ -338,18 +437,19 @@
           <span class="menu-label" id="portal-menu-label">Áreas do portal</span>
           <nav aria-labelledby="portal-menu-label">
             <a href="#topo">Início</a>
+            <a href="#embaixadores">Embaixadores</a>
+            <a href="#conta">Conta Smart</a>
+            <a href="#smart-capital">Smart Capital</a>
+            <a href="#investir">Investir</a>
+            <a href="#captacao">Captação</a>
             <a href="#conceito">Conceito Smart</a>
             <a href="#pilares">Pilares</a>
             <a href="#ferramentas">Smart Tax, calculadoras</a>
             <a href="#prateleira">Prateleira de serviços</a>
             <a href="#benchmark">Benchmark</a>
-            <a href="#investir">Investir</a>
-            <a href="#captacao">Captação</a>
-            <a href="#conta">Conta Smart</a>
             <a href="#como-funciona">Como funciona</a>
             <a href="#trilhas">Trilhas de estudo</a>
             <a href="#parceiros">Parceiros e fornecedores</a>
-            <a href="#embaixadores">Embaixadores</a>
             <a href="#biblioteca">Biblioteca</a>
           </nav>
         </div>
@@ -358,14 +458,51 @@
 
     <div class="hero" id="topo">
       <div class="wrap hero-in">
-        <div>
-          <h1>Be <em>Smart.</em> Um portal para todo o mundo business.</h1>
-          <p class="lede">A Smart Business reúne, em um só lugar, os serviços jurídicos e tributários da sua empresa, projetos para investir, captação para quem está construindo e uma conta para o embaixador transacionar. Ser Smart é decidir com estrutura, número e segurança jurídica.</p>
-          <div class="hero-cta">
-            <a class="btn btn-brand" href="#conceito">Conhecer o conceito Smart</a>
-            <a class="btn btn-light" href="#investir">Ver projetos para investir</a>
-          </div>
+        <div class="hero-intro">
+          <h1>Be <em>Smart.</em> Dois pilares, duas portas de entrada.</h1>
+          <p class="lede">O portal Smart Business se organiza em dois pilares separados. De um lado, a fintech de serviços, onde embaixadores e empresas se encontram. Do outro, a Smart Capital, a securitizadora do grupo que operacionaliza o crowdfunding do portal, com projetos que captam com estrutura e investidores que participam das operações. Escolha o seu pilar e entre pela porta dele.</p>
         </div>
+
+        <div class="gate" aria-label="Os dois pilares do portal">
+          <article class="gate-card">
+            <div class="gate-top">
+              <span class="gate-label">Pilar 1</span>
+              <span class="badge">Ambiente de demonstração</span>
+            </div>
+            <h2>Fintech de serviços</h2>
+            <p>O pilar onde embaixadores representam empresas de serviços e ganham comissão usando a infraestrutura do portal, e onde empresas encontram embaixadores para representar seus produtos.</p>
+            <ul>
+              <li><strong>Embaixadores:</strong> represente serviços, acompanhe suas comissões e receba na Conta Smart</li>
+              <li><strong>Empresas:</strong> cadastre seus serviços e encontre embaixadores para representar seus produtos</li>
+              <li><strong>Infraestrutura:</strong> conta digital, extrato por cliente e movimentação dentro do portal</li>
+            </ul>
+            <div class="gate-actions">
+              <a class="btn btn-brand" href="embaixadores/">Entrar no módulo de Embaixadores</a>
+              <a class="btn btn-ghost" href="#conta">Conhecer a Conta Smart</a>
+            </div>
+          </article>
+
+          <article class="gate-card invest">
+            <div class="gate-top">
+              <span class="gate-label">Pilar 2 · Securitizadora do grupo</span>
+              <span class="badge">Em estruturação</span>
+            </div>
+            <h2>Smart Capital</h2>
+            <p>A Smart Capital é a operação de securitizadora do grupo Smart Business que operacionaliza o crowdfunding do portal. De um lado, projetos imobiliários ou não que captam com estrutura. Do outro, investidores que participam das operações.</p>
+            <ul>
+              <li><strong>Para captar:</strong> cadastre o projeto e passe pela análise e pela estruturação da Smart Capital</li>
+              <li><strong>Para investir:</strong> cadastre seu interesse, leia as operações e as informações essenciais de cada uma</li>
+              <li><strong>Nesta fase:</strong> cadastros e estruturação, sem movimentação de dinheiro e sem aporte ativo</li>
+            </ul>
+            <div class="gate-actions">
+              <a class="btn btn-brand" href="#smart-capital-projetos">Cadastrar projeto</a>
+              <a class="btn btn-ghost" href="#smart-capital-investidores">Quero investir</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="gate-note">Calculadoras Smart Tax, prateleira de serviços, trilhas de estudo, parceiros e biblioteca continuam no <a href="#topo">menu do portal</a>, no topo da página.</p>
+
         <div class="hero-side">
           <dl>
             <div>
@@ -1074,6 +1211,233 @@
         </div>
       </section>
 
+      <section id="smart-capital">
+        <div class="sec-head">
+          <h2>Smart Capital, a securitizadora do grupo</h2>
+          <div class="sc-badges">
+            <span class="badge">Em estruturação</span>
+            <span class="badge">Ambiente de demonstração</span>
+          </div>
+        </div>
+        <p class="sec-sub">A Smart Capital é a operação de securitizadora do grupo Smart Business que operacionaliza o crowdfunding do portal. Ela nasce em duas frentes que não movem dinheiro nesta fase: de um lado, projetos imobiliários ou não que buscam captar com estrutura; do outro, investidores que querem participar das operações. Esta área conversa com as seções <a href="#investir">Investir</a> e <a href="#captacao">Captação</a> do portal, que seguem no ar com o desenho geral do pilar. Aqui está o detalhamento da operação.</p>
+        <div class="notice"><strong>Onde a Smart Capital está hoje:</strong> originação de projetos, análise e estruturação. Oferta, aporte e movimentação de recursos só acontecem quando a estrutura regulada estiver em operação, por meio de parceiro regulado ou de autorização própria, conforme o caso. Nesta fase, nenhum botão de aporte está ativo e nenhum recurso é captado por esta página.</div>
+
+        <h3 class="sc-subhead">Como funciona</h3>
+        <p class="sc-lede">Vitrine informativa dos dois lados da operação, passo a passo. O caminho de quem capta e o caminho de quem investe se encontram na estruturação.</p>
+        <div class="sc-grid2">
+          <div class="sc-flow">
+            <h3>Captar, para quem tem um projeto</h3>
+            <p>Projetos imobiliários ou não, de incorporação e construção a operações com recebíveis e empresas em crescimento.</p>
+            <ol>
+              <li><strong>Cadastro do projeto</strong><span>Apresente o projeto, quem está por trás dele, o valor que pretende captar e a finalidade dos recursos.</span></li>
+              <li><strong>Análise</strong><span>O projeto entra na Esteira Smart de Crédito &amp; Risco, detalhada abaixo, com triagem, análise de crédito e risco e comitê.</span></li>
+              <li><strong>Estruturação</strong><span>A Smart Capital desenha a estrutura da operação, o instrumento adequado ao caso e o term sheet com as condições.</span></li>
+              <li><strong>Oferta, na fase regulada</strong><span>Com a estrutura pronta, a oferta ao público acontece somente por meio de parceiro regulado, na forma da regulação aplicável.</span></li>
+            </ol>
+          </div>
+          <div class="sc-flow">
+            <h3>Investir, para quem quer participar</h3>
+            <p>Participação em operações estruturadas pela Smart Capital, com leitura prévia das informações de cada operação.</p>
+            <ol>
+              <li><strong>Cadastro do investidor</strong><span>Nesta fase, é um cadastro de interesse. Conta do investidor, Pix e aporte ainda não estão abertos.</span></li>
+              <li><strong>Leitura das operações</strong><span>Conheça as operações em estruturação e leia as informações essenciais de cada uma antes de qualquer decisão.</span></li>
+              <li><strong>Decisão com informação</strong><span>Avalie estrutura, lastro, prazos e riscos descritos na operação. Nenhum retorno é prometido e nenhuma recomendação é feita nesta página.</span></li>
+              <li><strong>Aporte, só na fase regulada</strong><span>O aporte só será possível quando a estrutura regulada estiver em operação. Até lá, não há botão de aporte ativo.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="sc-subhead" id="smart-capital-projetos">Cadastro de projetos</h3>
+        <p class="sc-lede">Todo projeto cadastrado passa pela <strong>Esteira Smart de Crédito &amp; Risco</strong>, o pipeline de análise da Smart Capital, exibido aqui em etapas. Nenhum projeto é aprovado no cadastro: o cadastro abre a análise.</p>
+        <div class="sc-pipe" aria-label="Esteira Smart de Crédito e Risco">
+          <div class="pstep"><span class="pn">Etapa 1</span><h4>Recebimento e triagem</h4><p>Conferência do cadastro, dos documentos básicos e do enquadramento do projeto nas frentes da Smart Capital.</p></div>
+          <div class="pstep"><span class="pn">Etapa 2</span><h4>Análise de crédito e risco</h4><p>Estudo da capacidade de pagamento, das garantias e do lastro, e dos riscos da operação e de quem a conduz.</p></div>
+          <div class="pstep"><span class="pn">Etapa 3</span><h4>Comitê</h4><p>Deliberação interna sobre seguir ou não com a operação e sobre as condições exigidas para estruturá-la.</p></div>
+          <div class="pstep"><span class="pn">Etapa 4</span><h4>Estruturação</h4><p>Desenho do instrumento, dos contratos e do fluxo da operação, com o suporte jurídico e financeiro do grupo.</p></div>
+          <div class="pstep"><span class="pn">Etapa 5</span><h4>Term sheet</h4><p>Documento com as condições essenciais da operação estruturada, base para a fase seguinte do projeto.</p></div>
+        </div>
+        <div class="sc-grid2">
+          <form class="sc-form" id="sc-form-projeto" novalidate>
+            <h3>Cadastre seu projeto</h3>
+            <p>Formulário de demonstração de interesse para projetos imobiliários ou não. Ao enviar, a conversa abre no WhatsApp da Smart Business com os dados preenchidos. Nenhum recurso é captado por este formulário.</p>
+            <div class="sc-fields">
+              <label>Nome do responsável<input type="text" name="nome" autocomplete="name" placeholder="Seu nome" /></label>
+              <label>Empresa ou projeto<input type="text" name="empresa" placeholder="Nome do projeto ou da empresa" /></label>
+              <label>Tipo de projeto
+                <select name="tipo">
+                  <option value="">Selecione</option>
+                  <option>Imobiliário, obra ou incorporação</option>
+                  <option>Imobiliário, aquisição de terreno</option>
+                  <option>Recebíveis</option>
+                  <option>Agro</option>
+                  <option>Empresa ou outro projeto</option>
+                </select>
+              </label>
+              <label>Valor que pretende captar<input type="text" name="valor" inputmode="numeric" placeholder="Ex.: R$ 1.000.000" /></label>
+              <label class="full">Resumo do projeto<textarea name="resumo" placeholder="O que é o projeto, em que etapa está e para onde vai o recurso"></textarea></label>
+            </div>
+            <div class="gate-actions">
+              <button class="btn btn-brand" type="submit">Enviar interesse pelo WhatsApp</button>
+            </div>
+            <p class="form-note">Ambiente de demonstração. O envio registra apenas o interesse e abre a triagem da Esteira Smart de Crédito &amp; Risco.</p>
+            <p class="form-status" id="sc-form-projeto-status" aria-live="polite"></p>
+          </form>
+          <div class="panel">
+            <h3>Oportunidades em estruturação</h3>
+            <p>A vitrine de operações da Smart Capital está em formação. As operações aparecem aqui somente depois de passar pela esteira de análise e pela estruturação, com as informações essenciais de cada uma.</p>
+            <div class="row-item">
+              <div>
+                <div class="t">Vitrine em formação</div>
+                <div class="d">Nenhuma operação está aberta para aporte nesta fase. Quando a estrutura regulada estiver em operação, cada operação terá página própria com estrutura, lastro, prazos, riscos e informações essenciais.</div>
+              </div>
+              <span class="badge">Em estruturação</span>
+            </div>
+            <div class="notice" style="margin-top:16px"><strong>Sem captação nesta fase:</strong> não há botão de aporte nesta área e nenhum valor é recebido pela Smart Capital por meio desta página.</div>
+          </div>
+        </div>
+
+        <h3 class="sc-subhead" id="smart-capital-investidores">Cadastro de investidores</h3>
+        <p class="sc-lede">Cadastro de interesse de quem quer participar das operações da Smart Capital quando a estrutura regulada estiver em operação.</p>
+        <div class="sc-grid2">
+          <form class="sc-form" id="sc-form-investidor" novalidate>
+            <h3>Quero investir</h3>
+            <p>Formulário de demonstração de interesse do investidor. Ao enviar, a conversa abre no WhatsApp da Smart Business com os dados preenchidos.</p>
+            <div class="sc-fields">
+              <label>Nome completo<input type="text" name="nome" autocomplete="name" placeholder="Seu nome" /></label>
+              <label>E-mail<input type="email" name="email" autocomplete="email" placeholder="voce@exemplo.com.br" /></label>
+              <label>Frente de interesse
+                <select name="frente">
+                  <option value="">Selecione</option>
+                  <option>Obra em Andamento</option>
+                  <option>Aquisição de Terreno</option>
+                  <option>Antecipação de Recebíveis</option>
+                  <option>Agro &amp; Recebíveis</option>
+                  <option>Securitização de Carteira</option>
+                  <option>Ainda não sei, quero conhecer</option>
+                </select>
+              </label>
+              <label>Faixa de valor que avalia investir<input type="text" name="faixa" inputmode="numeric" placeholder="Ex.: R$ 10.000 a R$ 50.000" /></label>
+            </div>
+            <div class="gate-actions">
+              <button class="btn btn-brand" type="submit">Registrar meu interesse</button>
+            </div>
+            <p class="form-note">Ambiente de demonstração. Este cadastro não abre conta, não recebe Pix e não realiza aporte.</p>
+            <p class="form-status" id="sc-form-investidor-status" aria-live="polite"></p>
+          </form>
+          <div class="panel">
+            <h3>O que este cadastro é, e o que ele não é</h3>
+            <p>Para não restar dúvida sobre a fase atual da Smart Capital:</p>
+            <div class="row-item"><div><div class="t">É cadastro de interesse</div><div class="d">Você entra na lista de interessados e recebe as informações das operações quando elas forem estruturadas.</div></div></div>
+            <div class="row-item"><div><div class="t">Não é abertura de conta</div><div class="d">Conta do investidor, Pix e aporte só abrem com a estrutura regulada em operação.</div></div></div>
+            <div class="row-item"><div><div class="t">Não movimenta dinheiro</div><div class="d">Nesta fase é só cadastro, sem movimentar dinheiro, sem cobrança e sem compromisso de aporte.</div></div></div>
+          </div>
+        </div>
+
+        <h3 class="sc-subhead">Simulador Smart</h3>
+        <div class="sc-sim">
+          <h3>Simule cenários com os seus próprios números</h3>
+          <p>O Simulador Smart é uma ferramenta educacional de matemática financeira. Você escolhe o valor, o prazo e a taxa hipotética, e a calculadora mostra apenas o resultado aritmético desses números, com capitalização composta mensal equivalente.</p>
+          <div class="sim-warn"><strong>Simulação educacional:</strong> este simulador não é promessa de rentabilidade, não é projeção de nenhuma operação e não é recomendação de investimento. Operações reais têm riscos, custos e tributos que esta conta simples não considera, e o resultado de um investimento pode ser menor que o valor aplicado, inclusive com perda.</div>
+          <div class="sim-grid">
+            <label>Valor hipotético (R$)<input type="number" id="sim-valor" min="0" step="100" placeholder="Ex.: 10000" /></label>
+            <label>Prazo (meses)<input type="number" id="sim-prazo" min="1" max="600" step="1" placeholder="Ex.: 12" /></label>
+            <label>Taxa hipotética ao ano (%)<input type="number" id="sim-taxa" min="0" step="0.1" placeholder="Ex.: 10" /></label>
+          </div>
+          <div class="gate-actions" style="margin-bottom:20px">
+            <button class="btn btn-brand" type="button" id="sim-btn">Calcular a simulação</button>
+          </div>
+          <div class="sim-out" aria-live="polite">
+            <div class="cell"><div class="lab">Valor informado</div><div class="val" id="sim-out-valor">—</div></div>
+            <div class="cell"><div class="lab">Resultado aritmético da simulação</div><div class="val" id="sim-out-total">—</div></div>
+            <div class="cell"><div class="lab">Diferença matemática no período</div><div class="val" id="sim-out-diff">—</div></div>
+          </div>
+          <p style="margin:16px 0 0;color:var(--on-deep-soft);font-size:.88rem" id="sim-msg">Preencha os três campos com valores hipotéticos escolhidos por você para ver a conta. A taxa é uma hipótese sua para fins de estudo, não uma taxa oferecida pela Smart Capital.</p>
+        </div>
+
+        <h3 class="sc-subhead">Estruturas &amp; Instrumentos</h3>
+        <p class="sc-lede">Conteúdo educativo, em linguagem própria da Smart Capital, sobre os instrumentos que uma estruturação pode usar. Conhecer o instrumento é o primeiro passo para ler uma operação. Nenhum deles é ofertado nesta página.</p>
+        <div class="sc-inst">
+          <article class="inst">
+            <h3>CRI, Certificado de Recebíveis Imobiliários</h3>
+            <p>Título de renda fixa lastreado em créditos do setor imobiliário, como financiamentos e aluguéis, que transforma recebíveis futuros em valor presente para quem constrói ou vende.</p>
+            <dl>
+              <div><dt>Emite</dt><dd>Companhia securitizadora registrada na CVM</dd></div>
+              <div><dt>Lastro</dt><dd>Créditos imobiliários cedidos à operação</dd></div>
+              <div><dt>Risco</dt><dd>Crédito de quem deve os recebíveis e qualidade do lastro; sem cobertura do FGC</dd></div>
+            </dl>
+          </article>
+          <article class="inst">
+            <h3>CRA, Certificado de Recebíveis do Agronegócio</h3>
+            <p>Instrumento irmão do CRI, voltado ao agro: lastreado em direitos creditórios ligados à produção e à comercialização agropecuária, como vendas futuras de safra e insumos.</p>
+            <dl>
+              <div><dt>Emite</dt><dd>Companhia securitizadora registrada na CVM</dd></div>
+              <div><dt>Lastro</dt><dd>Direitos creditórios do agronegócio</dd></div>
+              <div><dt>Risco</dt><dd>Crédito dos devedores, safra e preço das commodities; sem cobertura do FGC</dd></div>
+            </dl>
+          </article>
+          <article class="inst">
+            <h3>CCB, Cédula de Crédito Bancário</h3>
+            <p>Título que representa uma promessa de pagamento em dinheiro decorrente de uma operação de crédito. É um instrumento direto entre o tomador e quem financia a operação.</p>
+            <dl>
+              <div><dt>Emite</dt><dd>O próprio tomador do crédito, em favor da instituição ou do credor</dd></div>
+              <div><dt>Lastro</dt><dd>A operação de crédito que a cédula representa, com garantias definidas no caso concreto</dd></div>
+              <div><dt>Risco</dt><dd>Crédito do tomador; a cédula em si não tem cobertura do FGC</dd></div>
+            </dl>
+          </article>
+          <article class="inst">
+            <h3>Debêntures</h3>
+            <p>Títulos de dívida emitidos por sociedades por ações para captar recursos de médio e longo prazo, com remuneração, prazo e garantias definidos na escritura de emissão.</p>
+            <dl>
+              <div><dt>Emite</dt><dd>Sociedade por ações emissora</dd></div>
+              <div><dt>Lastro</dt><dd>O crédito geral da emissora e as garantias da escritura, quando houver</dd></div>
+              <div><dt>Risco</dt><dd>Crédito da emissora; sem cobertura do FGC</dd></div>
+            </dl>
+          </article>
+          <article class="inst">
+            <h3>Notas comerciais</h3>
+            <p>Títulos de dívida de curto e médio prazo emitidos por sociedades por ações e, nas hipóteses legais, por outros tipos societários, para financiar o capital de giro e projetos da empresa.</p>
+            <dl>
+              <div><dt>Emite</dt><dd>A sociedade emissora, na forma da lei</dd></div>
+              <div><dt>Lastro</dt><dd>O crédito geral da emissora, com ou sem garantia conforme a emissão</dd></div>
+              <div><dt>Risco</dt><dd>Crédito da emissora; sem cobertura do FGC</dd></div>
+            </dl>
+          </article>
+          <article class="inst">
+            <h3>Equity, participação societária</h3>
+            <p>Participação no capital de uma empresa ou de um projeto, por quotas ou ações. Quem entra em equity vira sócio da operação e participa do resultado, para cima e para baixo.</p>
+            <dl>
+              <div><dt>Emite</dt><dd>A sociedade que recebe o sócio, por aumento de capital ou cessão de participação</dd></div>
+              <div><dt>Lastro</dt><dd>O próprio negócio e seus ativos, sem promessa de pagamento fixo</dd></div>
+              <div><dt>Risco</dt><dd>O maior entre os instrumentos desta lista: resultado variável, possível perda e menor liquidez; sem cobertura do FGC</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <h3 class="sc-subhead">Soluções por finalidade</h3>
+        <p class="sc-lede">Frentes de originação e estruturação da Smart Capital, organizadas pela finalidade do recurso. São frentes de trabalho da esteira, não ofertas públicas: cada caso passa pela análise, pela estruturação e, na fase regulada, pelo canal regulado aplicável.</p>
+        <div class="sc-fins">
+          <div class="sc-fin"><h3>Obra em Andamento</h3><p>Estruturação de captação para incorporações e construções em curso, com liberação e acompanhamento desenhados por etapa da obra.</p></div>
+          <div class="sc-fin"><h3>Aquisição de Terreno</h3><p>Estruturação para compra de terrenos destinados a empreendimentos, com o lastro e as garantias desenhados sobre o próprio ativo e o projeto.</p></div>
+          <div class="sc-fin"><h3>Antecipação de Recebíveis</h3><p>Transformação de recebíveis futuros, como contratos e duplicatas, em liquidez presente para a empresa, com análise do lastro caso a caso.</p></div>
+          <div class="sc-fin"><h3>Agro &amp; Recebíveis</h3><p>Originação e estruturação de operações ligadas ao agronegócio e aos seus recebíveis, incluindo estruturas da família do CRA quando o caso pede.</p></div>
+          <div class="sc-fin"><h3>Securitização de Carteira</h3><p>Estruturação da cessão de carteiras de recebíveis para veículos e instrumentos de mercado, com triagem da carteira e desenho do fluxo.</p></div>
+        </div>
+
+        <h3 class="sc-subhead">Regulação &amp; Transparência Smart</h3>
+        <p class="sc-lede">Quem pode fazer o quê, na forma da regulação brasileira. A Smart Capital não afirma ter licença que não tem: este bloco separa o que a Smart faz hoje do que depende de parceiro regulado ou de autorização própria.</p>
+        <div class="panel">
+          <div class="sc-reg">
+            <div class="ritem"><strong>Oferta pública de crowdfunding</strong><p>Somente por plataforma eletrônica de investimento participativo registrada na CVM, na forma da Resolução CVM 88. Sem esse registro, não há oferta pública por esta página.</p></div>
+            <div class="ritem"><strong>Crédito por plataforma</strong><p>A intermediação de empréstimos entre credores e devedores por meio eletrônico é atividade de sociedade de empréstimo entre pessoas, a SEP, autorizada pelo Banco Central, na forma da Resolução CMN 4.656/2018.</p></div>
+            <div class="ritem"><strong>Emissão de CRI e CRA</strong><p>Somente por companhia securitizadora registrada na CVM. A Smart Capital se apresenta como operação em estruturação para esse papel e não afirma registro que ainda não possui.</p></div>
+            <div class="ritem"><strong>Caminho de correspondente</strong><p>Atividades de recepção e encaminhamento de propostas podem ser exercidas como correspondente, na forma da Resolução CMN 3.954/2011, sempre vinculadas a uma instituição autorizada.</p></div>
+            <div class="ritem"><strong>O que a Smart faz hoje</strong><p>Originação de projetos, análise de crédito e risco pela Esteira Smart, estruturação de operações e educação do investidor. É o trabalho prévio, que não movimenta dinheiro do público.</p></div>
+            <div class="ritem"><strong>O que depende de estrutura regulada</strong><p>Oferta pública, recebimento de aportes, contas de investidor e emissão de títulos dependem de parceiro regulado ou de autorização e registro próprios, conforme a operação.</p></div>
+          </div>
+          <div class="notice" style="margin-top:18px"><strong>Sem cobertura do FGC:</strong> os investimentos em estruturas como CRI, CRA, CCB, debêntures, notas comerciais e participações societárias não contam com cobertura do Fundo Garantidor de Créditos quando aplicável. Investir envolve risco, inclusive de perda do valor aplicado. Leia sempre as informações essenciais da operação antes de decidir.</div>
+        </div>
+      </section>
+
       <section id="conta">
         <div class="sec-head">
           <h2>Conta Smart, a conta dentro do portal</h2>
@@ -1264,6 +1628,22 @@
               <a class="btn btn-brand" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a Smart Business</a>
             </div>
           </article>
+
+          <article class="partner">
+            <span class="num">Área 05</span>
+            <span class="cat">Serviços Tributários</span>
+            <h3>ABLAW Advocacia</h3>
+            <p>Empresa prestadora cadastrada no portal. Os serviços tributários da Prateleira Smart Business, a linha Smart Tax, organizada a partir do benchmark do Tax Group, são prestados pela ABLAW Advocacia, uma entre as demais empresas da rede de prestadores.</p>
+            <ul>
+              <li>Diagnóstico e revisão tributária</li>
+              <li>Planejamento e transição da Reforma Tributária</li>
+              <li>Recuperação de créditos</li>
+              <li>Estruturas societárias e sucessórias</li>
+            </ul>
+            <div class="foot">
+              <a class="btn btn-brand" href="https://wa.me/5581992517866" target="_blank" rel="noopener">Falar com a Smart Business</a>
+            </div>
+          </article>
         </div>
 
         <div class="partner-band">
@@ -1406,6 +1786,70 @@
             aplicarPrateleira();
           });
         });
+      })();
+      (function () {
+        function fmtBRL(v) {
+          return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+        function ligarFormulario(id, statusId, montarMensagem) {
+          var form = document.getElementById(id);
+          var status = document.getElementById(statusId);
+          if (!form) { return; }
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var dados = new FormData(form);
+            var linhas = montarMensagem(dados);
+            var url = "https://wa.me/5581992517866?text=" + encodeURIComponent(linhas.join("\n"));
+            if (status) { status.textContent = "Abrindo o WhatsApp da Smart Business com o seu cadastro de interesse preenchido."; }
+            window.open(url, "_blank", "noopener");
+          });
+        }
+        function campo(dados, nome) {
+          var v = (dados.get(nome) || "").toString().trim();
+          return v || "não informado";
+        }
+        ligarFormulario("sc-form-projeto", "sc-form-projeto-status", function (dados) {
+          return [
+            "Smart Capital, cadastro de projeto (demonstração de interesse)",
+            "Nome: " + campo(dados, "nome"),
+            "Empresa ou projeto: " + campo(dados, "empresa"),
+            "Tipo de projeto: " + campo(dados, "tipo"),
+            "Valor que pretende captar: " + campo(dados, "valor"),
+            "Resumo: " + campo(dados, "resumo")
+          ];
+        });
+        ligarFormulario("sc-form-investidor", "sc-form-investidor-status", function (dados) {
+          return [
+            "Smart Capital, cadastro de investidor (demonstração de interesse)",
+            "Nome: " + campo(dados, "nome"),
+            "E-mail: " + campo(dados, "email"),
+            "Frente de interesse: " + campo(dados, "frente"),
+            "Faixa de valor que avalia investir: " + campo(dados, "faixa"),
+            "Ciente de que, nesta fase, é só cadastro de interesse, sem conta, Pix ou aporte."
+          ];
+        });
+        var btn = document.getElementById("sim-btn");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var valor = parseFloat(document.getElementById("sim-valor").value);
+            var prazo = parseFloat(document.getElementById("sim-prazo").value);
+            var taxa = parseFloat(document.getElementById("sim-taxa").value);
+            var msg = document.getElementById("sim-msg");
+            var outValor = document.getElementById("sim-out-valor");
+            var outTotal = document.getElementById("sim-out-total");
+            var outDiff = document.getElementById("sim-out-diff");
+            if (!(valor > 0) || !(prazo > 0) || !(taxa >= 0)) {
+              if (msg) { msg.textContent = "Preencha os três campos com valores válidos escolhidos por você para ver a conta educacional."; }
+              return;
+            }
+            var taxaMensal = Math.pow(1 + taxa / 100, 1 / 12) - 1;
+            var total = valor * Math.pow(1 + taxaMensal, prazo);
+            outValor.textContent = fmtBRL(valor);
+            outTotal.textContent = fmtBRL(total);
+            outDiff.textContent = fmtBRL(total - valor);
+            if (msg) { msg.textContent = "Conta educacional com os valores hipotéticos que você escolheu: capitalização composta à taxa hipotética informada, sem custos, impostos ou riscos. Não é promessa de rentabilidade, projeção de operação nem recomendação de investimento."; }
+          });
+        }
       })();
       (function () {
         var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
