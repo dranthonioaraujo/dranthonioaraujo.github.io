@@ -122,10 +122,10 @@
       .topbar .btn { padding: 8px 14px; font-size: .88rem; flex: none; }
       @media (max-width: 860px) { .topbar .btn { display: none; } .brand small { display: none; } }
 
-      /* ---------- Hero: os dois pilares, separados ---------- */
+      /* ---------- Hero: abertura de conta, entrada direta ---------- */
       .hero { background: var(--deep); color: var(--on-deep); border-bottom: 4px solid var(--tiffany); scroll-margin-top: 132px; }
-      .hero-in { padding: 56px 0 48px; display: grid; grid-template-columns: 1fr; gap: 34px; }
-      @media (max-width: 860px) { .hero-in { padding: 40px 0 36px; gap: 26px; } }
+      .hero-in { padding: 44px 0 40px; display: grid; grid-template-columns: 1fr; gap: 26px; }
+      @media (max-width: 860px) { .hero-in { padding: 32px 0 30px; gap: 20px; } }
       .hero-intro { max-width: 46rem; }
       .hero h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.12; font-weight: 600; margin: 0 0 16px; }
       .hero h1 em { color: var(--tiffany); font-style: italic; }
@@ -148,13 +148,12 @@
       .gate-card ul li::before { content: ""; position: absolute; left: 2px; top: .52em; width: 7px; height: 7px; border-radius: 2px; background: var(--tiffany); }
       .gate-card ul li strong { font-weight: 700; }
       .gate-actions { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; }
-      .gate-note { margin: 0; font-size: .92rem; color: var(--on-deep-soft); }
-      .gate-note a { color: var(--tiffany); font-weight: 600; text-underline-offset: 3px; }
-      .hero-side { border-top: 2px solid var(--tiffany); padding-top: 18px; }
-      .hero-side dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 28px; }
-      @media (max-width: 640px) { .hero-side dl { grid-template-columns: 1fr; } }
-      .hero-side dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--on-deep-soft); margin-bottom: 2px; }
-      .hero-side dd { margin: 0; font-family: "Spectral", Georgia, serif; font-size: 1.25rem; font-weight: 600; }
+      /* ---------- Faixa de números, abaixo do hero ---------- */
+      .proof-strip { margin-top: 40px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--tiffany); border-radius: 16px; padding: 22px 26px; box-shadow: var(--shadow); }
+      .proof-strip dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 28px; }
+      @media (max-width: 640px) { .proof-strip dl { grid-template-columns: 1fr; } }
+      .proof-strip dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
+      .proof-strip dd { margin: 0; font-family: "Spectral", Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); }
 
       /* ---------- Sections ---------- */
       section { padding: 56px 0 8px; scroll-margin-top: 132px; }
@@ -459,25 +458,20 @@
     <div class="hero" id="topo">
       <div class="wrap hero-in">
         <div class="hero-intro">
-          <h1>Be <em>Smart.</em> Dois pilares, duas portas de entrada.</h1>
-          <p class="lede">O portal Smart Business se organiza em dois pilares separados. De um lado, a fintech de serviços, onde embaixadores e empresas se encontram. Do outro, a Smart Capital, a securitizadora do grupo que operacionaliza o crowdfunding do portal, com projetos que captam com estrutura e investidores que participam das operações. Escolha o seu pilar e entre pela porta dele.</p>
+          <h1>Abra sua conta e seja <em>Smart.</em></h1>
+          <p class="lede">Duas portas, uma conta: represente serviços e receba comissões na Fintech de serviços, ou participe das operações da Smart Capital. Escolha a sua porta e abra a conta.</p>
         </div>
 
-        <div class="gate" aria-label="Os dois pilares do portal">
+        <div class="gate" aria-label="As duas portas de entrada do portal">
           <article class="gate-card">
             <div class="gate-top">
-              <span class="gate-label">Pilar 1</span>
+              <span class="gate-label">Pilar 1 · Fintech de serviços</span>
               <span class="badge">Ambiente de demonstração</span>
             </div>
-            <h2>Fintech de serviços</h2>
-            <p>O pilar onde embaixadores representam empresas de serviços e ganham comissão usando a infraestrutura do portal, e onde empresas encontram embaixadores para representar seus produtos.</p>
-            <ul>
-              <li><strong>Embaixadores:</strong> represente serviços, acompanhe suas comissões e receba na Conta Smart</li>
-              <li><strong>Empresas:</strong> cadastre seus serviços e encontre embaixadores para representar seus produtos</li>
-              <li><strong>Infraestrutura:</strong> conta digital, extrato por cliente e movimentação dentro do portal</li>
-            </ul>
+            <h2>Abrir minha conta</h2>
+            <p>Conta Smart para embaixadores e empresas: represente serviços, acompanhe comissões e movimente dentro do portal.</p>
             <div class="gate-actions">
-              <a class="btn btn-brand" href="embaixadores/">Entrar no módulo de Embaixadores</a>
+              <a class="btn btn-brand" href="embaixadores/">Abrir minha conta</a>
               <a class="btn btn-ghost" href="#conta">Conhecer a Conta Smart</a>
             </div>
           </article>
@@ -488,41 +482,34 @@
               <span class="badge">Em estruturação</span>
             </div>
             <h2>Smart Capital</h2>
-            <p>A Smart Capital é a operação de securitizadora do grupo Smart Business que operacionaliza o crowdfunding do portal. De um lado, projetos imobiliários ou não que captam com estrutura. Do outro, investidores que participam das operações.</p>
-            <ul>
-              <li><strong>Para captar:</strong> cadastre o projeto e passe pela análise e pela estruturação da Smart Capital</li>
-              <li><strong>Para investir:</strong> cadastre seu interesse, leia as operações e as informações essenciais de cada uma</li>
-              <li><strong>Nesta fase:</strong> cadastros e estruturação, sem movimentação de dinheiro e sem aporte ativo</li>
-            </ul>
+            <p>Capte com estrutura para o seu projeto ou registre seu interesse para investir nas operações do portal.</p>
             <div class="gate-actions">
               <a class="btn btn-brand" href="#smart-capital-projetos">Cadastrar projeto</a>
               <a class="btn btn-ghost" href="#smart-capital-investidores">Quero investir</a>
             </div>
           </article>
         </div>
-
-        <p class="gate-note">Calculadoras Smart Tax, prateleira de serviços, trilhas de estudo, parceiros e biblioteca continuam no <a href="#topo">menu do portal</a>, no topo da página.</p>
-
-        <div class="hero-side">
-          <dl>
-            <div>
-              <dt>Quem assina</dt>
-              <dd>Smart Business, consultoria e tecnologia</dd>
-            </div>
-            <div>
-              <dt>Estruturas desenhadas</dt>
-              <dd>Mais de 50 holdings e estruturas offshore</dd>
-            </div>
-            <div>
-              <dt>Patrimônio em estruturação</dt>
-              <dd>Quase R$ 1 bilhão</dd>
-            </div>
-          </dl>
-        </div>
       </div>
     </div>
 
     <main class="wrap">
+      <div class="proof-strip" aria-label="Quem assina e o que já foi estruturado">
+        <dl>
+          <div>
+            <dt>Quem assina</dt>
+            <dd>Smart Business, consultoria e tecnologia</dd>
+          </div>
+          <div>
+            <dt>Estruturas desenhadas</dt>
+            <dd>Mais de 50 holdings e estruturas offshore</dd>
+          </div>
+          <div>
+            <dt>Patrimônio em estruturação</dt>
+            <dd>Quase R$ 1 bilhão</dd>
+          </div>
+        </dl>
+      </div>
+
       <section id="conceito">
         <div class="sec-head">
           <h2>O conceito Smart</h2>

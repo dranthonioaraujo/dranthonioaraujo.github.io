@@ -464,7 +464,7 @@
       .trade-note { margin-top:14px; font-size:.86rem; color:var(--muted); text-align:center; line-height:1.5; }
       @media (max-width:760px){ .trade-grid{grid-template-columns:1fr;} }
 
-      /* Crypto wallet / Binance */
+      /* Crypto wallet */
       .wallet-status { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
       .pill { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); }
       .pill .dot { width:8px; height:8px; border-radius:50%; background:var(--positive); flex:none; }
@@ -487,7 +487,7 @@
       .cmd p { font-size:.84rem; color:var(--muted); }
       @media (max-width:760px){ .holdings,.cmd-grid{grid-template-columns:1fr;} .net-wrap{overflow:hidden;} .net-table th:nth-child(3),.net-table td:nth-child(3){display:none;} }
 
-      /* Ecosystem / subaccounts */
+      /* Ecosystem / accounts */
       .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .backlog-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
       .backlog-list li { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
@@ -614,125 +614,39 @@
       <section class="hero hero-first">
         <p class="kicker">Smart Business · Primeira coisa: abra sua conta</p>
         <h1>Abra sua conta. <span class="accent">O resto começa aqui.</span></h1>
-        <p class="lead">Sem conta, ninguém recebe comissão e nenhuma empresa vende com a rede. Escolha a sua porta abaixo e abra agora. A abertura é guiada, uma etapa por tela, logo abaixo.</p>
+        <p class="lead">Escolha a sua porta e abra agora: a abertura é guiada, uma etapa por tela, e leva poucos minutos.</p>
 
         <div class="dual-cta" aria-label="Abra sua conta como embaixador ou como empresa">
           <article class="cta-card ambassador">
             <span class="cta-tag">Para você · Embaixador</span>
             <h2>Abra sua conta, torne-se embaixador</h2>
-            <p>Tenha várias empresas lhe pagando comissão. Você indica, as empresas conectadas vendem, e a comissão cai na sua subconta aqui dentro. Entra bloqueada, libera a seu pedido e você movimenta por Pix, boleto, transferência entre embaixadores e stablecoins, sem sair do portal.</p>
-            <a class="btn btn-primary" href="#abrir-conta" style="text-decoration:none;">Abrir minha conta de embaixador</a>
-            <p class="cta-note">Abertura gratuita. Fluxo guiado logo abaixo, etapa por etapa.</p>
+            <p>Você indica, as empresas conectadas vendem e a comissão cai na sua conta aqui dentro, para movimentar por Pix, boleto, transferência entre embaixadores e stablecoins, sem sair do portal.</p>
+            <a class="btn btn-primary" href="#cadastro-title" style="text-decoration:none;">Abrir minha conta de embaixador</a>
+            <p class="cta-note">Abertura gratuita, guiada passo a passo logo abaixo.</p>
           </article>
 
           <article class="cta-card company">
             <span class="cta-tag">Para sua empresa · Na Smart</span>
             <h2>Abra sua conta na Smart</h2>
-            <p>Tenha vários embaixadores representando seu produto. Cadastre sua empresa, conecte o que você vende e a rede passa a indicar para você. Você propõe a comissão por produto, o embaixador aceita ou negocia, e a Smart Business retém o percentual dela sobre cada operação.</p>
+            <p>Cadastre sua empresa, conecte o que você vende e a rede de embaixadores passa a indicar para você. Você propõe a comissão por produto, e a Smart Business retém o percentual dela sobre cada operação.</p>
             <a class="btn btn-deep" href="#cadastro-empresa" style="text-decoration:none;">Abrir conta da minha empresa</a>
             <p class="cta-note">Cadastro da empresa na tela Empresas do módulo, mais abaixo.</p>
           </article>
         </div>
 
-        <p class="hero-foot">Smart Business, empresa de consultoria e tecnologia. Fintech de vendas e centro de networking. O Smart Tax é o produto âncora do portal, e outras empresas conectam seus produtos e serviços na mesma prateleira.</p>
-      </section>
-
-      <section class="section" id="abrir-conta" aria-labelledby="abrir-title">
-        <div class="section-head">
-          <div>
-            <h2 id="abrir-title">Fluxo de abertura: do link à conta ativa</h2>
-            <p class="sub">Resposta direta à pergunta: sim, você envia um link, o embaixador clica e abre a conta por ele, sem código de convite e sem falar com ninguém antes. Só que o fluxo que vale, já adequado ao padrão das fintechs e ao Banco Central, não termina no formulário. Juridicamente, a conta do embaixador é uma conta de pagamento pré-paga mantida pela instituição de pagamento parceira, no modelo Asaas, e o portal conduz a jornada. Depois do formulário vêm a confirmação de contato, o aceite do termo com registro, a criação da subconta no parceiro, o envio de documento e selfie, e a análise. A conta só fica 100% ativa quando o parceiro aprova. Cada etapa abaixo está marcada pela sua natureza: exigência regulatória, exigência do parceiro ou regra de negócio do portal.</p>
-          </div>
-        </div>
-        <div class="open-grid">
-          <div class="panel">
-            <h3>Link de abertura da conta</h3>
-            <p class="desc">É este link que a pessoa recebe, por WhatsApp, e-mail ou onde o portal divulgar. Quem clica cai na tela inicial da abertura, que explica em linguagem simples o que a conta é, quem é a instituição parceira e quais são as regras básicas, os riscos e as medidas de segurança, antes de qualquer dado ser pedido.</p>
-            <div class="link-box">
-              <input type="text" id="openLink" readonly value="https://smartbusiness.com.br/abra-sua-conta" aria-label="Link de abertura da conta" />
-              <button class="btn btn-deep" id="copyOpenLink" type="button">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copiar link
-              </button>
-            </div>
-            <div class="code-row">Abertura gratuita <code>CONTA DE PAGAMENTO + EMBAIXADOR</code></div>
-            <a class="btn btn-primary" href="#cadastro-title" style="text-decoration:none; width:100%; margin-top:18px;">Começar a abertura guiada</a>
-            <p class="desc" style="margin-top:14px;">Nesta demonstração, o assistente guiado abaixo simula as etapas 2 a 5 do fluxo, uma etapa por tela, com o aceite registrado em tela. Documento, selfie, análise e saldo real só existem com o servidor e a conta do parceiro, conforme a seção de benchmark.</p>
-          </div>
-          <div class="panel">
-            <h3>Estados da conta, sem promessa errada</h3>
-            <p class="desc">A subconta nasce no parceiro assim que o aceite é registrado, mas nasce em análise. O portal mostra o estado real, etapa por etapa.</p>
-            <ul class="state-list">
-              <li><code>CRIADA</code><div><strong>Subconta criada no parceiro</strong><p>Já existe, com identificador próprio. Segundo a documentação do Asaas, já fica habilitada para criar cobranças e realizar transferências.</p></div></li>
-              <li><code>EM ANÁLISE</code><div><strong>Documentos em análise</strong><p>Análise de documentos em até 48 horas. A prova de vida, que é a selfie, é aprovada em cerca de 5 minutos em aproximadamente 90% dos casos, segundo o Asaas.</p></div></li>
-              <li><code>PENDENTE</code><div><strong>Falta documento ou dado</strong><p>O portal mostra a pendência a partir do retorno do parceiro e gera novo link quando um documento enviado por link é reprovado.</p></div></li>
-              <li><code>ATIVA</code><div><strong>Conta 100% aprovada</strong><p>Só quando o status geral do parceiro retorna aprovado. Aí liberam a visão completa de saldo e extrato e o crédito das comissões. Saque e Pix plenos antes dessa aprovação não estão confirmados na documentação do parceiro, então o portal não promete saque antes dela.</p></div></li>
-            </ul>
-          </div>
-        </div>
-        <div class="flow-steps" aria-label="Passo a passo da abertura da conta">
-          <article class="flow-step">
-            <div class="num">1</div>
-            <h3>Clique no link</h3>
-            <p>O embaixador chega pelo link de abertura. A tela inicial explica que a conta é de pagamento pré-paga, mantida pela instituição parceira, e apresenta as regras básicas antes da contratação.</p>
-            <span class="nature portal">Portal</span>
-          </article>
-          <article class="flow-step">
-            <div class="num">2</div>
-            <h3>Identificação inicial</h3>
-            <p>Nome completo, CPF, data de nascimento, e-mail e celular, fornecidos pela própria pessoa. É o mínimo de identificação da Circular BCB 3.978/2020, artigo 16, e são campos obrigatórios na criação da subconta no Asaas.</p>
-            <span class="nature reg">Regulatório</span> <span class="nature">Parceiro Asaas</span>
-          </article>
-          <article class="flow-step">
-            <div class="num">3</div>
-            <h3>Confirmação de contato</h3>
-            <p>Código enviado por SMS e por e-mail. Só avança com o contato confirmado. É a prática de mercado do Inter e do Mercado Pago e é o que liga o aceite do termo à pessoa certa.</p>
-            <span class="nature portal">Portal, boa prática</span>
-          </article>
-          <article class="flow-step">
-            <div class="num">4</div>
-            <h3>Qualificação</h3>
-            <p>Endereço completo com CEP válido, renda mensal e declaração de pessoa politicamente exposta, a PEP. Para pessoa jurídica, tipo de empresa e, quando houver, regime tributário e beneficiário final.</p>
-            <span class="nature reg">Regulatório</span> <span class="nature">Parceiro Asaas</span>
-          </article>
-          <article class="flow-step">
-            <div class="num">5</div>
-            <h3>Aceite do termo, registrado</h3>
-            <p>Termo completo na tela, com versão identificada, caixa de aceite desmarcada e botão próprio de confirmação. O sistema grava o recibo do aceite. Sem aceite registrado, a subconta não é criada. Detalhe na seção do aceite, abaixo.</p>
-            <span class="nature reg">Regulatório</span> <span class="nature portal">Portal</span>
-          </article>
-          <article class="flow-step">
-            <div class="num">6</div>
-            <h3>Subconta criada no parceiro</h3>
-            <p>O servidor do portal cria a subconta na instituição parceira com os dados das etapas 2 a 4 e guarda as chaves dela em cofre, nunca no navegador. Estado interno: criada.</p>
-            <span class="nature">Parceiro Asaas</span>
-          </article>
-          <article class="flow-step">
-            <div class="num">7</div>
-            <h3>Documento e selfie</h3>
-            <p>O portal consulta as pendências do parceiro e leva o embaixador ao link de envio dele, o onboarding, para documento de identificação e selfie de prova de vida. A lista de documentos é a que o parceiro retornar para aquela conta, não uma lista fechada prometida na tela.</p>
-            <span class="nature reg">Regulatório</span> <span class="nature">Parceiro Asaas</span>
-          </article>
-          <article class="flow-step">
-            <div class="num">8</div>
-            <h3>Análise e conta ativa</h3>
-            <p>O portal acompanha o status pelo parceiro e mostra o progresso. Com a aprovação geral, a conta fica ativa, com saldo, extrato e comissões. Depois, atualização cadastral periódica e confirmação anual dos dados comerciais.</p>
-            <span class="nature">Parceiro Asaas</span> <span class="nature reg">Regulatório</span>
-          </article>
-        </div>
       </section>
 
       <section class="section" aria-labelledby="cadastro-title">
         <div class="section-head">
           <div>
             <h2 id="cadastro-title">Abertura da conta do embaixador</h2>
-            <p class="sub">A abertura acontece em um assistente guiado, uma etapa por tela, já no desenho do benchmark: dados pessoais, endereço, renda e declarações, aceite do termo com registro e confirmação. Ao aceitar o termo na etapa 4, a subconta é criada no parceiro e entra em análise, com documento e selfie na etapa seguinte do fluxo. A regra base de comissão fica registrada no próprio termo aceito. Depois, empresa e embaixador se autorregulam por produto, e a Smart Business retém o percentual dela sobre cada operação.</p>
+            <p class="sub">A abertura acontece em um assistente guiado, uma etapa por tela: dados pessoais, endereço, renda e declarações, aceite do termo com registro e confirmação. Ao aceitar o termo na etapa 4, a conta é criada e entra em análise, com documento e selfie na etapa seguinte.</p>
           </div>
         </div>
         <div class="cadastro-grid">
           <div class="panel">
             <h3>Assistente de abertura da conta</h3>
-            <p class="desc">Uma etapa por tela: dados pessoais, endereço, renda e declarações com a regra de comissão, termo de aceite e confirmação com o recibo. São os campos que a instituição parceira exige para criar a subconta. Nesta demonstração nenhum dado sai da página e nenhum CPF é validado de verdade. Na operação real, a confirmação de contato por código, etapa 3 do fluxo de abertura, acontece entre o preenchimento e o aceite. O percentual base registrado na etapa 3 é o ponto de partida: por produto, o embaixador pode aceitar ou negociar o percentual proposto por cada empresa conectada.</p>
+            <p class="desc">Uma etapa por tela: dados pessoais, endereço, renda e declarações com a regra de comissão, termo de aceite e confirmação com o recibo. Nesta demonstração nenhum dado sai da página e nenhum CPF é validado de verdade. O percentual base registrado na etapa 3 é o ponto de partida: por produto, você pode aceitar ou negociar o percentual proposto por cada empresa conectada.</p>
                         <div class="wizard" id="wizard">
               <div class="wiz-progress">
                 <div class="wiz-bar" aria-hidden="true"><div class="wiz-bar-fill" id="wizBarFill"></div></div>
@@ -831,12 +745,12 @@
                     <h4>Termo de abertura da conta e do programa de embaixadores</h4>
                     <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">Termo v1.0, texto de demonstração. Na operação real, a versão vigente fica arquivada com o seu hash e uma via fica disponível para você salvar.</p>
                     <div class="term-scroll" id="termText">
-                      <p>1. Natureza da conta. A conta aberta por este fluxo é uma conta de pagamento pré-paga, mantida pela instituição de pagamento parceira do portal, no modelo Asaas. A Smart Business é a plataforma que conduz a abertura e o programa de embaixadores, e não é a instituição autorizada pelo Banco Central que mantém a conta.</p>
+                      <p>1. Natureza da conta. A conta aberta por este fluxo é uma conta de pagamento pré-paga, mantida pela instituição de pagamento parceira do portal. A Smart Business é a plataforma que conduz a abertura e o programa de embaixadores, e não é a instituição de pagamento que mantém a conta.</p>
                       <p>2. Identificação e qualificação. Você declara que os dados informados são seus e verdadeiros. A abertura passa por verificação e validação de identidade e qualificação, com confronto em bases públicas e privadas, por envio de documento de identificação e selfie de prova de vida, e por análise da instituição parceira, que pode pedir documentos adicionais e pode reprovar a abertura.</p>
                       <p>3. Comissão do embaixador. A regra base registrada nesta abertura é o percentual, o tipo e o bloqueio inicial exibidos neste formulário. Por produto, empresa e embaixador podem autorregular percentual diferente, e a Smart Business retém o percentual dela de intermediação sobre cada operação. A comissão só é creditada em conta ativa e segue a regra de bloqueio e de solicitação de liberação do programa.</p>
-                      <p>4. Movimentações. Transferência entre subcontas de embaixadores não tem taxa. Pix para fora do portal tem taxa fixa por operação, compra e venda de stablecoins têm os percentuais da plataforma exibidos no portal, sempre mostrados antes da confirmação.</p>
+                      <p>4. Movimentações. Transferência entre contas de embaixadores não tem taxa. Pix para fora do portal tem taxa fixa por operação, compra e venda de stablecoins têm os percentuais da plataforma exibidos no portal, sempre mostrados antes da confirmação.</p>
                       <p>5. Aceite eletrônico. Você e a Smart Business admitem este aceite eletrônico, feito por caixa de seleção e botão de confirmação, com registro de quem aceitou, da versão e do hash do texto, de data e hora, de IP, de dispositivo e do canal de origem, como meio válido de comprovação de autoria e integridade, nos termos do artigo 10, parágrafo 2º, da MP 2.200-2/2001.</p>
-                      <p>6. Atualização e encerramento. Você deve manter os dados atualizados e confirmar periodicamente os dados comerciais da subconta, conforme exigir a instituição parceira. O encerramento segue as regras do contrato da conta de pagamento disponibilizado pela instituição parceira.</p>
+                      <p>6. Atualização e encerramento. Você deve manter os dados atualizados e confirmar periodicamente os dados comerciais da conta, conforme exigir a instituição parceira. O encerramento segue as regras do contrato da conta de pagamento disponibilizado pela instituição parceira.</p>
                     </div>
                     <div class="term-accept">
                       <input type="checkbox" id="cadTermAccept" />
@@ -847,7 +761,7 @@
                 <div class="wiz-pane" data-pane="5" hidden>
                   <div class="wiz-state">
                     <strong>Estado da conta: EM ANÁLISE</strong>
-                    <p style="margin-top:6px;">A subconta foi criada no parceiro com o aceite registrado. Próximas etapas do fluxo real: envio de documento de identificação e selfie de prova de vida pelo link do parceiro, com análise de documentos em até 48 horas. A conta fica ATIVA, com saldo, extrato e comissões plenos, só com a aprovação geral do parceiro.</p>
+                    <p style="margin-top:6px;">A conta foi criada no parceiro com o aceite registrado. Próximas etapas do fluxo real: envio de documento de identificação e selfie de prova de vida pelo link do parceiro, com análise de documentos em até 48 horas. A conta fica ATIVA, com saldo, extrato e comissões plenos, só com a aprovação geral do parceiro.</p>
                   </div>
                   <div class="receipt" id="termReceipt" role="status" aria-live="polite"></div>
                   <button class="btn btn-deep" type="button" id="wizGoPanel" style="width:100%; margin-top:16px;">Ver o painel da minha conta</button>
@@ -856,7 +770,7 @@
                 <div class="wiz-nav" id="wizNav">
                   <button class="btn btn-cancel" type="button" id="wizBack">Voltar</button>
                   <button class="btn btn-primary" type="button" id="wizNext">Avançar</button>
-                  <button class="btn btn-primary" type="submit" id="wizAccept" hidden>Aceitar o termo e criar minha subconta</button>
+                  <button class="btn btn-primary" type="submit" id="wizAccept" hidden>Aceitar o termo e criar minha conta</button>
                 </div>
               </form>
             </div>
@@ -881,6 +795,41 @@
         </div>
       </section>
 
+      <section class="section" id="abrir-conta" aria-labelledby="abrir-title">
+        <div class="section-head">
+          <div>
+            <h2 id="abrir-title">Abertura pelo link: envie e a pessoa abre sozinha</h2>
+            <p class="sub">Você envia um link, a pessoa clica e abre a conta por ele, sem código de convite e sem falar com ninguém antes. A conta nasce em análise e só fica ativa com a aprovação.</p>
+          </div>
+        </div>
+        <div class="open-grid">
+          <div class="panel">
+            <h3>Link de abertura da conta</h3>
+            <p class="desc">É este link que a pessoa recebe, por WhatsApp, e-mail ou onde o portal divulgar. Quem clica cai direto na abertura guiada, no topo desta página.</p>
+            <div class="link-box">
+              <input type="text" id="openLink" readonly value="https://smartbusiness.com.br/abra-sua-conta" aria-label="Link de abertura da conta" />
+              <button class="btn btn-deep" id="copyOpenLink" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar link
+              </button>
+            </div>
+            <div class="code-row">Abertura gratuita <code>CONTA DE PAGAMENTO + EMBAIXADOR</code></div>
+            <a class="btn btn-primary" href="#cadastro-title" style="text-decoration:none; width:100%; margin-top:18px;">Começar a abertura guiada</a>
+            <p class="desc" style="margin-top:14px;">Nesta demonstração, o assistente guiado no topo da página simula a abertura, uma etapa por tela, com o aceite registrado em tela. Documento, selfie, análise e saldo real entram na operação com o servidor no ar.</p>
+          </div>
+          <div class="panel">
+            <h3>Estados da conta, sem promessa errada</h3>
+            <p class="desc">A conta nasce assim que o aceite é registrado, mas nasce em análise. O portal mostra o estado real, etapa por etapa.</p>
+            <ul class="state-list">
+              <li><code>CRIADA</code><div><strong>Conta criada</strong><p>Já existe, com identificador próprio, pronta para o envio de documento e selfie.</p></div></li>
+              <li><code>EM ANÁLISE</code><div><strong>Documentos em análise</strong><p>Análise de documentos em até 48 horas. A selfie de prova de vida costuma ser aprovada em poucos minutos.</p></div></li>
+              <li><code>PENDENTE</code><div><strong>Falta documento ou dado</strong><p>O portal mostra a pendência e gera novo link quando um documento precisa ser reenviado.</p></div></li>
+              <li><code>ATIVA</code><div><strong>Conta 100% aprovada</strong><p>Só com a aprovação geral. Aí liberam a visão completa de saldo e extrato e o crédito das comissões. Antes dessa aprovação, o portal não promete saque.</p></div></li>
+            </ul>
+          </div>
+        </div>
+        </section>
+
       <section class="steps" aria-label="Como funciona o programa">
         <article class="step">
           <div class="num">01</div>
@@ -895,74 +844,8 @@
         <article class="step">
           <div class="num">03</div>
           <h3>Compra, vende e movimenta</h3>
-          <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Para outro embaixador, a transferência entre subcontas é instantânea e sem taxa. Pix para fora do portal tem taxa fixa de R$ 8,50 por operação.</p>
+          <p>Com o saldo liberado você faz Pix, paga boleto ou negocia stablecoins aqui mesmo: compra em reais em segundos e vende de volta para reais quando quiser, sem sair do portal. Para outro embaixador, a transferência entre contas é instantânea e sem taxa. Pix para fora do portal tem taxa fixa de R$ 8,50 por operação.</p>
         </article>
-      </section>
-
-      <section class="section" aria-labelledby="bench-title">
-        <div class="section-head">
-          <div>
-            <h2 id="bench-title">Benchmark: como as fintechs abrem e o que o Banco Central exige</h2>
-            <p class="sub">Leitura feita em 19/12/2026, em páginas oficiais das instituições e nos textos das normas. Onde a fonte oficial diverge ou não foi localizada, isso está dito na própria linha, sem completar com suposição.</p>
-          </div>
-        </div>
-        <div class="open-grid">
-          <div class="panel bench-wrap">
-            <h3>O padrão de mercado: Inter e Mercado Pago</h3>
-            <p class="desc">A sequência confirmada nas páginas oficiais é a mesma nas duas: dados cadastrais, validação de contato por código, documento com foto, selfie ou prova de vida, revisão, análise e conta ativa. O que muda é o que cada uma simplifica.</p>
-            <table class="bench-table">
-              <thead><tr><th>Item</th><th>Inter (oficial)</th><th>Mercado Pago (oficial)</th></tr></thead>
-              <tbody>
-                <tr><td data-h="Item">Identificação inicial</td><td data-h="Inter">Nome, CPF e nascimento</td><td data-h="Mercado Pago">CPF ou CNPJ, nome e nascimento</td></tr>
-                <tr><td data-h="Item">Validação de contato</td><td data-h="Inter">Sim, validar e-mail e celular</td><td data-h="Mercado Pago">Sim, códigos por e-mail e celular</td></tr>
-                <tr><td data-h="Item">Documento com foto</td><td data-h="Inter">Sim no fluxo completo. Não no fluxo simplificado, só com selfie</td><td data-h="Mercado Pago">Sim, frente e verso pelo app</td></tr>
-                <tr><td data-h="Item">Selfie ou prova de vida</td><td data-h="Inter">Sim, nos dois fluxos</td><td data-h="Mercado Pago">Sim, tirada no app no cadastro</td></tr>
-                <tr><td data-h="Item">Comprovante de endereço</td><td data-h="Inter">Sim no fluxo completo, aceita em nome de terceiros</td><td data-h="Mercado Pago">Não consta na página principal. Outra página oficial da própria instituição o lista, então as páginas divergem: trate como pode ser pedido</td></tr>
-                <tr><td data-h="Item">Prazo de análise divulgado</td><td data-h="Inter">Até 3 dias úteis para pessoa física e 2 para pessoa jurídica. No fluxo simplificado, validação em até 5 minutos</td><td data-h="Mercado Pago">Validação em minutos, podendo levar algumas horas com revisão manual</td></tr>
-                <tr><td data-h="Item">Liberado ao aprovar</td><td data-h="Inter">Número da conta, chaves Pix e cartão virtual</td><td data-h="Mercado Pago">Pix, transferências e cartão virtual</td></tr>
-                <tr><td data-h="Item">Fica para depois</td><td data-h="Inter">Cartão físico e crédito, que é análise separada, em até 48 horas</td><td data-h="Mercado Pago">Crédito, sem detalhamento na página lida</td></tr>
-              </tbody>
-            </table>
-            <p class="desc" style="margin-top:14px;">Duas ressalvas honestas do benchmark. Primeira: o próprio Inter publica dois fluxos que se contradizem sobre documento e comprovante, o completo e o simplificado só com selfie e validação em bases oficiais. A leitura correta não é copiar uma lista única, e sim copiar o princípio: camadas por risco e por limite, que a regulação admite como qualificação simplificada com limites de saldo e de aportes. Segunda: do Nubank, nenhuma página oficial com o passo a passo foi localizada nesta pesquisa, só páginas de terceiros. Ordem, comprovante e prazo do Nubank ficam como não confirmados e não entram neste fluxo como fato.</p>
-            <ul class="src-list">
-              <li>Inter, abertura rápida de conta: <a href="https://blog.inter.co/abertura-rapida-conta/" target="_blank" rel="noopener">blog.inter.co/abertura-rapida-conta</a></li>
-              <li>Inter, fluxo simplificado: <a href="https://blog.inter.co/abrir-conta-sem-burocracia/" target="_blank" rel="noopener">blog.inter.co/abrir-conta-sem-burocracia</a></li>
-              <li>Mercado Pago, documentos para abrir conta digital: <a href="https://www.mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago" target="_blank" rel="noopener">mercadopago.com.br/blog/documentos-abrir-conta-digital-mercado-pago</a></li>
-              <li>Asaas, criação de subcontas: <a href="https://docs.asaas.com/docs/criacao-de-subcontas" target="_blank" rel="noopener">docs.asaas.com/docs/criacao-de-subcontas</a></li>
-              <li>Asaas, onboarding e envio de documentos via link: <a href="https://docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link" target="_blank" rel="noopener">docs.asaas.com/docs/onboarding-e-envio-de-documentos-via-link</a></li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h3>O que o Banco Central exige, e o que ele não exige</h3>
-            <p class="desc">A regulação não traz uma lista fechada de documentos e não nomeia selfie. Ela exige o resultado: verificar e validar a identidade e a qualificação da pessoa, com confronto em bases públicas e privadas. Selfie e documento são o meio que o mercado usa para cumprir isso no canal digital.</p>
-            <ul class="rule-list" style="margin-top:4px;">
-              <li><span>Marco da conta</span><span>Conta de pagamento, Lei 12.865/2013 e Resolução BCB 96/2021. A conta é do titular perante a instituição parceira, o portal conduz a jornada</span></li>
-              <li><span>Identificação mínima, pessoa física</span><span>Nome completo e CPF, coletados, verificados e validados, Circular BCB 3.978/2020, artigo 16</span></li>
-              <li><span>Qualificação</span><span>Local de residência e renda, artigo 18. PEP e familiares ou colaboradores próximos, artigos 19 e 27. Beneficiário final na pessoa jurídica, até o limite de referência de 25% de participação, artigos 24 e 25</span></li>
-              <li><span>Barreira de início</span><span>É vedado iniciar a relação sem identificação e qualificação concluídas, artigo 23. Tolerância de até 30 dias só para insuficiência de qualificação, nunca de identificação</span></li>
-              <li><span>Comprovante de endereço</span><span>Não é exigido como documento pela Circular. Ela exige identificar o local de residência. Pedir o comprovante é decisão de risco da instituição, por isso uma fintech pede e outra não</span></li>
-              <li><span>Listas de sanções</span><span>A triagem é feita pela instituição parceira. Nesta pesquisa, a exigência expressa não foi confirmada no texto da Circular 3.978 lido, a base indicada por fontes secundárias é a Lei 13.810/2019 e a Resolução BCB 44/2020. Confirmar com o jurídico do parceiro antes de afirmar em peça</span></li>
-              <li><span>Guarda dos registros</span><span>Informações de conhecimento do cliente e registros de operações guardados por no mínimo 10 anos, artigo 67 da Circular 3.978/2020</span></li>
-              <li><span>Prazo da conta encerrada</span><span>Divergente nas fontes: a reprodução consultada da Resolução BCB 96/2021 fala em 5 anos e fonte secundária aponta 10 anos após alterações de 2025. Confirmar o texto consolidado vigente antes de fixar prazo em documento jurídico</span></li>
-            </ul>
-            <h3 style="margin-top:22px;">O aceite do termo: como fica válido</h3>
-            <p class="desc">Não é exigido certificado ICP-Brasil para este contrato privado. A base é o artigo 10, parágrafo 2º, da MP 2.200-2/2001: outro meio de comprovação de autoria e integridade é válido desde que admitido pelas partes. A Lei 14.063/2020, artigo 4º, entra como referência dos níveis simples, avançada e qualificada, com a ressalva de que o capítulo dela sobre assinaturas, pelo artigo 2º, parágrafo único, não se aplica a interações entre privados. Nenhuma fintech pesquisada publica em página aberta a trilha do seu aceite, IP, dispositivo e versão. A prática documentada de registro com data, hora, IP, dispositivo e versão vem de plataforma brasileira não financeira, a Eduzz, e é adotada aqui como desenho defensável, não como norma do Banco Central.</p>
-            <ul class="rule-list">
-              <li><span>Texto do termo</span><span>Integral e acessível antes do clique, com versão identificada e via para salvar. A instituição deve disponibilizar via do contrato ao titular, inclusive por meio eletrônico</span></li>
-              <li><span>Ato de aceite</span><span>Caixa de seleção desmarcada e botão próprio. Nada de aceite pré-marcado</span></li>
-              <li><span>Recibo do aceite</span><span>Quem aceitou, versão e hash do texto, data e hora do servidor, IP, dispositivo, canal de origem e o resultado. Sem esse registro, o clique sozinho é prova frágil</span></li>
-              <li><span>Cláusula no termo</span><span>As partes admitem o aceite eletrônico com registro como meio válido de comprovação de autoria e integridade</span></li>
-              <li><span>Nova versão do termo</span><span>Novo aceite registrado a cada versão material, com a movimentação bloqueada até aceitar</span></li>
-            </ul>
-            <ul class="src-list">
-              <li>Banco Central, Circular 3.978/2020: <a href="https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50905/Circ_3978_v4_P.pdf" target="_blank" rel="noopener">normativos.bcb.gov.br, Circular 3.978/2020</a></li>
-              <li>Planalto, Lei 12.865/2013: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12865.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 12.865/2013</a></li>
-              <li>Planalto, Lei 14.063/2020: <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm" target="_blank" rel="noopener">planalto.gov.br, Lei 14.063/2020</a></li>
-              <li>Planalto, MP 2.200-2/2001: <a href="http://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm" target="_blank" rel="noopener">planalto.gov.br, MP 2.200-2/2001</a></li>
-              <li>Eduzz, Central de Termos e aceite: <a href="https://ajuda.eduzz.com/o-que-e-a-central-de-termos-da-eduzz" target="_blank" rel="noopener">ajuda.eduzz.com, Central de Termos</a></li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <section class="section" aria-labelledby="modulo-title">
@@ -990,7 +873,7 @@
         <div class="section-head">
           <div>
             <h2 id="empresa-title">Para empresas: abra sua conta na Smart e venda com a rede</h2>
-            <p class="sub">É a outra porta do topo da página. A empresa abre a conta na Smart, conecta o seu produto ou serviço e passa a ter vários embaixadores representando o que vende. Empresa e embaixador se autorregulam: a empresa propõe o percentual de comissão por produto, o embaixador aceita ou negocia, e a Smart Business retém o percentual dela sobre cada operação fechada. O valor líquido cai direto na subconta do embaixador.</p>
+            <p class="sub">É a outra porta do topo da página. A empresa abre a conta na Smart, conecta o seu produto ou serviço e passa a ter vários embaixadores representando o que vende. Empresa e embaixador se autorregulam: a empresa propõe o percentual de comissão por produto, o embaixador aceita ou negocia, e a Smart Business retém o percentual dela sobre cada operação fechada. O valor líquido cai direto na conta do embaixador.</p>
           </div>
         </div>
         <div class="company-grid">
@@ -1061,7 +944,7 @@
           </div>
           <div class="panel">
             <h3>O que a empresa ganha</h3>
-            <p class="desc">Uma rede de vendas pronta, sem montar estrutura própria de indicação: o embaixador já está cadastrado, já tem subconta e já acompanha tudo pelo portal. Os percentuais se autorregulam entre a sua empresa e cada embaixador, por produto, e a plataforma retém o percentual dela sobre cada operação.</p>
+            <p class="desc">Uma rede de vendas pronta, sem montar estrutura própria de indicação: o embaixador já está cadastrado, já tem conta e já acompanha tudo pelo portal. Os percentuais se autorregulam entre a sua empresa e cada embaixador, por produto, e a plataforma retém o percentual dela sobre cada operação.</p>
             <div class="rule-box">
               <div class="rule-big">100+ embaixadores</div>
               <p class="rule-line">plugados na rede do portal, prontos para indicar e vender o seu produto ou serviço.</p>
@@ -1071,7 +954,7 @@
               <li><span>Produto âncora</span><span>Smart Tax</span></li>
               <li><span>Comissão ao embaixador</span><span>Autorregulada entre empresa e embaixador, por produto</span></li>
               <li><span>Percentual da plataforma</span><span>10% sobre a comissão de cada operação (demonstração)</span></li>
-              <li><span>Pagamento da comissão</span><span>Líquido, direto na subconta do embaixador</span></li>
+              <li><span>Pagamento da comissão</span><span>Líquido, direto na conta do embaixador</span></li>
               <li><span>Empresas conectadas</span><span id="companyCount">1</span></li>
             </ul>
             <div class="net-stats">
@@ -1088,7 +971,7 @@
         <div class="section-head">
           <div>
             <h2 id="conta-title">Painel do embaixador</h2>
-            <p class="sub">Sua conta em um olhar: saldo, saldo bloqueado e as quatro ações do dia a dia. Detalhes, subcontas e monetização ficam logo abaixo, sem poluir a primeira tela.</p>
+            <p class="sub">Sua conta em um olhar: saldo, saldo bloqueado e as quatro ações do dia a dia. Detalhes da conta e taxas ficam logo abaixo, sem poluir a primeira tela.</p>
           </div>
         </div>
 
@@ -1097,7 +980,7 @@
             <div class="who">
               Conta digital do embaixador
               <strong id="accountName">Embaixador Smart Business</strong>
-              <span id="accountSub">Subconta nº 0001</span>
+              <span id="accountSub">Conta nº 0001</span>
               <span class="acc-rule" id="accountRule">Comissão: 10% residual por pagamento · bloqueio inicial de 15 dias</span>
             </div>
             <span class="tag" id="accountTag">Demonstração</span>
@@ -1181,34 +1064,34 @@
       <section class="section" aria-labelledby="eco-title">
         <div class="section-head">
           <div>
-            <h2 id="eco-title">Subcontas: um ecossistema que se conversa</h2>
-            <p class="sub">Cada cadastro de embaixador tem a sua subconta dentro do portal. Entre subcontas, o dinheiro circula na hora e sem taxa. Para fora do ecossistema, cada operação tem o seu preço, e é assim que o portal se monetiza em cada movimento.</p>
+            <h2 id="eco-title">Contas: um ecossistema que se conversa</h2>
+            <p class="sub">Cada cadastro de embaixador tem a sua conta dentro do portal. Entre contas, o dinheiro circula na hora e sem taxa. Para fora do ecossistema, cada operação tem o seu preço, e é assim que o portal se monetiza em cada movimento.</p>
           </div>
         </div>
         <div class="eco-grid">
           <div class="panel">
-            <h3>Como as subcontas funcionam</h3>
-            <p class="desc">A subconta é a conta real de cada embaixador dentro da conta do portal: saldo, extrato e comissões ficam separados por cadastro, e as subcontas conversam entre si.</p>
+            <h3>Como as contas funcionam</h3>
+            <p class="desc">Cada embaixador tem a sua conta dentro do portal: saldo, extrato e comissões ficam separados por cadastro, e as contas conversam entre si.</p>
             <ul class="backlog-list">
               <li>
                 <span class="bl-tag">Backlog</span>
                 <div>
-                  <strong>Subconta real por cadastro</strong>
-                  <p>Ao concluir o cadastro, o embaixador recebe a subconta dele, com saldo próprio e extrato próprio. Item registrado no backlog do produto para nascer junto da camada de servidor.</p>
+                  <strong>Conta real por cadastro</strong>
+                  <p>Ao concluir o cadastro, o embaixador recebe a conta dele, com saldo próprio e extrato próprio. Item registrado no backlog do produto para nascer junto da camada de servidor.</p>
                 </div>
               </li>
               <li>
                 <span class="bl-tag">Sem taxa</span>
                 <div>
                   <strong>Transferência de embaixador para embaixador</strong>
-                  <p>Da subconta A para a subconta B, a transferência é interna ao ecossistema: instantânea e sem taxa, porque o dinheiro não sai do portal.</p>
+                  <p>Da conta A para a conta B, a transferência é interna ao ecossistema: instantânea e sem taxa, porque o dinheiro não sai do portal.</p>
                 </div>
               </li>
               <li>
                 <span class="bl-tag">Visão</span>
                 <div>
                   <strong>Dinheiro circulando dentro do portal</strong>
-                  <p>No roadmap do MVP: links de compra de parceiros, como Shopee e outros, com comissão dentro do portal, para o embaixador receber, gastar, transferir e investir sem sair do ecossistema. O desenho amadurece testando, etapa por etapa.</p>
+                  <p>No roadmap do MVP: links de compra de lojas parceiras, com comissão dentro do portal, para o embaixador receber, gastar, transferir e investir sem sair do ecossistema. O desenho amadurece testando, etapa por etapa.</p>
                 </div>
               </li>
             </ul>
@@ -1221,10 +1104,10 @@
                 <thead><tr><th>Operação</th><th>Taxa</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Intermediação entre empresa e embaixador</strong> (percentual da Smart Business sobre a comissão de cada operação)</td><td><strong>10%</strong> da comissão (demonstração)</td></tr>
-                  <tr><td><strong>Transferência entre subcontas</strong> (embaixador para embaixador)</td><td><strong>Sem taxa</strong></td></tr>
+                  <tr><td><strong>Transferência entre contas</strong> (embaixador para embaixador)</td><td><strong>Sem taxa</strong></td></tr>
                   <tr><td><strong>Pix para fora do portal</strong> (conta externa)</td><td><strong>R$ 8,50</strong> por operação</td></tr>
-                  <tr><td><strong>Compra de stablecoin</strong></td><td><strong>5%</strong> da plataforma, além do custo da Binance na cotação</td></tr>
-                  <tr><td><strong>Venda de stablecoin</strong></td><td><strong>3%</strong> da plataforma, além do custo da Binance na cotação</td></tr>
+                  <tr><td><strong>Compra de stablecoin</strong></td><td><strong>5%</strong> da plataforma, além do custo da exchange na cotação</td></tr>
+                  <tr><td><strong>Venda de stablecoin</strong></td><td><strong>3%</strong> da plataforma, além do custo da exchange na cotação</td></tr>
                   <tr><td><strong>Cripto para carteira externa</strong></td><td>Taxa da rede blockchain, mostrada antes de confirmar</td></tr>
                 </tbody>
               </table>
@@ -1245,7 +1128,7 @@
           <article class="trade-card buy">
             <span class="tlabel">Comprar · em 10 segundos</span>
             <h3>Transforme reais em stablecoin</h3>
-            <p>Use o saldo disponível da sua conta de embaixador e receba USDT ou EURI na sua carteira do portal. O dólar canadense digital entra em breve. A plataforma cobra 5% sobre a conversão, além do custo da Binance embutido na cotação, tudo mostrado antes de confirmar.</p>
+            <p>Use o saldo disponível da sua conta de embaixador e receba USDT ou EURI na sua carteira do portal. O dólar canadense digital entra em breve. A plataforma cobra 5% sobre a conversão, além do custo da exchange embutido na cotação, tudo mostrado antes de confirmar.</p>
             <ul class="trade-steps">
               <li><b>1</b><span>Escolha a moeda: USDT ou EURI (dólar canadense digital em breve)</span></li>
               <li><b>2</b><span>Digite o valor em reais e veja quanto recebe</span></li>
@@ -1256,7 +1139,7 @@
           <article class="trade-card sell">
             <span class="tlabel">Vender · volta para reais</span>
             <h3>Transforme stablecoin em saldo</h3>
-            <p>Venda o que você tem na carteira e o valor volta em reais para o seu saldo disponível, pronto para Pix ou boleto. A plataforma cobra 3% sobre a conversão, além do custo da Binance embutido na cotação.</p>
+            <p>Venda o que você tem na carteira e o valor volta em reais para o seu saldo disponível, pronto para Pix ou boleto. A plataforma cobra 3% sobre a conversão, além do custo da exchange embutido na cotação.</p>
             <ul class="trade-steps">
               <li><b>1</b><span>Escolha a moeda que você tem na carteira</span></li>
               <li><b>2</b><span>Digite a quantidade e veja quanto recebe em R$</span></li>
@@ -1271,17 +1154,17 @@
       <section class="section" aria-labelledby="cripto-title">
         <div class="section-head">
           <div>
-            <h2 id="cripto-title">Carteira cripto ligada à Binance</h2>
+            <h2 id="cripto-title">Sua carteira cripto</h2>
             <p class="sub">Alternativa ao Pix: em vez de sacar em reais, o embaixador compra stablecoin, mantém o saldo aqui e transfere para outra carteira quando quiser sair.</p>
           </div>
         </div>
         <div class="panel">
           <div class="wallet-status">
-            <span class="pill"><span class="dot"></span> Ligação com a Binance: conectada (demonstração)</span>
+            <span class="pill"><span class="dot"></span> Exchange parceira: conectada (demonstração)</span>
             <span class="pill"><span class="dot"></span> Redes blockchain: operacionais</span>
             <span class="pill warn"><span class="dot"></span> Saque real: só com aprovação e confirmação na rede</span>
           </div>
-          <p class="desc">Comprar e vender aqui dentro é direto: compra com reais do saldo e vende de volta para reais, sem endereço e sem rede. A execução é via Binance e o ativo fica nesta carteira interna. Endereço e rede só entram quando você quer depositar de fora ou transferir para outra carteira.</p>
+          <p class="desc">Comprar e vender aqui dentro é direto: compra com reais do saldo e vende de volta para reais, sem endereço e sem rede. A execução é via exchange parceira e o ativo fica nesta carteira interna. Endereço e rede só entram quando você quer depositar de fora ou transferir para outra carteira.</p>
 
           <div class="holdings" id="holdingList" aria-live="polite"></div>
 
@@ -1293,7 +1176,7 @@
           </div>
 
           <div class="cmd-grid" aria-label="Comandos da carteira">
-            <div class="cmd"><strong>1 · Gerar endereço de depósito</strong><p>Escolhe a moeda e a rede e recebe o endereço da Binance para depositar naquela rede específica.</p></div>
+            <div class="cmd"><strong>1 · Gerar endereço de depósito</strong><p>Escolhe a moeda e a rede e recebe o endereço para depositar naquela rede específica.</p></div>
             <div class="cmd"><strong>2 · Transferir / Sacar (Withdraw)</strong><p>Escolhe moeda, rede e endereço de destino, confere a taxa da rede e confirma. É o comando de saída para outra conta ou carteira.</p></div>
             <div class="cmd"><strong>3 · Acompanhar na rede</strong><p>Após a confirmação, a transferência gera um identificador (TxID) e entra no extrato para acompanhamento no explorador da rede.</p></div>
           </div>
@@ -1311,7 +1194,7 @@
               </tbody>
             </table>
           </div>
-          <p class="crypto-note">Demonstração: saldos, taxas e tempos são valores de referência para testar o fluxo. Nenhuma ordem, depósito ou saque real é executado nesta página e nenhum ativo real é custodiado aqui. Na operação real, cada transferência exige confirmação do embaixador, endereço conferido e aprovação conforme a regra definida por Anthonio para a Binance.</p>
+          <p class="crypto-note">Demonstração: saldos, taxas e tempos são valores de referência para testar o fluxo. Nenhuma ordem, depósito ou saque real é executado nesta página e nenhum ativo real é custodiado aqui. Na operação real, cada transferência exige confirmação do embaixador, endereço conferido e aprovação conforme a regra definida para a exchange parceira.</p>
         </div>
       </section>
 
@@ -1387,19 +1270,19 @@
       <footer>Smart Business · Portal de Embaixadores e Empresas · Smart Tax é um produto da Smart Business · Página em ambiente de demonstração, sem movimentação real de valores.</footer>
     </main>
 
-    <!-- Internal transfer modal (subconta para subconta) -->
+    <!-- Internal transfer modal (conta para conta) -->
     <div class="modal-backdrop" id="internalModal" role="dialog" aria-modal="true" aria-labelledby="internalTitle">
       <div class="modal">
         <h3 id="internalTitle">Transferir para outro embaixador</h3>
-        <p class="modal-sub">Transferência entre subcontas do portal: sai da sua subconta e cai na subconta do outro embaixador, na hora e sem taxa, porque o dinheiro continua dentro do ecossistema.</p>
+        <p class="modal-sub">Transferência entre contas do portal: sai da sua conta e cai na conta do outro embaixador, na hora e sem taxa, porque o dinheiro continua dentro do ecossistema.</p>
         <p class="avail">Saldo disponível: <strong id="internalAvail">R$ 4.280,50</strong></p>
         <form id="internalForm">
           <div class="field">
-            <label for="internalDest">Embaixador de destino (subconta)</label>
+            <label for="internalDest">Embaixador de destino (conta)</label>
             <select id="internalDest">
-              <option value="EMB-DEMO-0087">Embaixador parceiro · subconta EMB-DEMO-0087</option>
-              <option value="EMB-DEMO-0091">Embaixadora parceira · subconta EMB-DEMO-0091</option>
-              <option value="EMB-DEMO-0103">Embaixador parceiro · subconta EMB-DEMO-0103</option>
+              <option value="EMB-DEMO-0087">Embaixador parceiro · conta EMB-DEMO-0087</option>
+              <option value="EMB-DEMO-0091">Embaixadora parceira · conta EMB-DEMO-0091</option>
+              <option value="EMB-DEMO-0103">Embaixador parceiro · conta EMB-DEMO-0103</option>
             </select>
           </div>
           <div class="field">
@@ -1408,8 +1291,8 @@
           </div>
           <div class="fee-box" aria-live="polite">
             <div class="frow"><span>Valor da transferência</span><span id="internalBase">R$ 0,00</span></div>
-            <div class="frow"><span>Taxa interna entre subcontas</span><span>R$ 0,00</span></div>
-            <div class="frow total"><span>Total debitado da sua subconta</span><span id="internalTotal">R$ 0,00</span></div>
+            <div class="frow"><span>Taxa interna entre contas</span><span>R$ 0,00</span></div>
+            <div class="frow total"><span>Total debitado da sua conta</span><span id="internalTotal">R$ 0,00</span></div>
           </div>
           <p class="form-error" id="internalError"></p>
           <div class="modal-actions">
@@ -1427,7 +1310,7 @@
         <p class="modal-sub">Escolha o destino, digite o valor e confirme. Um passo só.</p>
         <div class="pix-type-toggle" role="group" aria-label="Tipo de destino do Pix">
           <button type="button" class="pix-type active" data-pix-type="externo">Pix para outra conta<small>Taxa de R$ 8,50</small></button>
-          <button type="button" class="pix-type" data-pix-type="embaixador">Para embaixador<small>Sem taxa, entre subcontas</small></button>
+          <button type="button" class="pix-type" data-pix-type="embaixador">Para embaixador<small>Sem taxa, entre contas</small></button>
         </div>
         <p class="avail">Saldo disponível: <strong id="pixAvail">R$ 4.280,50</strong></p>
         <form id="pixForm">
@@ -1436,11 +1319,11 @@
             <input type="text" id="pixKey" placeholder="CPF, e-mail, telefone ou chave aleatória" autocomplete="off" />
           </div>
           <div class="field" id="pixAmbField" hidden>
-            <label for="pixAmbDest">Embaixador de destino (subconta)</label>
+            <label for="pixAmbDest">Embaixador de destino (conta)</label>
             <select id="pixAmbDest">
-              <option value="EMB-DEMO-0087">Embaixador parceiro · subconta EMB-DEMO-0087</option>
-              <option value="EMB-DEMO-0091">Embaixadora parceira · subconta EMB-DEMO-0091</option>
-              <option value="EMB-DEMO-0103">Embaixador parceiro · subconta EMB-DEMO-0103</option>
+              <option value="EMB-DEMO-0087">Embaixador parceiro · conta EMB-DEMO-0087</option>
+              <option value="EMB-DEMO-0091">Embaixadora parceira · conta EMB-DEMO-0091</option>
+              <option value="EMB-DEMO-0103">Embaixador parceiro · conta EMB-DEMO-0103</option>
             </select>
           </div>
           <div class="field">
@@ -1500,7 +1383,7 @@
     <div class="modal-backdrop" id="cryptoModal" role="dialog" aria-modal="true" aria-labelledby="cryptoTitle">
       <div class="modal">
         <h3 id="cryptoTitle">Comprar criptomoeda</h3>
-        <p class="modal-sub">Simples: escolha a moeda, diga o valor em reais e confirme. Só stablecoins, lastreadas em dólar ou euro, via Binance. Cai na hora na sua carteira aqui do portal.</p>
+        <p class="modal-sub">Simples: escolha a moeda, diga o valor em reais e confirme. Só stablecoins, lastreadas em dólar ou euro, via exchange parceira. Cai na hora na sua carteira aqui do portal.</p>
         <p class="avail">Saldo disponível: <strong id="cryptoAvail">R$ 4.280,50</strong></p>
         <form id="cryptoForm">
           <div class="field">
@@ -1527,7 +1410,7 @@
             <div class="frow"><span>Valor líquido convertido</span><span id="cryptoNet">R$ 0,00</span></div>
             <div class="frow total"><span>Você recebe (estimativa)</span><span id="cryptoQty">0,00 USDT</span></div>
           </div>
-          <p class="crypto-note">A taxa de 5% é a remuneração da plataforma pela compra, além do custo da Binance, que entra na cotação. Cotação exibida é de referência da demonstração. Na operação real, vale a cotação da Binance no momento da ordem. A compra credita a sua carteira interna: a transferência para fora é um comando separado, na seção Carteira cripto, com escolha de rede.</p>
+          <p class="crypto-note">A taxa de 5% é a remuneração da plataforma pela compra, além do custo da exchange, que entra na cotação. Cotação exibida é de referência da demonstração. Na operação real, vale a cotação da exchange no momento da ordem. A compra credita a sua carteira interna: a transferência para fora é um comando separado, na seção Carteira cripto, com escolha de rede.</p>
           <p class="form-error" id="cryptoError"></p>
           <div class="modal-actions">
             <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
@@ -1568,7 +1451,7 @@
             <div class="frow"><span>Taxa da plataforma na venda (3%)</span><span id="sellFee">R$ 0,00</span></div>
             <div class="frow total"><span>Você recebe em reais</span><span id="sellNet">R$ 0,00</span></div>
           </div>
-          <p class="crypto-note">A venda é interna ao portal, via Binance, sem rede blockchain e sem endereço. A taxa de 3% é a remuneração da plataforma pela venda, além do custo da Binance, que entra na cotação. O crédito em reais cai no saldo disponível assim que você confirma. Cotação de demonstração.</p>
+          <p class="crypto-note">A venda é interna ao portal, via exchange parceira, sem rede blockchain e sem endereço. A taxa de 3% é a remuneração da plataforma pela venda, além do custo da exchange, que entra na cotação. O crédito em reais cai no saldo disponível assim que você confirma. Cotação de demonstração.</p>
           <p class="form-error" id="sellError"></p>
           <div class="modal-actions">
             <button class="btn btn-cancel" type="button" data-close>Cancelar</button>
@@ -1582,7 +1465,7 @@
     <div class="modal-backdrop" id="transferModal" role="dialog" aria-modal="true" aria-labelledby="transferTitle">
       <div class="modal">
         <h3 id="transferTitle">Transferir stablecoin</h3>
-        <p class="modal-sub">Comando de saída (withdraw) via Binance: o valor sai da sua carteira aqui do portal para outra conta ou carteira, na rede blockchain escolhida.</p>
+        <p class="modal-sub">Comando de saída (withdraw) via exchange parceira: o valor sai da sua carteira aqui do portal para outra conta ou carteira, na rede blockchain escolhida.</p>
         <form id="transferForm">
           <div class="field">
             <label>Moeda</label>
@@ -1624,7 +1507,7 @@
     <div class="modal-backdrop" id="receiveModal" role="dialog" aria-modal="true" aria-labelledby="receiveTitle">
       <div class="modal">
         <h3 id="receiveTitle">Receber / Depositar</h3>
-        <p class="modal-sub">Gere o endereço de depósito da sua carteira ligada à Binance. Deposite somente a moeda e a rede selecionadas.</p>
+        <p class="modal-sub">Gere o endereço de depósito da sua carteira cripto. Deposite somente a moeda e a rede selecionadas.</p>
         <form id="receiveForm">
           <div class="field">
             <label>Moeda</label>
@@ -1645,7 +1528,7 @@
               <button class="btn btn-deep" type="button" id="copyAddress">Copiar endereço</button>
             </div>
           </div>
-          <p class="crypto-note">Endereço de demonstração, gerado só para testar o fluxo: não deposite valores reais nele. Na operação real, o endereço é gerado pela Binance para a moeda e a rede escolhidas e cada rede tem um endereço próprio.</p>
+          <p class="crypto-note">Endereço de demonstração, gerado só para testar o fluxo: não deposite valores reais nele. Na operação real, o endereço é gerado pela exchange parceira para a moeda e a rede escolhidas e cada rede tem um endereço próprio.</p>
           <div class="modal-actions">
             <button class="btn btn-primary" type="button" data-close style="flex:1;">Entendi</button>
           </div>
@@ -1952,7 +1835,7 @@
           return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(/\./g, "");
         }
 
-        // Transferência interna entre subcontas (sem taxa)
+        // Transferência interna entre contas (sem taxa)
         function updateInternalSummary() {
           var amount = parseAmount(document.getElementById("internalAmount").value);
           if (isNaN(amount) || amount < 0) amount = 0;
@@ -1973,12 +1856,12 @@
           var destLabel = destSel.options[destSel.selectedIndex].textContent;
           var err = document.getElementById("internalError");
           if (isNaN(amount) || amount <= 0) { err.textContent = "Informe um valor válido."; return; }
-          if (amount > state.balance) { err.textContent = "Valor maior que o saldo disponível da sua subconta."; return; }
+          if (amount > state.balance) { err.textContent = "Valor maior que o saldo disponível da sua conta."; return; }
           err.textContent = "";
           state.balance = Math.round((state.balance - amount) * 100) / 100;
           entries.unshift({
             type: "out", title: "Transferência interna para embaixador",
-            meta: "Subconta para subconta, sem taxa · destino: " + destLabel + " · " + todayLabel(),
+            meta: "Conta para conta, sem taxa · destino: " + destLabel + " · " + todayLabel(),
             value: -amount, status: "ok", statusLabel: "Concluída na hora"
           });
           render();
@@ -2050,7 +1933,7 @@
           if (isAmb) {
             entries.unshift({
               type: "out", title: "Transferência para embaixador",
-              meta: "Entre subcontas do portal, sem taxa · destino: " + ambLabel + " · " + todayLabel(),
+              meta: "Entre contas do portal, sem taxa · destino: " + ambLabel + " · " + todayLabel(),
               value: -s.total, status: "ok", statusLabel: "Concluída na hora"
             });
           } else {
@@ -2104,7 +1987,7 @@
           document.getElementById("boletoForm").reset();
         });
 
-        // Crypto: stablecoins via Binance (demonstração)
+        // Crypto: stablecoins via exchange parceira (demonstração)
         var cryptoRates = { USDT: 5.42, USDC: 5.41, EURI: 5.88 };
         var buyFeeRate = 0.05;
         var sellFeeRate = 0.03;
@@ -2157,7 +2040,7 @@
           cryptoHoldings[selectedCoin] = Math.round((cryptoHoldings[selectedCoin] + s.qty) * 100) / 100;
           entries.unshift({
             type: "out", title: "Compra de stablecoin · " + selectedCoin,
-            meta: "Ordem via Binance na demonstração · creditada na carteira cripto do portal · taxa da plataforma de 5% na compra · " + todayLabel(),
+            meta: "Ordem via exchange parceira na demonstração · creditada na carteira cripto do portal · taxa da plataforma de 5% na compra · " + todayLabel(),
             value: -s.amount, status: "proc", statusLabel: "Processando"
           });
           entries.unshift({
@@ -2168,7 +2051,7 @@
           render();
           renderHoldings();
           closeModal(document.getElementById("cryptoModal"));
-          toast("Compra de " + qtyFmt.format(s.qty) + " " + selectedCoin + " creditada na sua carteira cripto. Demonstração: nenhuma ordem real foi enviada à Binance.");
+          toast("Compra de " + qtyFmt.format(s.qty) + " " + selectedCoin + " creditada na sua carteira cripto. Demonstração: nenhuma ordem real foi enviada à exchange parceira.");
           document.getElementById("cryptoForm").reset();
           document.querySelectorAll("[data-coin]").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-coin") === "USDT"); });
           selectedCoin = "USDT";
@@ -2282,7 +2165,7 @@
           state.total = state.total;
           entries.unshift({
             type: "out", title: "Venda de stablecoin · " + sellCoin,
-            meta: "Venda via Binance na demonstração · " + qtyFmt.format(s.qty) + " " + sellCoin + " · taxa da plataforma de 3% na venda · " + todayLabel(),
+            meta: "Venda via exchange parceira na demonstração · " + qtyFmt.format(s.qty) + " " + sellCoin + " · taxa da plataforma de 3% na venda · " + todayLabel(),
             value: 0, amountLabel: "− " + qtyFmt.format(s.qty) + " " + sellCoin, status: "proc", statusLabel: "Vendido"
           });
           entries.unshift({
@@ -2364,7 +2247,7 @@
           var txid = "demo-" + Math.random().toString(36).slice(2, 10);
           entries.unshift({
             type: "out", title: "Transferência de " + transferCoin + " · " + s.net.label,
-            meta: "Saque via Binance na demonstração · TxID " + txid + " · destino " + addr.slice(0, 8) + "…" + addr.slice(-6) + " · " + todayLabel(),
+            meta: "Saque via exchange parceira na demonstração · TxID " + txid + " · destino " + addr.slice(0, 8) + "…" + addr.slice(-6) + " · " + todayLabel(),
             value: 0, amountLabel: "− " + qtyFmt.format(s.debit) + " " + transferCoin, status: "proc", statusLabel: "Em processamento na rede"
           });
           render();
@@ -2604,7 +2487,7 @@
           });
           document.getElementById("wizBarFill").style.width = ((n - 1) / 4 * 100) + "%";
           document.getElementById("wizCount").textContent = "Etapa " + n + " de 5 · " + wizNames[n];
-          document.getElementById("wizBack").style.visibility = n === 1 ? "hidden" : "visible";
+          document.getElementById("wizBack").disabled = n === 1;
           document.getElementById("wizNext").hidden = n >= 4;
           document.getElementById("wizAccept").hidden = n !== 4;
           document.getElementById("wizNav").style.display = n === 5 ? "none" : "flex";
@@ -2617,7 +2500,7 @@
             if (!email || email.indexOf("@") < 1) return "Informe um e-mail válido para o cadastro.";
             var cpf = document.getElementById("cadCpf").value.replace(/\D/g, "");
             if (cpf.length !== 11) return "Informe um CPF válido, com 11 dígitos, para abrir a conta.";
-            if (!document.getElementById("cadBirth").value) return "Informe a data de nascimento, obrigatória para pessoa física na criação da subconta.";
+            if (!document.getElementById("cadBirth").value) return "Informe a data de nascimento, obrigatória para pessoa física na criação da conta.";
           }
           if (n === 2) {
             var cep = document.getElementById("cadCep").value.replace(/\D/g, "");
@@ -2626,13 +2509,13 @@
           }
           if (n === 3) {
             var income = parseAmount(document.getElementById("cadIncome").value);
-            if (isNaN(income) || income <= 0) return "Informe a renda mensal. É o dado de qualificação financeira exigido na criação da subconta.";
+            if (isNaN(income) || income <= 0) return "Informe a renda mensal. É o dado de qualificação financeira exigido na criação da conta.";
             if (!document.getElementById("cadPep").value) return "Responda à declaração de pessoa politicamente exposta, a PEP.";
             var pct = parseFloat(document.getElementById("cadPct").value.replace(/\s/g, "").replace(",", "."));
             if (isNaN(pct) || pct <= 0 || pct > 100) return "Informe um percentual de comissão entre 0 e 100.";
           }
           if (n === 4) {
-            if (!document.getElementById("cadTermAccept").checked) return "Para criar a subconta, leia o termo e marque a caixa de aceite. Sem aceite registrado, a conta não é criada.";
+            if (!document.getElementById("cadTermAccept").checked) return "Para criar a conta, leia o termo e marque a caixa de aceite. Sem aceite registrado, a conta não é criada.";
           }
           return "";
         }
@@ -2679,25 +2562,25 @@
             "<dt>Resultado</dt><dd>Aceito</dd></dl>" +
             "<p style='margin-top:10px; color:var(--muted);'>Na operação real, este recibo é gravado no servidor, de forma imutável, com a hora do servidor, o IP e o dispositivo. No navegador, hora, IP e hash são forjáveis e não têm valor de prova, por isso aqui é só simulação.</p>";
           receipt.classList.add("show");
-          // Abertura: subconta criada no parceiro e em análise, não ativa na hora
+          // Abertura: conta criada no parceiro e em análise, não ativa na hora
           var acctNum = String(Math.floor(1000 + Math.random() * 9000));
           document.getElementById("accountSub").textContent =
-            "Subconta nº " + acctNum + " · Conta de pagamento do embaixador · criada pelo link de abertura em " + todayLabel() + " · em análise no parceiro";
+            "Conta nº " + acctNum + " · Conta de pagamento do embaixador · criada pelo link de abertura em " + todayLabel() + " · em análise no parceiro";
           document.getElementById("accountTag").textContent = "Em análise";
           var openedNote = document.getElementById("openedNote");
-          openedNote.innerHTML = "<strong>Subconta criada, em análise.</strong> Aceite do termo registrado nesta demonstração. Próxima etapa do fluxo real: envio de documento de identificação e selfie de prova de vida pelo link do parceiro, com análise de documentos em até 48 horas e selfie aprovada em cerca de 5 minutos em aproximadamente 90% dos casos. A conta fica 100% ativa só com a aprovação geral do parceiro. Os valores exibidos neste painel são os de exemplo da demonstração.";
+          openedNote.innerHTML = "<strong>Conta criada, em análise.</strong> Aceite do termo registrado nesta demonstração. Próxima etapa do fluxo real: envio de documento de identificação e selfie de prova de vida pelo link do parceiro, com análise de documentos em até 48 horas e a selfie de prova de vida costuma ser aprovada em poucos minutos. A conta fica 100% ativa só com a aprovação geral do parceiro. Os valores exibidos neste painel são os de exemplo da demonstração.";
           openedNote.classList.add("show");
           var newCode = "EMB-" + acctNum;
           document.getElementById("refCode").textContent = newCode;
           document.getElementById("refLink").value = "https://smartbusiness.com.br/indique/" + newCode;
           entries.unshift({
-            type: "in", title: "Aceite do termo registrado e subconta criada",
-            meta: "Termo v1.0 aceito na demonstração · subconta nº " + acctNum + " em análise no parceiro · documento e selfie pendentes · " + todayLabel(),
+            type: "in", title: "Aceite do termo registrado e conta criada",
+            meta: "Termo v1.0 aceito na demonstração · conta nº " + acctNum + " em análise no parceiro · documento e selfie pendentes · " + todayLabel(),
             value: 0, amountLabel: "R$ 0,00", status: "proc", statusLabel: "Em análise"
           });
           renderClients();
           render();
-          toast("Aceite registrado e subconta criada, " + name + ". Estado: em análise. Demonstração: nada foi gravado em servidor e nenhuma conta real foi aberta no parceiro.");
+          toast("Aceite registrado e conta criada, " + name + ". Estado: em análise. Demonstração: nada foi gravado em servidor e nenhuma conta real foi aberta no parceiro.");
           showStep(5);
         });
         showStep(1);
