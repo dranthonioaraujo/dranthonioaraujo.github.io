@@ -643,5 +643,72 @@ function showToast(msg){
   render();
 })();
 </script>
+<!-- PostHog: analise anonima de uso, Cloud EU, sem gravacao de sessao e sem identificacao de pessoas -->
+<style>
+  #sb-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#15252d;color:#eef7f8;border:1px solid #285d76;border-radius:14px;box-shadow:0 12px 32px rgba(10,25,35,.35);padding:16px 18px;display:none;gap:14px;align-items:center;flex-wrap:wrap;font-family:Archivo,system-ui,-apple-system,sans-serif}
+  #sb-consent p{margin:0;font-size:.92rem;line-height:1.45;flex:1 1 260px}
+  #sb-consent .sb-actions{display:flex;gap:10px;flex-wrap:wrap}
+  #sb-consent button{cursor:pointer;border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-weight:600;border:1px solid transparent;min-height:2.25rem}
+  #sb-consent .sb-accept{background:#4abcc8;color:#0c2b33}
+  #sb-consent .sb-decline{background:transparent;color:#eef7f8;border-color:#4a7183}
+  @media (max-width:640px){#sb-consent{left:10px;right:10px;bottom:10px}}
+</style>
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_CnEN8Et2p9FYSt5aMHf6XkduyA9HdsNsuECy53q6vCwS', {
+    api_host: 'https://eu.i.posthog.com',
+    defaults: '2026-08-30',
+    autocapture: true,
+    capture_pageview: true,
+    disable_session_recording: true,
+    person_profiles: 'never',
+    persistence: 'memory',
+    opt_out_capturing_by_default: true
+  });
+  (function () {
+    var CHAVE_CONSENTIMENTO = 'sb_consentimento_analytics';
+    function consentimento() { try { return window.localStorage.getItem(CHAVE_CONSENTIMENTO); } catch (e) { return null; } }
+    function gravarConsentimento(valor) { try { window.localStorage.setItem(CHAVE_CONSENTIMENTO, valor); } catch (e) {} }
+    function ativar() { posthog.opt_in_capturing({ enable_persistence: true }); }
+    if (consentimento() === 'aceito') { ativar(); }
+    function montarBanner() {
+      if (consentimento()) { return; }
+      if (document.getElementById('sb-consent')) { return; }
+      var barra = document.createElement('div');
+      barra.id = 'sb-consent';
+      barra.setAttribute('role', 'dialog');
+      barra.setAttribute('aria-label', 'Aviso de cookies e analise de uso');
+      barra.innerHTML = '<p>Usamos analise anonima de uso para entender como este portal e utilizado e melhora-lo. As estatisticas nao identificam voce, nenhum dado pessoal entra nelas e a captura so comeca com a sua autorizacao.</p>' +
+        '<div class="sb-actions"><button type="button" class="sb-accept">Aceitar</button><button type="button" class="sb-decline">Nao aceitar</button></div>';
+      document.body.appendChild(barra);
+      barra.style.display = 'flex';
+      barra.querySelector('.sb-accept').addEventListener('click', function () { gravarConsentimento('aceito'); ativar(); barra.remove(); });
+      barra.querySelector('.sb-decline').addEventListener('click', function () { gravarConsentimento('recusado'); posthog.opt_out_capturing(); barra.remove(); });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', montarBanner); } else { montarBanner(); }
+  })();
+</script>
+<script>
+  (function () {
+    var CALCULADORA = 'Sucessão e ITCMD';
+    var inicioFeito = false;
+    var conclusaoFeita = false;
+    var timer = null;
+    function capturar(evento) { if (window.posthog) { posthog.capture(evento, { calculadora: CALCULADORA }); } }
+    function interacao(e) {
+      var alvo = e.target;
+      if (!alvo || !alvo.closest) { return; }
+      if (!alvo.closest('input, select, textarea')) { return; }
+      if (!inicioFeito) { inicioFeito = true; capturar('inicio_calculadora'); }
+      if (!conclusaoFeita) {
+        if (timer) { clearTimeout(timer); }
+        timer = setTimeout(function () { conclusaoFeita = true; capturar('conclusao_calculadora'); }, 1500);
+      }
+    }
+    document.addEventListener('input', interacao);
+    document.addEventListener('change', interacao);
+  })();
+</script>
+
 </body>
 </html>
